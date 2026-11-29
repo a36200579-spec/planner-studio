@@ -1487,14 +1487,15 @@ DRAW.month = (ctx, el, env) => {
     }
     if (holName && !undated && rowH >= 14) {
       const label0 = HOL_SHORT[holName] || holName;
-      const fs = clamp(Math.min(cw * (style === 'detail' ? .16 : .18), rowH * .22), 4.6, style === 'detail' ? 7.2 : 9);
-      ctx.font = fontCss(st, fs, style === 'detail' ? 400 : 500);
+      const fs = clamp(Math.min(cw * (style === 'detail' ? .18 : .18), rowH * .22), 4.8, style === 'detail' ? 8.2 : 9);
+      ctx.font = fontCss(st, fs, style === 'detail' ? 500 : 500);
       let label = label0;
       const maxW = cw - 4;
       while (label.length > 1 && ctx.measureText(label).width > maxW) label = label.slice(0, -1);
       ctx.fillStyle = '#D9646F';
-      ctx.textAlign = style === 'detail' ? 'right' : 'center';
-      ctx.fillText(label, style === 'detail' ? x0 + cw - 2.5 : x0 + cw / 2, y0 + rowH - Math.min(rowH * .17, style === 'detail' ? 8 : 9));
+      ctx.textAlign = style === 'detail' ? 'left' : 'center';
+      const hy = style === 'detail' ? Math.min(y0 + Math.min(rowH * .32, numSize * .85) + 3 + numSize * .86, y0 + rowH * .62) : y0 + rowH - Math.min(rowH * .17, 9);
+      ctx.fillText(label, style === 'detail' ? x0 + 3 : x0 + cw / 2, hy);
     }
     if (style === 'cute' && holName && cw >= 42 && rowH >= 26) {
       ctx.save(); ctx.fillStyle = hexA('#EF9BAD', .85); heartPath(ctx, x0 + cw - 9, y0 + 9, 4); ctx.fill(); ctx.restore();
