@@ -451,7 +451,7 @@ select.field{background-image:linear-gradient(45deg,transparent 50%,#787C83 50%)
 .theme-seg button.on em{color:#8A8D93}
 .theme-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:8px}
 .theme-card{border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden;text-align:left;padding:0}
-.theme-card canvas{display:block;width:100%;height:auto;aspect-ratio:3/4;background:#fff}
+.theme-card canvas{display:block;width:100%;height:auto;aspect-ratio:4/5;background:#fff}
 .theme-card span{display:block;padding:6px 8px;border-top:1px solid var(--line);background:#fff}
 .theme-card b{display:block;font-size:11px;color:#383B40;font-weight:600}
 .theme-card small{display:block;font-size:9.5px;color:#969AA1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1446,7 +1446,7 @@ DRAW.month = (ctx, el, env) => {
     for (let r = 1; r <= rows; r++) hr(ctx, 0, headH + r * rowH, el.w, headH + r * rowH, line, r === rows ? .9 : .62, .7);
   }
   /* 날짜 + 음력 + 공휴일 */
-  const numSize = clamp(Math.min(cw * (style === 'detail' ? .24 : .3), rowH * (style === 'detail' ? .26 : .34)), 6, 17);
+  const numSize = clamp(Math.min(cw * (style === 'detail' ? .25 : .32), rowH * (style === 'detail' ? .27 : .36)), 6, style === 'detail' ? 16 : 24);
   ctx.save();
   ctx.textBaseline = 'middle';
   for (let i = 0; i < rows * 7; i++) {
@@ -1479,14 +1479,14 @@ DRAW.month = (ctx, el, env) => {
       const lu = solarToLunar(date);
       if (lu) {
         const lt = (lu.leap ? '윤' : '') + lu.m + '.' + lu.d;
-        ctx.font = fontCss(st, clamp(cw * .145, 4.4, 6.4), 400);
+        ctx.font = fontCss(st, clamp(cw * .15, 4.6, 7.4), 400);
         ctx.fillStyle = hexA(ink, .6); ctx.textAlign = 'left';
         ctx.fillText(lt, x0 + 2.5, y0 + rowH - Math.min(rowH * .17, 8));
       }
     }
     if (holName && !undated && rowH >= 14) {
       const label0 = HOL_SHORT[holName] || holName;
-      const fs = clamp(Math.min(cw * (style === 'detail' ? .145 : .16), rowH * .2), 4.2, 7.5);
+      const fs = clamp(Math.min(cw * (style === 'detail' ? .16 : .18), rowH * .22), 4.6, style === 'detail' ? 7.2 : 9);
       ctx.font = fontCss(st, fs, style === 'detail' ? 400 : 500);
       let label = label0;
       const maxW = cw - 4;
@@ -2025,7 +2025,7 @@ DRAW.minical = (ctx, el, env) => {
   const hol = undated ? {} : holidayMap(G.y);
   const nm = o.monthLabel || MON_EN[G.m];
   const start = G.start, cw = G.cw, headH = G.headH, rowH = G.rowH;
-  drawCaps(ctx, nm, 0, 11, 8, hexA(ink, .9), 1.4, 'left', el.w, fontCss(st, 8, 500));
+  drawCaps(ctx, nm, 0, 11, 8.4, hexA(ink, 1), 1.2, 'left', el.w, fontCss(st, 8.4, 600));
   if (style === 'cute') {
     ctx.save(); ctx.fillStyle = hexA('#EF9BAD', .55); heartPath(ctx, el.w - 7, 6.5, 2.6); ctx.fill(); ctx.restore();
   }
@@ -4688,7 +4688,7 @@ function debounceSnap() { clearTimeout(snapT); snapT = setTimeout(snapshot, 500)
 function openPanel(name) {
   closeInspector();
   S.panel = name;
-  if (name === 'style') preloadFonts();
+  if (name === 'style') { preloadFonts(); themeTab = themeCatOf((S.doc && S.doc.theme) || 'clean'); }
   sideTitle.textContent = { pages: '페이지', templates: '템플릿', add: '요소', style: '꾸미기', export: '저장' }[name] || '';
   renderPanel();
   sideBody.scrollTop = 0;
@@ -5025,6 +5025,9 @@ function applyTheme(id) {
   S.doc.theme = to.id;
   (S.doc.pages || []).forEach(pg => recolorPage(pg, themeById(pg.theme || from.id), to));
   if (!S.doc.lineFeel || S.doc.lineFeel === 'auto') (S.doc.pages || []).forEach(pg => applyLineFeelToPage(pg, to.lineStyle || 'clean'));
+  if (to.calStyle) (S.doc.pages || []).forEach(pg => (pg.els || []).forEach(el => {
+    if (el.kind === 'month' || el.kind === 'minical') el.opts.calStyle = to.calStyle;
+  }));
   snapshot();
   requestDraw(); queueSave(); renderStyle(); updateChrome();
   toast(to.label + '로 바꿈');
@@ -5622,7 +5625,7 @@ function handleAction(act, d, btn) {
       const want = d.v === 'l';
       if (sizeLand(S.doc.size) === want) break;
       const key = want ? 'ipad-l' : 'ipad-p';
-      snapshot(); switchSize(key); afterDocChange(true); renderPages(); break;
+      snapshot(); switchSize(key); afterDocChange(true); renderPanel(); break;
     }
     case 'set': {
       const sc = d.scope, key = d.k, val = coerce(d.v);
@@ -5772,6 +5775,7 @@ function handleAction(act, d, btn) {
     case 'wizNext': wizNext(); break;
     case 'wizPrev': wizNext(-1); break;
     case 'wizSkip': wizFinish(true); break;
+    case 'wizClose': $('#wizard').classList.remove('on'); document.body.classList.remove('wiz'); break;
     case 'wizType': WIZ.type = d.v; renderWizard(); break;
     case 'wizOrient': WIZ.orient = d.v; renderWizard(); break;
     case 'wizTex': WIZ.texture = d.v; WIZ.paperColor = TEXTURES[d.v].base; renderWizard(); break;
@@ -6514,12 +6518,12 @@ function renderWizard() {
     body += '<div class="wsum">' + themeById(WIZ.theme).label + ' · ' + (WIZ.orient === 'l' ? '가로' : '세로') + ' · 약 <b>' + est.total + '장</b></div>';
   }
 
-  const last = WIZ.step === flow.length - 1;
+  const last = WIZ.step > 0 && WIZ.step === flow.length - 1;
   const foot = '<div class="wfoot">' +
     (WIZ.step > 0 ? '<button class="wback" data-act="wizPrev">이전</button>' : '<button class="wback" data-act="wizSkip">건너뛰기</button>') +
     '<button class="wgo" data-act="' + (last ? 'wizDone' : 'wizNext') + '">' + (last ? '만들기' : '다음') + '</button></div>';
   w.innerHTML =
-    '<div class="wiz-top"><div class="wiz-brand">플래너 스튜디오</div><button class="wiz-x" data-act="wizSkip">✕</button></div>' +
+    '<div class="wiz-top"><div class="wiz-brand">플래너 스튜디오</div><button class="wiz-x" data-act="wizClose">✕</button></div>' +
     '<div class="wiz-dots">' + dots + '</div>' +
     '<div class="wiz-body">' + body + '</div>' + foot;
   w.querySelectorAll('[data-wiztheme]').forEach(c => {
@@ -6530,10 +6534,10 @@ function renderWizard() {
   });
 }
 function wizNext(dir) {
-  const flow = wizFlow();
   if (dir === -1) { WIZ.step = Math.max(0, WIZ.step - 1); renderWizard(); return; }
+  if (!WIZ.mode) WIZ.mode = 'theme';
+  const flow = wizFlow();
   if (WIZ.step >= flow.length - 1) { wizFinish(false); return; }
-  if (flow[WIZ.step] === 'method' && !WIZ.mode) { WIZ.mode = 'theme'; }
   WIZ.step = Math.min(flow.length - 1, WIZ.step + 1);
   renderWizard();
 }
@@ -7040,6 +7044,7 @@ window.__ps = {
     return window.__ps.info();
   },
   links: (idx) => linksOf(S.doc.pages[idx], idx),
+  goto: (i) => { S.pi = Math.max(0, Math.min(S.doc.pages.length - 1, i)); S.sel = null; afterDocChange(true); return S.doc.pages[S.pi].name; },
   calendarStyle: (style) => {
     S.doc.pages.forEach(p => p.els.forEach(e => { if (e.kind === 'month' || e.kind === 'minical') e.opts.calStyle = style; }));
     requestDraw(); return style;
