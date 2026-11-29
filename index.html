@@ -4410,11 +4410,27 @@ function switchSize(key, silent) {
   if (!S.doc || !SIZES[key] || S.doc.size === key) return;
   const old = pageSize();
   const nw = SIZES[key].w, nh = SIZES[key].h;
+  const land = nw > nh;
   S.doc.size = key;
-  S.doc.pages.forEach(p => {
-    reflowPage(p, old.w, old.h, nw, nh);
-    p.ds = { w: nw, h: nh };
+  S.doc.pages.forEach((p, i) => {
+    const th = themeWiz(p.theme || S.doc.theme || 'clean');
+    if (p.tpl === 'year' && typeof buildYearPage === 'function') {
+      const fresh = pageFromBuilt(buildYearPage(land, th, (p.meta && p.meta.y) || new Date().getFullYear()), th, key);
+      fresh.id = p.id; fresh.name = p.name || fresh.name; fresh.tpl = 'year';
+      S.doc.pages[i] = fresh;
+    } else if (p.tpl && typeof newPageFromTpl === 'function') {
+      const fresh = newPageFromTpl(p.tpl, p.meta || {}, th, key);
+      fresh.id = p.id;
+      fresh.name = p.name || fresh.name;
+      if (p.paper && p.paper.bgImage) { fresh.paper.bgImage = p.paper.bgImage; fresh.paper.bgAlpha = p.paper.bgAlpha; }
+      applyDyn(fresh);
+      S.doc.pages[i] = fresh;
+    } else {
+      reflowPage(p, old.w, old.h, nw, nh);
+      p.ds = { w: nw, h: nh };
+    }
   });
+  if (typeof syncNav === 'function') syncNav();
   S.zoom = 1;
   S.sel = null;
   computeFit(); centerPage();
@@ -6296,7 +6312,9 @@ function buildDatedSet(o) {
   const yl = from.getFullYear() === to.getFullYear() ? String(from.getFullYear()) : from.getFullYear() + '–' + String(to.getFullYear()).slice(2);
   cover.els.forEach(el => { if (el.name === '연도') el.text = yl; });
   pages.push(cover);
-  pages.push(pageFromBuilt(buildYearPage(land, tw, from.getFullYear()), tw, sizeKey));
+  const yp = pageFromBuilt(buildYearPage(land, tw, from.getFullYear()), tw, sizeKey);
+  yp.tpl = 'year';
+  pages.push(yp);
   monthRange(from, to).forEach(mm => pages.push(mk(land ? 'monthly-land' : 'monthly', { y: mm.y, m: mm.m, d: 1 }, monthLabel(mm.y, mm.m))));
   weekRange(from, to).forEach(ws => pages.push(mk(land ? 'weekly-land' : 'weekly-h', { y: ws.getFullYear(), m: ws.getMonth() + 1, d: ws.getDate() }, '위클리 ' + weekLabel(ws))));
   if (o.daily) {
