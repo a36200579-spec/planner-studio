@@ -4844,7 +4844,7 @@ function inspContent(el) {
     h += '<div class="isec">' +
       '<div class="irow"><span class="ilabel">길이</span><input class="slider row-grow" type="range" min="40" max="600" value="' + Math.round(el.w) + '" data-range="el.w"></div>' +
       '<div class="irow"><span class="ilabel">높이</span><input class="slider row-grow" type="range" min="10" max="90" value="' + Math.round(el.h) + '" data-range="el.h"></div>' +
-      '<div class="irow"><span class="ilabel">회전</span><input class="field field-sm" style="width:70px" type="number" data-num="1" data-input="el.rot" data-scope="el" value="' + Math.round(el.rot || 0) + '"><span class="ilabel" style="margin-left:8px">투명도</span><input class="slider row-grow" type="range" min="20" max="100" value="' + Math.round((el.style.opacity == null ? .92 : el.style.opacity) * 100) + '" data-range="style.opacity" data-div="100"></div>' +
+      '<div class="irow"><span class="ilabel">회전</span><input class="field field-sm" style="width:86px" type="number" data-num="1" data-input="el.rot" data-scope="el" value="' + Math.round(el.rot || 0) + '"><span class="ilabel" style="margin-left:8px">투명도</span><input class="slider row-grow" type="range" min="20" max="100" value="' + Math.round((el.style.opacity == null ? .92 : el.style.opacity) * 100) + '" data-range="style.opacity" data-div="100"></div>' +
       '</div>';
   }
   if (el.kind === 'frame') {
