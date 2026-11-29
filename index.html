@@ -434,6 +434,7 @@ select.field{background-image:linear-gradient(45deg,transparent 50%,#787C83 50%)
 .wiztabs button em{display:block;font-style:normal;font-size:9px;color:#A8ACB3;margin-top:1px}
 .wiztabs button.on em{color:#8A8D93}
 .wmethod{gap:10px}
+@media (max-width:520px){.wmethod{grid-template-columns:1fr}.wcard.big{padding:13px 12px}}
 .wcard.big{padding:16px 12px;text-align:center}
 .wcard.big b{display:block;font-size:14px;color:#1A1C1F;margin-bottom:6px}
 .wcard.big small{display:block;font-size:10.5px;color:#8A8D93;line-height:1.5}
@@ -6523,7 +6524,7 @@ function renderWizard() {
     (WIZ.step > 0 ? '<button class="wback" data-act="wizPrev">이전</button>' : '<button class="wback" data-act="wizSkip">건너뛰기</button>') +
     '<button class="wgo" data-act="' + (last ? 'wizDone' : 'wizNext') + '">' + (last ? '만들기' : '다음') + '</button></div>';
   w.innerHTML =
-    '<div class="wiz-top"><div class="wiz-brand">플래너 스튜디오</div><button class="wiz-x" data-act="wizClose">✕</button></div>' +
+    '<div class="wiz-top"><div class="wiz-brand">플래너 스튜디오</div><button class="wiz-x" data-act="wizClose">×</button></div>' +
     '<div class="wiz-dots">' + dots + '</div>' +
     '<div class="wiz-body">' + body + '</div>' + foot;
   w.querySelectorAll('[data-wiztheme]').forEach(c => {
