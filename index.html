@@ -162,6 +162,13 @@ body.badge-gap{--badge-h:59px;--insp-h:clamp(185px,24dvh,250px)}
 .side-title{font-family:var(--ui);font-size:14px;font-weight:600}
 .side-body{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;padding:14px 16px calc(18px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
 
+.side-tabs{display:none}
+@media (min-width:940px){
+  .side-tabs{display:flex;gap:2px;padding:0 12px 9px;border-bottom:1px solid var(--line)}
+  .side-tabs button{font-size:12px;padding:6px 11px;border-radius:6px;color:#6F737A;white-space:nowrap}
+  .side-tabs button.on{background:#F1F2F3;color:#17191C;font-weight:500}
+}
+
 /* ================= inspector (slim bottom sheet) ================= */
 .inspector{
   position:absolute;left:0;right:0;bottom:calc(var(--dock-h) + var(--badge-h) + env(safe-area-inset-bottom));
@@ -596,6 +603,13 @@ body.kbd .side{bottom:calc(var(--kb,0px) + 6px);max-height:40dvh}
     <div class="side-head">
       <div class="side-title" id="sideTitle">페이지</div>
       <button class="icon-btn" id="sideClose" aria-label="닫기"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="side-tabs" id="sideTabs">
+      <button data-panel="pages">페이지</button>
+      <button data-panel="templates">템플릿</button>
+      <button data-panel="add">요소</button>
+      <button data-panel="style">꾸미기</button>
+      <button data-panel="export">저장</button>
     </div>
     <div class="side-body" id="sideBody"></div>
   </aside>
@@ -4151,12 +4165,12 @@ function openPanel(name) {
   renderPanel();
   sideBody.scrollTop = 0;
   sideEl.classList.add('open');
-  $$('.dock-btn').forEach(b => b.classList.toggle('on', b.dataset.panel === name));
+  $$('.dock-btn, .side-tabs button').forEach(b => b.classList.toggle('on', b.dataset.panel === name));
 }
 function closePanel() {
   sideEl.classList.remove('open');
   S.panel = null;
-  $$('.dock-btn').forEach(b => b.classList.remove('on'));
+  $$('.dock-btn, .side-tabs button').forEach(b => b.classList.remove('on'));
 }
 function renderPanel() {
   const keep = sideBody.scrollTop;
@@ -5648,7 +5662,7 @@ document.addEventListener('click', e => {
   e.preventDefault();
   handleAction(b.dataset.act, b.dataset, b);
 });
-$$('.dock-btn').forEach(b => b.addEventListener('click', () => {
+$$('.dock-btn, .side-tabs button').forEach(b => b.addEventListener('click', () => {
   if (S.panel === b.dataset.panel) closePanel();
   else openPanel(b.dataset.panel);
 }));
