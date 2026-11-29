@@ -467,10 +467,12 @@ body.badge-gap .wiz-card{max-height:calc(100dvh - 34px - var(--badge-h))}
     left:20px;bottom:20px;right:auto;width:380px;height:auto;max-height:66dvh;
     border-radius:10px;border:1px solid var(--line);
   }
-  .insp-handle{display:none}
-  .insp-head{padding-top:8px}
+  .insp-handle{display:flex;padding-left:12px;padding-top:4px}
+  .grip{display:none}
+  .insp-head{padding-top:2px}
   .insp-foot{padding-bottom:6px}
-  .zoombar{bottom:22px;left:18px;transform:none}
+  .zoombar{top:12px;bottom:auto;left:20px;transform:none}
+  body.insp .zoombar{top:12px;bottom:auto}
   .page-nav{margin-left:auto;margin-right:12px}
   .side-body{padding:18px 20px 30px}
   .paper-grid{grid-template-columns:repeat(3,1fr)}
@@ -2341,8 +2343,17 @@ DRAW.phrase = (ctx, el) => {
       ctx.beginPath(); roundRect(ctx, bx, by, bw, bh * 1.02, 2); ctx.fill();
     }
   }
-  ctx.fillStyle = v === 'pill' ? '#FFFFFF' : ink;
-  stTrackedText(ctx, text, cx, cy + fs * 0.03, fs * trackR);
+  const col = v === 'pill' ? '#FFFFFF' : ink;
+  ctx.fillStyle = col;
+  ctx.strokeStyle = col;
+  ctx.lineWidth = Math.max(0.7, fs * (Number(st.weight || 700) >= 600 ? 0.042 : 0.012));
+  const bold = Number(st.weight || 700) >= 600;
+  let tx = cx - tw / 2;
+  Array.from(text).forEach(ch => {
+    ctx.fillText(ch, tx, cy + fs * 0.03);
+    if (bold) ctx.strokeText(ch, tx, cy + fs * 0.03);
+    tx += ctx.measureText(ch).width + fs * trackR;
+  });
   if (v === 'underline') {
     ctx.strokeStyle = ink; ctx.lineWidth = Math.max(1.6, el.h * 0.075); ctx.lineCap = 'round';
     const y = cy + fs * 0.66;
@@ -4376,6 +4387,13 @@ function renderAdd() {
 function paintPhrasePicks(root) {
   if (!root) return;
   loadFont('noto');
+  if (!window.__phFontHook && document.fonts) {
+    window.__phFontHook = true;
+    document.fonts.ready.then(() => {
+      if (S.panel === 'add') renderAdd();
+      if (S.sel) renderInspector(true);
+    });
+  }
   root.querySelectorAll('canvas[data-ph]').forEach(cvEl => {
     const pr = PHRASE_BY_ID[cvEl.dataset.ph];
     if (!pr) return;
@@ -5278,7 +5296,7 @@ function addPhrase(id) {
   const { w, h } = pageSize();
   const k = w / 834;
   const r = phraseRatio(pr.t);
-  el.h = (pr.v === 'plain' || pr.v === 'underline' ? 30 : 26) * k;
+  el.h = (pr.v === 'plain' || pr.v === 'underline' ? 34 : 28) * k;
   el.w = el.h * r;
   el.text = pr.t;
   el.opts = { variant: pr.v, preset: id };
