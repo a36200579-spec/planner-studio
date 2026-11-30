@@ -66,9 +66,9 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke
 .page-nav{display:flex;align-items:center;gap:2px;margin:0 auto;min-width:0}
 .page-pill{
   display:flex;align-items:center;gap:6px;padding:5px 9px;border-radius:8px;white-space:nowrap;
-  background:#FFFFFF;border:1px solid var(--line);font-size:12px;max-width:190px;
+  background:#FFFFFF;border:1px solid var(--line);font-size:12px;max-width:190px;min-width:0;overflow:hidden;
 }
-.page-pill #pageLabel{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.page-pill #pageLabel{max-width:96px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .page-count{color:var(--muted2);font-size:11px;font-variant-numeric:tabular-nums}
 .top-actions{display:flex;align-items:center;gap:2px;flex:0 0 auto}
 .icon-btn{
@@ -531,6 +531,14 @@ body.kbd .inspector{bottom:calc(var(--kb,0px) + 6px);height:auto;max-height:38dv
 body.kbd .stage-wrap{margin-bottom:0}
 body.kbd .side{bottom:calc(var(--kb,0px) + 6px);max-height:40dvh}
 
+@media (max-width:400px){
+  .page-pill{max-width:124px;padding:5px 7px;gap:4px}
+  .page-pill #pageLabel{max-width:58px}
+  .page-count{font-size:10.5px}
+  .page-nav .icon-btn{width:24px}
+  .top-actions .icon-btn{width:29px}
+  .solid-btn{padding:0 9px}
+}
 @media (max-width:560px){
   .brand-name{display:none}
   .brand{gap:0}
@@ -586,6 +594,7 @@ body.kbd .side{bottom:calc(var(--kb,0px) + 6px);max-height:40dvh}
 <symbol id="i-pages" viewBox="0 0 24 24"><path d="M6.5 3.5h8l4 4v13h-12z"/><path d="M14.5 3.5v4h4"/></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4.5h16v15H4z"/><path d="M4 10h16M4 15h16M9.5 4.5v15M15 4.5v15"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-newdoc" viewBox="0 0 24 24"><path d="M6.5 3.5h8l4 4v13h-12z"/><path d="M14.5 3.5v4h4"/><path d="M12.5 12v5M10 14.5h5"/></symbol>
 <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16c1.4 0 1.9-.9 1.9-1.9 0-1.5 1-2.1 2.3-2.1H18a2.5 2.5 0 0 0 2.5-2.5C20.5 8 16.7 4 12 4Z"/><circle cx="8.4" cy="10" r=".9"/><circle cx="11.6" cy="7.8" r=".9"/><circle cx="15.2" cy="9.2" r=".9"/></symbol>
 <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8.5 10.5 12 14l3.5-3.5"/><path d="M5 16.5v1.8A1.7 1.7 0 0 0 6.7 20h10.6a1.7 1.7 0 0 0 1.7-1.7v-1.8"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5"/></symbol>
@@ -616,6 +625,7 @@ body.kbd .side{bottom:calc(var(--kb,0px) + 6px);max-height:40dvh}
       <button class="icon-btn" id="btnNextPage" aria-label="다음 페이지"><svg><use href="#i-right"/></svg></button>
     </div>
     <div class="top-actions">
+      <button class="icon-btn" id="btnNew" aria-label="새로 만들기" title="새로 만들기"><svg><use href="#i-newdoc"/></svg></button>
       <button class="icon-btn" id="btnUndo" aria-label="되돌리기"><svg><use href="#i-undo"/></svg></button>
       <button class="icon-btn" id="btnRedo" aria-label="다시 실행"><svg><use href="#i-redo"/></svg></button>
       <button class="icon-btn" id="btnPreview" aria-label="미리보기"><svg><use href="#i-eye"/></svg></button>
@@ -1010,9 +1020,7 @@ function wrapText(ctx, text, maxW, ls, fontKey) {
   return out;
 }
 
-function drawLines(ctx, lines, x, yTop, st, ls, align, w) {
-  const lh = st.size * (st.lh || 1.4);
-  const base0 = st.size * 0.76;
+function drawLines(ctx, lines, x, firstBaseline, pitch, ls, align, w) {
   ctx.textBaseline = 'alphabetic';
   ctx.textAlign = 'left';
   for (let i = 0; i < lines.length; i++) {
@@ -1022,49 +1030,82 @@ function drawLines(ctx, lines, x, yTop, st, ls, align, w) {
     let lx = x;
     if (align === 'center') lx = x + (w - lw) / 2;
     else if (align === 'right') lx = x + w - lw;
-    const by = yTop + base0 + i * lh;
+    const by = firstBaseline + i * pitch;
     if (!ls) { ctx.fillText(line, lx, by); }
     else {
       let cx = lx;
       for (const ch of line) { ctx.fillText(ch, cx, by); cx += ctx.measureText(ch).width + ls; }
     }
   }
-  return lines.length * lh;
+  return lines.length * pitch;
+}
+
+/* 글씨체마다 실제 글자가 차지하는 위(asc)·아래(desc) 높이를 잰다.
+   예전에는 size*0.76을 기준선으로 고정해서, 위로 솟는 글씨체(고운바탕·명조 등)는
+   글자 윗부분이, 아래로 내려오는 글씨체는 아랫부분이 박스 경계에서 잘렸다. */
+function inkBox(ctx, lines) {
+  let asc = 0, desc = 0, seen = false;
+  for (const line of lines) {
+    if (!line) continue;
+    let m = null;
+    try { m = ctx.measureText(line); } catch (e) { m = null; }
+    if (!m) continue;
+    const a = Number(m.actualBoundingBoxAscent);
+    const d = Number(m.actualBoundingBoxDescent);
+    if (!isFinite(a) || !isFinite(d)) continue;
+    if (a > asc) asc = a;
+    if (d > desc) desc = d;
+    seen = true;
+  }
+  return seen ? { asc, desc } : null;
+}
+
+/* 텍스트 요소 하나의 줄·줄간격·글자 높이를 계산한다 (그리기와 검사에서 같이 씀) */
+function textLayout(ctx, el) {
+  const st = el.style || {}, box = el.boxPad || 0;
+  const text = String(el.text == null ? '' : el.text);
+  const fk = (st.font || 'serif') + (st.weight || 400) + (st.italic ? 'i' : '');
+  const maxW = Math.max(1, el.w - box * 2);
+  const build = (sz) => {
+    ctx.font = fontCss(st, sz, st.weight);
+    let lines, pitch;
+    if (st.nowrap) { lines = text.split('\n'); pitch = sz * (st.lh || 1.3); }
+    else { lines = wrapText(ctx, text, maxW, st.ls || 0, fk + '|' + sz); pitch = sz * (st.lh || 1.4); }
+    const ink = inkBox(ctx, lines) || { asc: sz * 0.86, desc: sz * 0.24 };
+    let wide = 0;
+    for (const l of lines) if (l) wide = Math.max(wide, measureW(ctx, l, st.ls || 0));
+    return { size: sz, lines, pitch, asc: ink.asc, desc: ink.desc, wide };
+  };
+  const availH = Math.max(1, el.h - box * 2);
+  const needH = o => (Math.max(1, o.lines.length) - 1) * o.pitch + o.asc + o.desc;
+  let out = build(st.size || 20);
+  /* 넘칠 때: 글씨가 작아질 수 있는 요소는 줄이면서 박스 안에 맞춘다 */
+  let guard = 0;
+  while (st.shrink && (needH(out) > availH + 0.5 || out.wide > maxW + 0.5) && out.size > 5 && guard++ < 26) {
+    out = build(out.size - Math.max(0.6, out.size * 0.06));
+  }
+  return out;
 }
 
 /* draws a text element into its local box */
 function drawTextEl(ctx, el) {
-  const st = el.style, box = el.boxPad || 0;
-  const text = el.text == null ? '' : el.text;
+  const st = el.style || {}, box = el.boxPad || 0;
+  const text = String(el.text == null ? '' : el.text);
   if (!text.trim()) return;
   ctx.save();
+  const L = textLayout(ctx, el);
+  /* 위아래로 살짝 여유를 두고 자른다 — 경계에 딱 붙은 글자의 안티에일리어싱까지 지우지 않게 */
+  const padY = Math.max(1.5, L.size * 0.12);
   ctx.beginPath();
-  ctx.rect(0, 0, el.w, el.h);
+  ctx.rect(-2, -padY, el.w + 4, el.h + padY * 2);
   ctx.clip();
   ctx.fillStyle = st.color || '#1A1C1F';
-  let size = st.size || 20;
-  let fontKeyBase = (st.font || 'serif') + (st.weight || 400) + (st.italic ? 'i' : '');
-  let lines, lh;
-  ctx.font = fontCss(st, size, st.weight);
-  if (st.nowrap) {
-    lines = text.split('\n');
-    lh = size * (st.lh || 1.3);
-  } else {
-    lines = wrapText(ctx, text, el.w - box * 2, st.ls || 0, fontKeyBase + '|' + size);
-    lh = size * (st.lh || 1.4);
-    let guard = 0;
-    while (st.shrink && lines.length * lh > el.h - box && size > 5 && guard++ < 24) {
-      size -= Math.max(0.6, size * 0.06);
-      ctx.font = fontCss(st, size, st.weight);
-      lines = wrapText(ctx, text, el.w - box * 2, st.ls || 0, fontKeyBase + '|' + size);
-      lh = size * (st.lh || 1.4);
-    }
-  }
-  const totalH = lines.length * lh;
+  const avail = el.h - box * 2;
+  const H = (Math.max(1, L.lines.length) - 1) * L.pitch + L.asc + L.desc;
   let top = box;
-  if (st.valign === 'middle') top = (el.h - totalH) / 2 + (lh - size) / 2;
-  else if (st.valign === 'bottom') top = el.h - totalH - box;
-  drawLines(ctx, lines, box, top, { size, lh }, st.ls || 0, st.align || 'left', el.w - box * 2);
+  if (st.valign === 'middle') top = box + (avail - H) / 2;
+  else if (st.valign === 'bottom') top = el.h - box - H;
+  drawLines(ctx, L.lines, box, top + L.asc, L.pitch, st.ls || 0, st.align || 'left', el.w - box * 2);
   ctx.restore();
 }
 
@@ -4302,7 +4343,7 @@ function buildPlannerFromAnswers(a) {
 const S = {
   doc: null, pi: 0, sel: null, zoom: 1, off: { x: 0, y: 0 }, fit: 1,
   mode: 'edit', preview: false, itab: 'content', panel: null, loading: true,
-  restoreZoom: null, focusZoom: false, addOpen: null, stkCat: null
+  restoreZoom: null, focusZoom: false, addOpen: null, stkCat: null, hasPrev: false
 };
 const cv = $('#cv'), ov = $('#ov');
 const ctx = cv.getContext('2d'), octx = ov.getContext('2d');
@@ -4849,6 +4890,8 @@ async function loadDoc() {
     try { const raw = localStorage.getItem('planner-v3') || localStorage.getItem('planner-v2'); if (raw) saved = JSON.parse(raw); } catch (e) { }
   }
   if (saved && saved.doc && Array.isArray(saved.doc.pages) && saved.doc.pages.length) {
+    /* 빈 페어지만 저장돼 있고 새로 만든 것이 없으면, 다시 들어왔을 때도 「새로 만들기」 화면부터 */
+    if (docLooksEmpty(saved.doc)) return false;
     S.doc = saved.doc;
     if (!S.doc.size || !SIZES[S.doc.size]) S.doc.size = 'ipad-p';
     S.pi = clamp(saved.pi || 0, 0, S.doc.pages.length - 1);
@@ -5437,6 +5480,7 @@ function renderPages() {
   html += '<div class="row" style="margin-top:6px"><button class="chip wide" data-act="linkSetWeeks" style="flex:1">+ 한 달 주간</button><button class="chip wide" data-act="linkSetDays" style="flex:1">+ 한 달 데일리까지</button></div>';
   html += '<p class="hintline">달력 날짜를 누르면 그 주·그날 페이지로 넘어가요. 위 버튼은 이번 달치를 자동으로 만들어 붙여요.</p>';
   html += '<button class="chip wide" data-act="openWizard" style="width:100%;margin-top:6px">새로 만들기</button>';
+  if (S.hasPrev) html += '<button class="chip wide" data-act="restorePrev" style="width:100%;margin-top:6px">직전 플래너 불러오기</button>';
   html += '</div>';
 
   const p = curPage();
@@ -6615,7 +6659,8 @@ function handleAction(act, d, btn) {
     case 'redo': redo(); break;
     case 'closePanel': closePanel(); break;
     case 'closeInsp': closeInspector(); break;
-    case 'openWizard': closePanel(); closeInspector(); startWizard(); break;
+    case 'openWizard': closePanel(); closeInspector(); startNewPlanner(); break;
+    case 'restorePrev': closePanel(); restorePrevPlanner(); break;
     /* wizard */
     case 'themeCat': themeTab = d.v; renderStyle(); break;
     case 'lineFeel': setLineFeel(d.v); break;
@@ -7266,6 +7311,45 @@ function startWizard() {
   preloadFonts();
   renderWizard();
 }
+
+/* 지금 만들던 플래너는 따로 하나 저장해 두고 새로 시작한다.
+   「페이지」 패널의 「직전 플래너 불러오기」로 되돌릴 수 있다. */
+async function backupDocForNew() {
+  if (!S.doc || !Array.isArray(S.doc.pages) || !S.doc.pages.length) return;
+  const ok = await idbSet('doc-prev', { doc: S.doc, pi: S.pi, at: Date.now() });
+  if (ok) S.hasPrev = true;
+}
+function docLooksEmpty(doc) {
+  if (!doc || !Array.isArray(doc.pages) || doc.pages.length !== 1) return false;
+  const p = doc.pages[0];
+  return !p || !Array.isArray(p.els) || p.els.length === 0;
+}
+/* 상단 + 버튼·패널의 「새로 만들기」 — 항상 같은 시작 화면으로 간다 */
+async function startNewPlanner() {
+  const pages = (S.doc && S.doc.pages) || [];
+  const hasWork = pages.length > 1 || pages.some(p => (p.els || []).length > 0);
+  if (hasWork) {
+    const ok = window.confirm('새로 만들기 화면으로 갈까요?\n\n지금 화면의 플래너는 「페이지」 패널의 「직전 플래너 불러오기」로 되살릴 수 있어요.');
+    if (!ok) return;
+    await backupDocForNew();
+  }
+  startWizard();
+}
+async function restorePrevPlanner() {
+  const prev = await idbGet('doc-prev');
+  if (!prev || !prev.doc || !Array.isArray(prev.doc.pages) || !prev.doc.pages.length) {
+    S.hasPrev = false; toast('되돌릴 플래너가 없어요'); return;
+  }
+  await idbSet('doc-prev', { doc: S.doc, pi: S.pi, at: Date.now() });
+  S.doc = prev.doc;
+  if (!S.doc.size || !SIZES[S.doc.size]) S.doc.size = 'ipad-p';
+  S.pi = clamp(prev.pi || 0, 0, S.doc.pages.length - 1);
+  S.sel = null; S.zoom = 1;
+  HIST.stack = []; HIST.i = -1;
+  computeFit(); centerPage(); syncNav(); snapshot(); afterDocChange(); updateChrome(); resizeCanvas();
+  closeInspector();
+  toast('직전 플래너로 돌아왔어요');
+}
 function wizFlow() {
   if (!WIZ.mode) return ['method'];
   return WIZ.mode === 'theme' ? ['method', 'theme', 'span', 'name'] : ['method', 'type', 'paper', 'mood', 'widgets'];
@@ -7493,6 +7577,7 @@ $('#btnUndo').addEventListener('click', undo);
 $('#btnRedo').addEventListener('click', redo);
 $('#btnPreview').addEventListener('click', togglePreview);
 $('#btnExportTop').addEventListener('click', () => openPanel('export'));
+$('#btnNew').addEventListener('click', () => { closeInspector(); startNewPlanner(); });
 $('#btnPageList').addEventListener('click', () => openPanel('pages'));
 $('#btnPrevPage').addEventListener('click', () => { if (S.pi > 0) { S.pi--; S.sel = null; closeInspector(); afterDocChange(true); } });
 $('#btnNextPage').addEventListener('click', () => { if (S.pi < S.doc.pages.length - 1) { S.pi++; S.sel = null; closeInspector(); afterDocChange(true); } });
@@ -7646,6 +7731,7 @@ async function boot() {
   const hint = $('#stageHint');
   if (hint) hint.textContent = window.innerWidth < 500 ? '콕 눌러서 고치기' : '클릭해서 고치기';
   const had = await loadDoc();
+  S.hasPrev = !!(await idbGet('doc-prev'));
   if (!had) {
     WIZ = defaultWiz();
     makeDoc(['blank']);
