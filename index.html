@@ -1526,44 +1526,42 @@ DRAW.month = (ctx, el, env) => {
       ctx.fill(); ctx.restore();
     }
     /* 날짜 숫자 — 위쪽에만 */
-    const numCy = detail ? y0 + Math.min(rowH * .3, numSize * .8) : y0 + rowH * (showHol ? .34 : 0.42);
+    const numCy = detail ? y0 + Math.min(rowH * .3, numSize * .95) : y0 + rowH * (showHol ? .34 : 0.42);
     if (style === 'cute' && isToday && !undated) {
       ctx.save(); ctx.beginPath(); ctx.arc(x0 + cw / 2, numCy, numSize * .95, 0, Math.PI * 2); ctx.fillStyle = hexA(tint, .32); ctx.fill(); ctx.restore();
     }
-    ctx.textBaseline = 'middle';
+    ctx.textBaseline = detail ? 'alphabetic' : 'middle';
     if (!undated) {
       ctx.font = fontCss(st, numSize, detail ? 600 : 400);
       ctx.fillStyle = col;
       ctx.textAlign = detail ? 'left' : 'center';
       ctx.fillText(String(dn), detail ? x0 + 4 : x0 + cw / 2, numCy);
     }
-    /* 아래 줄: 음력(왼쪽) · 공휴일(오른쪽/가운데) */
-    const footY = y0 + rowH - Math.min(rowH * .2, 11);
-    let lunarW = 0;
-    if (showLunar && !undated) {
-      const lu = solarToLunar(date);
-      if (lu) {
-        const lt = (lu.leap ? '윤' : '') + lu.m + '.' + lu.d;
-        ctx.font = fontCss(st, lunarFs, 400);
-        ctx.fillStyle = hexA(ink, .55); ctx.textAlign = 'left';
-        ctx.fillText(lt, x0 + 3.5, footY);
-        lunarW = ctx.measureText(lt).width + 6;
+    /* 상세형: 음력은 날짜 숫자 바로 옆에, 공휴일 이름은 그 아래 줄에 (칸 안에서만) */
+    if (detail && !undated) {
+      let textX = x0 + 4 + ctx.measureText(String(dn)).width + 4;
+      if (showLunar) {
+        const lu = solarToLunar(date);
+        if (lu) {
+          const lt = (lu.leap ? '윤' : '') + lu.m + '.' + lu.d;
+          ctx.font = fontCss(st, lunarFs, 400);
+          ctx.fillStyle = hexA(ink, .58); ctx.textAlign = 'left';
+          ctx.fillText(lt, textX, numCy - 1);
+          textX += ctx.measureText(lt).width + 5;
+        }
       }
-    }
-    if (holName && !undated && showHol) {
+      if (holName && showHol) {
+        ctx.font = fontCss(st, holFs, 500);
+        ctx.fillStyle = '#D9646F'; ctx.textAlign = 'left';
+        const label = fitLabel(HOL_SHORT[holName] || holName, cw - 8);
+        const hy = Math.min(numCy + holFs * 1.55, y0 + rowH * 0.62);
+        ctx.fillText(label, x0 + 4, hy);
+      }
+    } else if (holName && !undated && showHol) {
       ctx.font = fontCss(st, holFs, 500);
-      ctx.fillStyle = '#D9646F';
-      const label0 = HOL_SHORT[holName] || holName;
-      if (detail) {
-        const maxW = cw - 6 - lunarW;
-        const label = fitLabel(label0, maxW);
-        ctx.textAlign = 'right';
-        ctx.fillText(label, x0 + cw - 3.5, footY);
-      } else {
-        const label = fitLabel(label0, cw - 4);
-        ctx.textAlign = 'center';
-        ctx.fillText(label, x0 + cw / 2, y0 + rowH - Math.min(rowH * .18, 8));
-      }
+      ctx.fillStyle = '#D9646F'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const label = fitLabel(HOL_SHORT[holName] || holName, cw - 4);
+      ctx.fillText(label, x0 + cw / 2, y0 + rowH - Math.min(rowH * .18, 8));
     }
     if (!detail && style === 'cute' && holName && cw >= 46 && rowH >= 28 && !showHol) {
       ctx.save(); ctx.fillStyle = hexA('#EF9BAD', .85); heartPath(ctx, x0 + cw - 9, y0 + 9, 4); ctx.fill(); ctx.restore();
