@@ -8372,7 +8372,7 @@ async function cloudRender() {
   h += '<div class="cloud-save"><input id="cloudName" maxlength="40" value="' + escAttr(curName) + '" placeholder="플래너 이름" aria-label="플래너 이름"><button data-cact="save">' + (savedNow ? '지금 저장' : '이 플래너 저장') + '</button></div>';
   h += '<div class="cloud-status" id="cloudStatus">' + esc(CLOUD.status || '') + '</div>';
   h += '<div class="cloud-err" id="cloudErr">' + esc(CLOUD.err || '') + '</div>';
-  if (!u) h += '<p class="cloud-note">로그인하지 않아도 만들기와 PDF·PNG 저장은 그대로 됩니다. 플래너는 내 계정에만 저장되고 다른 사람은 볼 수 없어요.</p>';
+  if (!u) h += '<p class="cloud-note">로그인하지 않아도 만들기와 PDF·PNG 저장은 그대로 됩니다. 지금은 플래너가 이 기기에만 저장돼요.</p>';
   else h += '<p class="cloud-note">이 기기에 있는 플래너는 자동으로 클라우드에도 저장돼요.</p>';
 
   body.innerHTML = h;
@@ -8411,6 +8411,7 @@ async function cloudOpenPlanner(id) {
   S.sel = null; S.zoom = 1;
   HIST.stack = []; HIST.i = -1;
   computeFit(); centerPage(); syncNav(); snapshot(); afterDocChange(); updateChrome(); resizeCanvas();
+  if (S.panel) { try { renderPanel(); } catch (e) { } }
   closeInspector();
   await saveNow();
   cloudCloseSheet();
@@ -8531,7 +8532,10 @@ const api = {
   async save() { throw new Error('not_configured'); },
   async load() { throw new Error('not_configured'); },
   async remove() { },
-  async rename() { }
+  async rename() { },
+  /* 검증용 */
+  _packDoc: (t) => packDoc(t),
+  _unpackDoc: (r) => unpackDoc(r)
 };
 window.PSCloud = api;
 document.dispatchEvent(new CustomEvent('pscloud'));
