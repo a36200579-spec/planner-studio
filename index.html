@@ -8129,7 +8129,7 @@ window.__ps = {
    ========================================================= */
 const CLOUD = {
   api: null, user: null, signing: false, err: '', status: '', authMode: 'signin', emailDraft: '',
-  libIndex: null, libBusy: false
+  libIndex: null, libBusy: false, uploading: false
 };
 
 const GOOGLE_ICON = '<svg class="cloud-gicon" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
@@ -8317,6 +8317,7 @@ async function cloudInit() {
         CLOUD.status = '';
         CLOUD.err = '';
         CLOUD.libIndex = null;
+        CLOUD.uploadBlocked = false;
         if (CLOUD.user && S.doc && S.doc.libId) plannerAutoSave();
       }
       paintAccountBtn();
@@ -8410,6 +8411,28 @@ async function cloudRender() {
 
   body.innerHTML = h;
   body._items = items;
+  if (u && api && api.enabled && !CLOUD.uploadBlocked) setTimeout(() => uploadLocalOnly(items), 250);
+}
+
+/* 로그인했을 때 이 기기에만 있던 플래너를 계정에도 한 번 올려 줍니다. */
+async function uploadLocalOnly(items) {
+  if (CLOUD.uploading) return;
+  const todo = (items || []).filter(it => it && it.onDevice && !it.inCloud);
+  if (!todo.length) return;
+  CLOUD.uploading = true;
+  let done = 0;
+  try {
+    for (const it of todo) {
+      const rec = await libGet(it.id);
+      if (!rec || !rec.doc) { it.inCloud = true; continue; }
+      const payload = JSON.stringify({ doc: rec.doc, pi: rec.pi || 0 });
+      try {
+        await CLOUD.api.save(it.id, payload, { name: it.name || rec.doc.title, pages: (rec.doc.pages || []).length, size: rec.doc.size });
+        it.inCloud = true; done++;
+      } catch (e) { CLOUD.err = cloudErrText(e); CLOUD.uploadBlocked = true; break; }
+    }
+    if (done) { CLOUD.status = '이 기기의 플래너 ' + done + '개를 계정에도 저장했어요 · ' + hhmm(); CLOUD.cloudList = null; cloudRender(); }
+  } finally { CLOUD.uploading = false; }
 }
 
 async function cloudOpenPlanner(id) {
