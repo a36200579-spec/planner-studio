@@ -1899,9 +1899,22 @@ DRAW.box = (ctx, el) => {
     drawCaps(ctx, o.title, pad, pad + fs + 1, fs, hexA(ink, .82), o.titleLs == null ? 1.6 : o.titleLs, 'left', el.w, fontCss(st, fs, 500));
   }
   const inner = o.pattern || 'lines';
-  if (inner !== 'blank') {
+  const area = { x: pad, y: pad + titleH, w: el.w - pad * 2, h: el.h - pad * 2 - titleH };
+  if (inner === 'lines' && area.h > 8) {
+    /* 줄은 칸 높이에 맞춰 고르게 — 아래가 비어 보이지 않게 */
+    const step0 = o.step || 24;
+    const n = Math.max(1, Math.floor(area.h / step0));
+    const stp = area.h / (n + 1);
+    ctx.save();
+    ctx.strokeStyle = hexA(line, .45); ctx.lineWidth = .55;
+    for (let i = 1; i <= n; i++) {
+      const y = area.y + stp * i;
+      ctx.beginPath(); ctx.moveTo(area.x, y); ctx.lineTo(area.x + area.w, y); ctx.stroke();
+    }
+    ctx.restore();
+  } else if (inner !== 'blank') {
     const step = o.step || (inner === 'grid' ? 16 : 24);
-    insidePattern(ctx, inner, pad, pad + titleH, el.w - pad * 2, el.h - pad * 2 - titleH, hexA(line, .45), step);
+    insidePattern(ctx, inner, area.x, area.y, area.w, area.h, hexA(line, .45), step);
   }
   ctx.restore();
 };
