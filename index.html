@@ -226,10 +226,11 @@ body.insp .zoombar{bottom:8px}
 .swrow{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;-webkit-overflow-scrolling:touch}
 .wdrows{margin-top:8px;display:flex;flex-direction:column;gap:5px}
 .wdrow{display:flex;align-items:center;gap:5px}
-.wdrow .swrow{flex:1 1 auto;gap:4px;padding:0;overflow:visible}
-.wdrow .sw{width:18px;flex:0 0 18px}
+.wdrow .swrow{flex:1 1 auto;gap:5px;padding:0;overflow:visible;align-items:center}
+.wdrow .sw{width:17px;height:17px;flex:0 0 17px;aspect-ratio:auto}
 .wdrow .wdnm{width:16px;flex:0 0 16px;text-align:center;justify-content:center;color:var(--muted)}
 .wdrow .colpick{width:26px;height:24px;flex:0 0 26px}
+.wdpick::after{display:none}
 .sw-s{flex:0 0 26px;width:26px;height:26px;aspect-ratio:auto}
 .pagepick{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
 .pp{display:flex;align-items:center;gap:5px;font-size:11.5px;padding:7px 8px;border-radius:8px;background:#F4F5F6;color:#3F4247;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -820,7 +821,14 @@ function loadFont(id) {
 function loadFontsOf(page) {
   if (!page) return;
   loadFont('serif'); loadFont('noto');
-  page.els.forEach(el => { if (el.style && el.style.font) loadFont(el.style.font); });
+  page.els.forEach(el => {
+    if (el.style && el.style.font) loadFont(el.style.font);
+    /* 달력 요일·날짜는 본문과 다른 글씨체를 쓸 수 있다 */
+    if (el.opts) {
+      if (el.opts.wdFont) loadFont(el.opts.wdFont);
+      if (el.opts.dateFont) loadFont(el.opts.dateFont);
+    }
+  });
 }
 /* 글씨체 목록을 열 때 전부 미리 요청 — 이름이 각자 글씨체로 바로 보이도록 */
 function preloadFonts() {
@@ -6073,7 +6081,7 @@ function wdColorRows(o) {
     const cur = (o.wdColors && o.wdColors[i]) || WD_DEFAULT[i];
     return '<div class="irow wdrow"><span class="ilabel wdnm">' + nm + '</span>' +
       swatchRow('opts', 'wdColors.' + i, cur, quick) +
-      '<label class="colpick" title="' + nm + '요일 색"><input type="color" data-color="opts.wdColors.' + i + '" value="' + cur + '" aria-label="' + nm + '요일 색"></label></div>';
+      '<label class="colpick wdpick" style="background:' + cur + '" title="' + nm + '요일 색"><input type="color" data-color="opts.wdColors.' + i + '" value="' + cur + '" aria-label="' + nm + '요일 색"></label></div>';
   }).join('') + '</div>';
 }
 
@@ -7679,6 +7687,8 @@ async function preloadImages() {
 
 async function ensureFonts() {
   if (!document.fonts) return;
+  /* PDF는 캔버스로 그리므로, 문서 어느 페이지에서든 쓰는 글씨체를 먼저 요청해 둔다 */
+  try { (S.doc.pages || []).forEach(p => loadFontsOf(p)); } catch (e) { }
   try { await document.fonts.ready; } catch (e) { }
 }
 
