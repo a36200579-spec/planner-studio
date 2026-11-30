@@ -1342,7 +1342,8 @@ function minicalGeom(el, page) {
   const titleH = compact ? clamp(el.h * 0.075, 8.5, 13) : clamp(el.h * 0.095, 11, 20);
   const weekH = compact ? clamp(el.h * 0.07, 7.5, 12) : clamp(el.h * 0.08, 9, 16);
   const headH = titleH + weekH;
-  return { y: y, m: m, days: days, start: start, lead: lead, headH: headH, titleH: titleH, weekH: weekH, cw: el.w / 7, rowH: (el.h - headH) / 6 };
+  const rows = Math.ceil((lead + days) / 7);
+  return { y: y, m: m, days: days, start: start, lead: lead, rows: rows, headH: headH, titleH: titleH, weekH: weekH, cw: el.w / 7, rowH: (el.h - headH) / Math.max(4, rows) };
 }
 /* ---------- 달력 칸 → 페이지 하이퍼링크 ---------- */
 function pageDateOf(page) {
@@ -1502,7 +1503,7 @@ DRAW.month = (ctx, el, env) => {
   }
 
   /* 날짜 · 음력 · 공휴일 — 칸 높이에 따라 표시 항목을 줄여 겹치지 않게 */
-  const numSize = clamp(Math.min(cw * (detail ? .24 : .30), rowH * (detail ? .24 : .30)), 5.5, detail ? 15 : 22);
+  const numSize = clamp(Math.min(cw * (detail ? .26 : .30), rowH * (detail ? .26 : .30)), 5.5, detail ? 18 : 22);
   const lunarFs = clamp(Math.min(cw * .15, rowH * .16), 4.2, 7);
   const holFs = clamp(Math.min(cw * .17, rowH * .19), 4.4, 8.4);
   const showLunar = detail && rowH >= 30 && cw >= 26;
@@ -2154,7 +2155,7 @@ DRAW.minical = (ctx, el, env) => {
       drawCaps(ctx, DAY_EN[idx].slice(0, 1), i * cw, wkCy + wkFs * 0.36, wkFs, col, 0, 'center', cw, fontCss(st, wkFs, 500));
     }
   }
-  const numFs = clamp(Math.min(cw * 0.50, rowH * 0.46), 4.8, 11.5);
+  const numFs = clamp(Math.min(cw * 0.52, rowH * 0.52), 4.8, 13);
   const lunarFs = clamp(cw * 0.28, 3.4, 5.4);
   const lunarOK = style === 'detail' && rowH >= 21 && cw >= 17;
   ctx.save();
