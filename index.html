@@ -5546,7 +5546,7 @@ function renderStyle() {
     renderThumb(c, page, 1);
   });
   Object.keys(TEXTURES).forEach(k => {
-    const c = sideBody.querySelector('[data-tex="' + k + '"]');
+    const c = sideBody.querySelector('canvas[data-tex="' + k + '"]');
     if (c) {
       const w = c.width = 160, h = c.height = 90;
       const g = c.getContext('2d');
@@ -5556,7 +5556,7 @@ function renderStyle() {
     }
   });
   PATTERNS.forEach(pt => {
-    const c = sideBody.querySelector('[data-pat="' + pt.id + '"]');
+    const c = sideBody.querySelector('canvas[data-pat="' + pt.id + '"]');
     if (c) {
       const w = c.width = 160, h = c.height = 90;
       const g = c.getContext('2d');
