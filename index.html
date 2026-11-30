@@ -1503,7 +1503,7 @@ DRAW.month = (ctx, el, env) => {
   }
 
   /* 날짜 · 음력 · 공휴일 — 칸 높이에 따라 표시 항목을 줄여 겹치지 않게 */
-  const numSize = clamp(Math.min(cw * (detail ? .26 : .30), rowH * (detail ? .26 : .30)), 5.5, detail ? 18 : 22);
+  const numSize = clamp(Math.min(cw * (detail ? .26 : .30), rowH * (detail ? .26 : .30)), 5.5, detail ? 20 : 22);
   const lunarFs = clamp(Math.min(cw * .15, rowH * .16), 4.2, 7);
   const holFs = clamp(Math.min(cw * .17, rowH * .19), 4.4, 8.4);
   const showLunar = detail && rowH >= 30 && cw >= 26;
@@ -2154,8 +2154,7 @@ DRAW.minical = (ctx, el, env) => {
     }
   }
   const numFs = clamp(Math.min(cw * 0.52, rowH * 0.52), 4.8, 13);
-  const lunarFs = clamp(cw * 0.28, 3.4, 5.4);
-  const lunarOK = style === 'detail' && rowH >= 21 && cw >= 17;
+  const lunarOK = style === 'detail' && rowH >= 26 && cw >= 20;
   ctx.save();
   ctx.textBaseline = 'middle';
   if (!undated) {
@@ -2178,11 +2177,13 @@ DRAW.minical = (ctx, el, env) => {
       ctx.fillStyle = col; ctx.textAlign = 'center';
       ctx.fillText(String(d), cx, cy);
       if (lunarOK) {
+        /* 연간·미니 달력에서는 음력 글씨가 너무 작아 겹쳐 보이므로
+           음력 1일만 작은 점으로 표시한다 (큰 먼슬리에서 음력 날짜를 다 보여줌) */
         const lu = solarToLunar(date);
-        if (lu && (lu.d === 1 || hn)) {
-          ctx.font = fontCss(st, lunarFs, 400);
-          ctx.fillStyle = hn ? '#D9646F' : hexA(ink, .55);
-          ctx.fillText(lu.d === 1 ? (lu.leap ? '윤' : '') + lu.m + '.1' : String(lu.d), cx, cy + numFs * 0.62 + lunarFs * 1.15);
+        if (lu && lu.d === 1) {
+          ctx.beginPath();
+          ctx.arc(cx, cy + numFs * 0.66, Math.max(1, Math.min(cw * 0.05, 1.8)), 0, Math.PI * 2);
+          ctx.fillStyle = hexA(ink, .5); ctx.fill();
         }
       }
     }
