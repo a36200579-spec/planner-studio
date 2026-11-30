@@ -3779,7 +3779,7 @@ TPL.push({ id: 'habit-land', label: '가로 해빗', type: 'habit', desc: '가�
 
 /* ---------------- 스터디 / 식단 / 가계부 / 기록 ---------------- */
 TPL.push({
-  id: 'study', label: '스터디 플래너', type: 'day', desc: '시간표 + 약점 노트', land: false,
+  id: 'study', label: '스터디 데일리', type: 'day', desc: '시간표 + 약점 노트', land: false,
   build(l, theme) {
     const g = geoOf(false), th = TH(theme), m = g.m, W = g.W, els = [];
     els.push(titleEl(m, 46, 500, 'STUDY', 40));
@@ -6143,14 +6143,14 @@ function inspContent(el) {
       fontSelect('opts', 'dateFont', o.dateFont, '날짜', '날짜 · 본문과 같음') + '</div>' +
       '<div class="isec"><div class="scaps">칸 꾸미기</div>' +
       '<div class="irow"><span class="ilabel">배경</span>' + swatchRow('opts', 'cellFill', curFill, ['#FFF2F5', '#FDE7EC', '#EAF2E6', '#E7EFF6', '#F4EEF8', '#FDF4E0']) +
-      '<label class="colpick" title="칸 배경색"><input type="color" data-color="opts.cellFill" value="' + (curFill || '#FFF2F5') + '" aria-label="칸 배경색"></label>' +
+      '<label class="colpick wdpick" style="background:' + (curFill || '#FFF2F5') + '" title="칸 배경색"><input type="color" data-color="opts.cellFill" value="' + (curFill || '#FFF2F5') + '" aria-label="칸 배경색"></label>' +
       '<button class="chip' + (!curFill ? ' on' : '') + '" data-act="clearOpt" data-k="cellFill">없음</button></div>' +
       '<div class="irow" style="margin-top:6px"><span class="ilabel">농도</span><div class="seg row-grow">' +
       [['0.25', '연하게'], ['0.42', '보통'], ['0.65', '진하게']].map(([v, l]) =>
         '<button data-act="set" data-scope="opts" data-k="cellFillA" data-v="' + v + '" class="' + (Math.abs((o.cellFillA == null ? .42 : o.cellFillA) - +v) < .01 ? 'on' : '') + '">' + l + '</button>').join('') + '</div></div>' +
       '<div class="irow" style="margin-top:6px"><span class="ilabel">모서리</span>' + stepper('cellRadius', 'opts', o.cellRadius == null ? 4 : o.cellRadius, 0, 20, 1, '') +
       '<span class="ilabel" style="margin-left:8px">요일 띠</span>' +
-      '<label class="colpick" title="요일 띠 배경"><input type="color" data-color="opts.headFill" value="' + (o.headFill || '#FFF2F5') + '" aria-label="요일 띠 배경"></label>' +
+      '<label class="colpick wdpick" style="background:' + (o.headFill || '#FFF2F5') + '" title="요일 띠 배경"><input type="color" data-color="opts.headFill" value="' + (o.headFill || '#FFF2F5') + '" aria-label="요일 띠 배경"></label>' +
       '<button class="chip' + (!o.headFill ? ' on' : '') + '" data-act="clearOpt" data-k="headFill">없음</button></div>' + '</div>';
     h += colorBlock('격자선 색', 'style', 'line', el.style.line, INKS);
   }
