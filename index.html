@@ -587,6 +587,51 @@ body.kbd .side{bottom:calc(var(--kb,0px) + 6px);max-height:40dvh}
 .stk-row{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
 .tape-row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
 .tape-row .tpick span{font-size:9px}
+
+/* ================= 내 플래너 (구글 로그인 · 클라우드) ================= */
+.acc-btn{position:relative}
+.acc-btn .acc-dot{position:absolute;right:4px;bottom:4px;width:7px;height:7px;border-radius:50%;background:#2E9E6B;border:1.5px solid #FFFFFF;display:none}
+.acc-btn.on .acc-dot{display:block}
+.acc-btn svg{width:19px;height:19px}
+.acc-av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#1F2226;color:#FFFFFF;font-size:11px;font-weight:600;letter-spacing:0;overflow:hidden;line-height:1}
+.acc-av img{width:100%;height:100%;object-fit:cover;display:block}
+.cloud-layer{position:fixed;inset:0;z-index:84;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 12px 24px;align-items:center;justify-content:center}
+.cloud-layer.on{display:flex}
+.cloud-scrim{position:fixed;inset:0;background:rgba(17,19,23,.34)}
+.cloud-card{position:relative;z-index:1;width:100%;max-width:440px;margin:auto;background:#FFFFFF;border-radius:14px;border:1px solid var(--line);box-shadow:0 12px 40px -12px rgba(0,0,0,.28);display:flex;flex-direction:column;max-height:calc(100dvh - 40px);overflow:hidden;isolation:isolate;filter:none!important}
+.cloud-top{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 4px 14px;flex:0 0 auto}
+.cloud-top b{font-size:14px;font-weight:600}
+.cloud-body{padding:4px 14px 16px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.cloud-lead{font-size:12px;color:var(--muted);line-height:1.65;margin:4px 0 12px}
+.cloud-google{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border-radius:10px;border:1px solid var(--line2);background:#FFFFFF;font-size:13px;font-weight:500;color:#1F2226}
+.cloud-google:active{background:#F7F8F9}
+.cloud-gicon{width:17px;height:17px;flex:0 0 17px}
+.cloud-note{font-size:11px;color:var(--muted2);line-height:1.65;margin:11px 0 0}
+.cloud-me{display:flex;align-items:center;gap:9px;padding:6px 0 12px;border-bottom:1px solid var(--line)}
+.cloud-me .nm{font-size:12.5px;font-weight:500;line-height:1.3}
+.cloud-me .em{font-size:10.5px;color:var(--muted2);margin-top:1px}
+.cloud-out{margin-left:auto;font-size:11px;color:var(--muted);padding:5px 8px;border-radius:7px;border:1px solid var(--line);white-space:nowrap}
+.cloud-out:active{background:#F7F8F9}
+.cloud-sec{display:flex;align-items:center;justify-content:space-between;margin:14px 0 2px}
+.cloud-sec span{font-size:11px;letter-spacing:.06em;color:var(--muted);display:block}
+.cloud-item{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cloud-item:last-child{border-bottom:0}
+.cloud-item .ci-main{flex:1 1 auto;min-width:0}
+.cloud-item .ci-name{font-size:12.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cloud-item .ci-meta{font-size:10.5px;color:var(--muted2);margin-top:2px}
+.cloud-item .ci-now{font-size:9.5px;color:#2E6F55;border:1px solid #D6E7DE;background:#F3FAF6;border-radius:5px;padding:1px 5px;margin-left:6px}
+.cloud-mini{font-size:11px;padding:5px 9px;border-radius:7px;border:1px solid var(--line2);color:#3F4247;white-space:nowrap;background:#FFFFFF}
+.cloud-mini:active{background:#F4F5F6}
+.cloud-mini.danger{color:var(--danger);border-color:#E8D5D3}
+.cloud-empty{font-size:12px;color:var(--muted2);padding:16px 2px;text-align:center;line-height:1.7}
+.cloud-save{display:flex;gap:6px;margin-top:10px}
+.cloud-save input{flex:1 1 auto;min-width:0;padding:9px 10px;border:1px solid var(--line2);border-radius:9px;font-size:12.5px;background:#FFFFFF}
+.cloud-save button{padding:0 13px;border-radius:9px;background:var(--accent);color:#FFFFFF;font-size:12.5px;font-weight:500;white-space:nowrap}
+.cloud-save button:disabled{opacity:.5}
+.cloud-status{font-size:10.5px;color:var(--muted2);margin-top:8px;text-align:right;min-height:14px}
+.cloud-err{font-size:11px;color:var(--danger);margin-top:8px;line-height:1.6}
+.cloud-spin{width:14px;height:14px;border-radius:50%;border:2px solid #D7D9DD;border-top-color:#3F4247;animation:cspin .7s linear infinite;display:inline-block;vertical-align:-2px}
+@keyframes cspin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -611,6 +656,7 @@ body.kbd .side{bottom:calc(var(--kb,0px) + 6px);max-height:40dvh}
 <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6.5 11h11v9h-11z"/><path d="M9 11V8.5a3 3 0 0 1 6 0V11"/></symbol>
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
 <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6.5V5h14v1.5M12 5v14M9 19h6"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="3.6"/><path d="M4.9 20c.4-3.4 3.4-5.6 7.1-5.6s6.7 2.2 7.1 5.6"/></symbol>
 </defs></svg>
 
 <div class="app" id="app">
@@ -629,6 +675,7 @@ body.kbd .side{bottom:calc(var(--kb,0px) + 6px);max-height:40dvh}
       <button class="icon-btn" id="btnUndo" aria-label="되돌리기"><svg><use href="#i-undo"/></svg></button>
       <button class="icon-btn" id="btnRedo" aria-label="다시 실행"><svg><use href="#i-redo"/></svg></button>
       <button class="icon-btn" id="btnPreview" aria-label="미리보기"><svg><use href="#i-eye"/></svg></button>
+      <button class="icon-btn acc-btn" id="btnAccount" aria-label="내 플래너" title="내 플래너"><svg><use href="#i-user"/></svg><span class="acc-dot"></span></button>
       <button class="solid-btn" id="btnExportTop">저장</button>
     </div>
   </header>
@@ -697,6 +744,17 @@ body.kbd .side{bottom:calc(var(--kb,0px) + 6px);max-height:40dvh}
 <div class="wiz-layer" id="wizard" role="dialog" aria-modal="true">
   <div class="wiz-scrim"></div>
   <div class="wiz-card" id="wizCard"></div>
+</div>
+
+<div class="cloud-layer" id="cloudLayer" role="dialog" aria-modal="true" aria-label="내 플래너">
+  <div class="cloud-scrim" data-cact="close"></div>
+  <div class="cloud-card">
+    <div class="cloud-top">
+      <b>내 플래너</b>
+      <button class="icon-btn" data-cact="close" aria-label="닫기"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="cloud-body" id="cloudBody"></div>
+  </div>
 </div>
 
 <input type="file" id="fileBg" accept="image/*" hidden>
@@ -4874,6 +4932,7 @@ let saveTimer = null;
 function queueSave() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => { saveNow(); }, 700);
+  if (typeof queueLibrarySave === 'function') queueLibrarySave();
 }
 async function saveNow() {
   if (!S.doc) return;
@@ -8055,6 +8114,584 @@ window.__ps = {
     return btoa(bin);
   }
 };
+
+/* =========================================================
+   내 플래너 · 기기 저장 + 구글 로그인 클라우드 동기화
+   ========================================================= */
+const CLOUD = {
+  api: null, user: null, signing: false, err: '', status: '',
+  libIndex: null, libBusy: false
+};
+
+const GOOGLE_ICON = '<svg class="cloud-gicon" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+
+function escAttr(s) { return esc(s).replace(/"/g, '&quot;'); }
+function hhmm() { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+function cloudWhen(ts) {
+  if (!ts) return '저장 시간 모름';
+  const diff = Date.now() - ts;
+  if (diff < 60000) return '방금';
+  if (diff < 3600000) return Math.floor(diff / 60000) + '분 전';
+  if (diff < 86400000) return Math.floor(diff / 3600000) + '시간 전';
+  if (diff < 172800000) return '어제';
+  const d = new Date(ts);
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+}
+
+/* ---- 기기 안의 플래너 목록 (IndexedDB) ---- */
+async function libIndex() {
+  if (CLOUD.libIndex) return CLOUD.libIndex;
+  let arr = null;
+  try { arr = await idbGet('lib-index'); } catch (e) { arr = null; }
+  if (!Array.isArray(arr)) arr = [];
+  CLOUD.libIndex = arr;
+  return arr;
+}
+async function libSaveIndex() { try { await idbSet('lib-index', CLOUD.libIndex || []); } catch (e) { } }
+async function libPut(id, doc, pi, meta) {
+  try { await idbSet('lib:' + id, { doc: doc, pi: pi, at: Date.now() }); } catch (e) { }
+  const arr = await libIndex();
+  const i = arr.findIndex(x => x.id === id);
+  const row = Object.assign({ id: id, createdAt: Date.now() }, meta || {});
+  if (i >= 0) arr[i] = Object.assign(arr[i], row);
+  else arr.unshift(row);
+  arr.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  await libSaveIndex();
+}
+async function libGet(id) { try { return await idbGet('lib:' + id); } catch (e) { return null; } }
+async function libDelete(id) {
+  try {
+    const db = await idb();
+    await new Promise((res) => {
+      const tx = db.transaction('kv', 'readwrite');
+      tx.objectStore('kv').delete('lib:' + id);
+      tx.oncomplete = () => res(true); tx.onerror = () => res(false);
+    });
+  } catch (e) { }
+  const arr = await libIndex();
+  const i = arr.findIndex(x => x.id === id);
+  if (i >= 0) arr.splice(i, 1);
+  await libSaveIndex();
+}
+
+/* ---- 저장 (기기 + 로그인했으면 클라우드) ---- */
+async function plannerSave(name, opts) {
+  if (!S.doc) return false;
+  opts = opts || {};
+  const id = S.doc.libId || ('p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7));
+  const nm = String(name || S.doc.title || '나의 플래너').trim() || '나의 플래너';
+  S.doc.title = nm;
+  S.doc.libId = id;
+  const payload = JSON.stringify({ doc: S.doc, pi: S.pi });
+  const meta = { name: nm, pages: S.doc.pages.length, size: S.doc.size, updatedAt: Date.now() };
+  await libPut(id, S.doc, S.pi, meta);
+  CLOUD.status = '기기에 저장했어요 · ' + hhmm();
+  if (CLOUD.user && CLOUD.api && CLOUD.api.enabled) {
+    try {
+      await CLOUD.api.save(id, payload, { name: nm, pages: meta.pages, size: meta.size, createdAt: S.doc.createdAt });
+      S.doc.cloudId = id;
+      CLOUD.err = '';
+      CLOUD.status = '클라우드에 저장했어요 · ' + hhmm();
+    } catch (e) {
+      CLOUD.err = cloudErrText(e);
+      CLOUD.status = '기기에는 저장했어요 · ' + hhmm();
+    }
+  }
+  await saveNow();
+  return true;
+}
+
+let libTimer = null;
+function queueLibrarySave() {
+  if (!S.doc || !S.doc.libId) return;
+  clearTimeout(libTimer);
+  libTimer = setTimeout(() => { plannerAutoSave(); }, 3000);
+}
+async function plannerAutoSave() {
+  if (!S.doc || !S.doc.libId || CLOUD.libBusy) return;
+  CLOUD.libBusy = true;
+  try {
+    const id = S.doc.libId;
+    const payload = JSON.stringify({ doc: S.doc, pi: S.pi });
+    const meta = { name: S.doc.title || '나의 플래너', pages: S.doc.pages.length, size: S.doc.size, updatedAt: Date.now() };
+    await libPut(id, S.doc, S.pi, meta);
+    if (CLOUD.user && CLOUD.api && CLOUD.api.enabled) {
+      try {
+        await CLOUD.api.save(id, payload, { name: meta.name, pages: meta.pages, size: meta.size, createdAt: S.doc.createdAt });
+        S.doc.cloudId = id;
+        CLOUD.err = '';
+        CLOUD.status = '자동 저장됨 · ' + hhmm();
+      } catch (e) {
+        CLOUD.err = cloudErrText(e);
+      }
+    } else {
+      CLOUD.status = '기기에 자동 저장됨 · ' + hhmm();
+    }
+    renderCloudStatus();
+  } finally { CLOUD.libBusy = false; }
+}
+
+function cloudErrText(e) {
+  const c = String((e && (e.code || e.message)) || e || '');
+  if (/permission-denied/i.test(c)) return '저장 권한이 없어요. (Firestore 보안 규칙 확인 필요)';
+  if (/unavailable|network-request-failed|offline/i.test(c)) return '인터넷 연결을 확인해 주세요.';
+  if (/popup|blocked/i.test(c)) return '로그인 창이 막혔어요. 다시 한 번 눌러 주세요.';
+  if (/unauthorized-domain/i.test(c)) return '이 주소가 구글 로그인 승인 도메인에 없어요.';
+  if (/too_large|exceeds the maximum|maximum allowed size/i.test(c)) return '플래너에 넣은 사진이 커서 저장할 수 없어요. 사진을 빼고 다시 시도해 주세요.';
+  if (/auth\//i.test(c)) return '로그인에 문제가 생겼어요. (' + c + ')';
+  return c.slice(0, 120) || '알 수 없는 오류';
+}
+
+/* ---- 내 플래너 화면 ---- */
+function cloudOpenSheet() {
+  const layer = $('#cloudLayer');
+  if (!layer) return;
+  layer.classList.add('on');
+  document.body.classList.add('clouding');
+  CLOUD.cloudList = null;
+  CLOUD.err = '';
+  cloudRender();
+}
+function cloudCloseSheet() {
+  const layer = $('#cloudLayer');
+  if (!layer) return;
+  layer.classList.remove('on');
+  document.body.classList.remove('clouding');
+  layer._items = null;
+}
+function renderCloudStatus() {
+  const el = $('#cloudStatus');
+  if (!el) return;
+  el.textContent = CLOUD.status || '';
+  const errEl = $('#cloudErr');
+  if (errEl) errEl.textContent = CLOUD.err ? CLOUD.err : '';
+}
+function cloudAvatar(u) {
+  if (u && u.photo) return '<span class="acc-av"><img alt="" src="' + escAttr(u.photo) + '"></span>';
+  const ch = ((u && (u.name || u.email)) || '?').trim().charAt(0).toUpperCase();
+  return '<span class="acc-av">' + esc(ch) + '</span>';
+}
+function paintAccountBtn() {
+  const b = $('#btnAccount');
+  if (!b) return;
+  const u = CLOUD.user;
+  b.classList.toggle('on', !!u);
+  b.innerHTML = (u ? cloudAvatar(u) : '<svg><use href="#i-user"/></svg>') + '<span class="acc-dot"></span>';
+  b.setAttribute('title', u ? '내 플래너 · ' + (u.email || '') : '내 플래너');
+}
+
+async function cloudApi() {
+  if (CLOUD.api) return CLOUD.api;
+  if (window.PSCloud) { CLOUD.api = window.PSCloud; return CLOUD.api; }
+  return await new Promise((res) => {
+    let done = false;
+    const fin = () => { if (done) return; done = true; CLOUD.api = window.PSCloud || null; res(CLOUD.api); };
+    const t = setTimeout(fin, 9000);
+    document.addEventListener('pscloud', () => { clearTimeout(t); fin(); }, { once: true });
+  });
+}
+
+async function cloudInit() {
+  const api = await cloudApi();
+  if (!api) { paintAccountBtn(); return; }
+  if (api.onChange) {
+    api.onChange((u) => {
+      const was = CLOUD.user && CLOUD.user.uid;
+      CLOUD.user = u || null;
+      if (was !== (CLOUD.user && CLOUD.user.uid)) {
+        CLOUD.status = '';
+        CLOUD.err = '';
+        CLOUD.libIndex = null;
+        if (CLOUD.user && S.doc && S.doc.libId) plannerAutoSave();
+      }
+      paintAccountBtn();
+      if ($('#cloudLayer') && $('#cloudLayer').classList.contains('on')) cloudRender();
+    });
+  }
+  CLOUD.user = api.user ? api.user() : null;
+  paintAccountBtn();
+}
+
+async function cloudRender() {
+  const body = $('#cloudBody');
+  if (!body) return;
+  const api = await cloudApi();
+  const u = CLOUD.user;
+  const local = (await libIndex()).slice();
+
+  let h = '';
+  if (u) {
+    h += '<div class="cloud-me">' + cloudAvatar(u) +
+      '<div><div class="nm">' + esc(u.name || '내 계정') + '</div><div class="em">' + esc(u.email || '') + '</div></div>' +
+      '<button class="cloud-out" data-cact="signout">로그아웃</button></div>';
+  } else {
+    const canLogin = !!(api && api.enabled);
+    h += '<p class="cloud-lead">플래너를 이 기기에 여러 개 저장해 두고 언제든 다시 열 수 있어요.' +
+      (canLogin ? ' 구글 계정으로 로그인하면 핸드폰·노트북 어디서든 같은 목록을 열 수 있습니다.' : '') + '</p>';
+    if (canLogin) {
+      h += '<button class="cloud-google" data-cact="signin">' + (CLOUD.signing ? '<span class="cloud-spin"></span> 로그인 중…' : GOOGLE_ICON + 'Google 계정으로 로그인') + '</button>';
+    } else if (!api) {
+      h += '<p class="cloud-err">계정 연결을 불러오지 못했어요. 기기 저장은 그대로 됩니다.</p>';
+    }
+  }
+
+  /* 목록: 기기에 저장된 것 + (로그인 시) 클라우드에만 있는 것 */
+  let items = local.map(it => Object.assign({}, it, { onDevice: true }));
+  if (u && api && api.enabled) {
+    if (!CLOUD.cloudList) {
+      try { CLOUD.cloudList = await api.list(); }
+      catch (e) { CLOUD.cloudList = []; CLOUD.err = cloudErrText(e); }
+    }
+    (CLOUD.cloudList || []).forEach(c => {
+      const i = items.findIndex(x => x.id === c.id);
+      if (i >= 0) { items[i].inCloud = true; items[i].cloudAt = c.updatedAt || 0; items[i].name = items[i].name || c.name; }
+      else items.push({ id: c.id, name: c.name, pages: c.pages, updatedAt: c.updatedAt || 0, inCloud: true, onDevice: false, cloudAt: c.updatedAt || 0 });
+    });
+  }
+  items.sort((a, b) => Math.max(b.updatedAt || 0, b.cloudAt || 0) - Math.max(a.updatedAt || 0, a.cloudAt || 0));
+
+  const curId = S.doc && S.doc.libId;
+  h += '<div class="cloud-sec"><span>저장된 플래너 ' + items.length + '개</span></div>';
+  if (!items.length) {
+    h += '<div class="cloud-empty">아직 저장한 플래너가 없어요.<br>아래에 이름을 적고 저장하면 여기에 쌓여요.</div>';
+  } else {
+    items.forEach(it => {
+      const at = Math.max(it.updatedAt || 0, it.cloudAt || 0);
+      const where = it.inCloud ? '클라우드' : '이 기기';
+      h += '<div class="cloud-item"><div class="ci-main">' +
+        '<div class="ci-name">' + esc(it.name || '나의 플래너') + (it.id === curId ? '<span class="ci-now">지금 편집 중</span>' : '') + '</div>' +
+        '<div class="ci-meta">' + (it.pages || 0) + '쪽 · ' + cloudWhen(at) + ' · ' + where + '</div></div>' +
+        '<button class="cloud-mini" data-cact="open" data-id="' + escAttr(it.id) + '">열기</button>' +
+        '<button class="cloud-mini" data-cact="rename" data-id="' + escAttr(it.id) + '">이름</button>' +
+        '<button class="cloud-mini danger" data-cact="del" data-id="' + escAttr(it.id) + '">삭제</button></div>';
+    });
+  }
+
+  const curName = (S.doc && (S.doc.title || '나의 플래너')) || '나의 플래너';
+  const savedNow = curId && items.some(x => x.id === curId);
+  h += '<div class="cloud-save"><input id="cloudName" maxlength="40" value="' + escAttr(curName) + '" placeholder="플래너 이름" aria-label="플래너 이름"><button data-cact="save">' + (savedNow ? '지금 저장' : '이 플래너 저장') + '</button></div>';
+  h += '<div class="cloud-status" id="cloudStatus">' + esc(CLOUD.status || '') + '</div>';
+  h += '<div class="cloud-err" id="cloudErr">' + esc(CLOUD.err || '') + '</div>';
+  if (!u) h += '<p class="cloud-note">로그인하지 않아도 만들기와 PDF·PNG 저장은 그대로 됩니다. 플래너는 내 계정에만 저장되고 다른 사람은 볼 수 없어요.</p>';
+  else h += '<p class="cloud-note">이 기기에 있는 플래너는 자동으로 클라우드에도 저장돼요.</p>';
+
+  body.innerHTML = h;
+  body._items = items;
+}
+
+async function cloudOpenPlanner(id) {
+  const items = ($('#cloudBody') || {})._items || [];
+  const it = items.find(x => x.id === id) || {};
+  if (S.doc && S.doc.libId === id) { toast('지금 열려 있는 플래너예요'); return; }
+  const pages = (S.doc && S.doc.pages) || [];
+  const hasWork = pages.length > 1 || pages.some(p => (p.els || []).length > 0);
+  if (hasWork) {
+    const ok = window.confirm('지금 화면의 플래너를 닫고 「' + (it.name || '플래너') + '」을(를) 열까요?\n\n지금 것은 「페이지」 패널의 「직전 플래너 불러오기」로 되살릴 수 있어요.');
+    if (!ok) return;
+    await backupDocForNew();
+  }
+  let loaded = null, pi = 0, cloudMeta = null;
+  const local = await libGet(id);
+  if (local && local.doc && Array.isArray(local.doc.pages) && local.doc.pages.length) {
+    loaded = local.doc; pi = local.pi || 0;
+  } else if (CLOUD.user && CLOUD.api && CLOUD.api.enabled) {
+    try {
+      const res = await CLOUD.api.load(id);
+      const parsed = JSON.parse(res.json);
+      if (parsed && parsed.doc && Array.isArray(parsed.doc.pages) && parsed.doc.pages.length) { loaded = parsed.doc; pi = parsed.pi || 0; cloudMeta = res.meta; }
+    } catch (e) { CLOUD.err = cloudErrText(e); cloudRender(); return; }
+  }
+  if (!loaded) { toast('플래너를 여지 못했어요'); return; }
+  S.doc = loaded;
+  S.doc.libId = id;
+  if (cloudMeta) S.doc.cloudId = id;
+  if (!S.doc.title) S.doc.title = (it.name || '나의 플래너');
+  if (!S.doc.size || !SIZES[S.doc.size]) S.doc.size = 'ipad-p';
+  S.pi = clamp(pi || 0, 0, S.doc.pages.length - 1);
+  S.sel = null; S.zoom = 1;
+  HIST.stack = []; HIST.i = -1;
+  computeFit(); centerPage(); syncNav(); snapshot(); afterDocChange(); updateChrome(); resizeCanvas();
+  closeInspector();
+  await saveNow();
+  cloudCloseSheet();
+  toast('「' + (S.doc.title || '플래너') + '」을(를) 열었어요');
+}
+
+async function cloudRename(id) {
+  const items = ($('#cloudBody') || {})._items || [];
+  const it = items.find(x => x.id === id) || {};
+  const v = window.prompt('새 이름을 적어 주세요', it.name || '나의 플래너');
+  if (!v || !v.trim()) return;
+  const nm = v.trim().slice(0, 40);
+  const arr = await libIndex();
+  const row = arr.find(x => x.id === id);
+  if (row) { row.name = nm; await libSaveIndex(); }
+  if (S.doc && S.doc.libId === id) { S.doc.title = nm; queueSave(); }
+  if (CLOUD.user && CLOUD.api && CLOUD.api.enabled && it.inCloud) {
+    try { await CLOUD.api.rename(id, nm); CLOUD.cloudList = null; } catch (e) { CLOUD.err = cloudErrText(e); }
+  }
+  cloudRender();
+}
+
+async function cloudDeletePlanner(id) {
+  const items = ($('#cloudBody') || {})._items || [];
+  const it = items.find(x => x.id === id) || {};
+  const where = it.inCloud ? '이 기기와 클라우드에서 모두' : '이 기기에서';
+  if (!window.confirm('「' + (it.name || '플래너') + '」을(를) ' + where + ' 지울까요?\n지운 플래너는 되살릴 수 없어요.')) return;
+  await libDelete(id);
+  if (CLOUD.user && CLOUD.api && CLOUD.api.enabled && it.inCloud) {
+    try { await CLOUD.api.remove(id); CLOUD.cloudList = null; } catch (e) { CLOUD.err = cloudErrText(e); }
+  }
+  if (S.doc && S.doc.libId === id) { S.doc.libId = null; S.doc.cloudId = null; }
+  CLOUD.status = '삭제했어요';
+  cloudRender();
+}
+
+async function cloudSignIn() {
+  const api = await cloudApi();
+  if (!api || !api.enabled) { CLOUD.err = '지금은 로그인을 쓸 수 없어요. 기기 저장은 그대로 됩니다.'; cloudRender(); return; }
+  CLOUD.signing = true; CLOUD.err = '';
+  cloudRender();
+  try { await api.signIn(); }
+  catch (e) { CLOUD.err = cloudErrText(e); }
+  finally { CLOUD.signing = false; cloudRender(); }
+}
+
+async function cloudSignOut() {
+  const api = await cloudApi();
+  if (!api || !api.signOut) return;
+  try { await api.signOut(); } catch (e) { CLOUD.err = cloudErrText(e); }
+  CLOUD.cloudList = null; CLOUD.status = ''; CLOUD.user = null;
+  paintAccountBtn(); cloudRender();
+}
+
+/* ---- 이벤트 연결 ---- */
+$('#btnAccount').addEventListener('click', () => {
+  if ($('#cloudLayer').classList.contains('on')) cloudCloseSheet();
+  else cloudOpenSheet();
+});
+$('#cloudLayer').addEventListener('click', async (ev) => {
+  const t = ev.target.closest('[data-cact]');
+  if (!t) return;
+  const act = t.getAttribute('data-cact');
+  const id = t.getAttribute('data-id');
+  if (act === 'close') { cloudCloseSheet(); return; }
+  if (act === 'signin') { cloudSignIn(); return; }
+  if (act === 'signout') { cloudSignOut(); return; }
+  if (act === 'save') {
+    const nmEl = $('#cloudName');
+    const nm = nmEl ? nmEl.value : (S.doc && S.doc.title);
+    t.disabled = true;
+    await plannerSave(nm);
+    CLOUD.cloudList = null;
+    t.disabled = false;
+    cloudRender();
+    toast('저장했어요');
+    return;
+  }
+  if (act === 'open') { cloudOpenPlanner(id); return; }
+  if (act === 'rename') { cloudRename(id); return; }
+  if (act === 'del') { cloudDeletePlanner(id); return; }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && $('#cloudLayer').classList.contains('on')) cloudCloseSheet();
+});
+cloudInit();
+</script>
+
+<script type="module">
+/* =========================================================
+   Firebase — 구글 로그인 · 내 플래너 클라우드 저장
+   =========================================================
+   아래 값은 Firebase 콘솔 > 프로젝트 설정(⚙) > 일반 > 내 앱 > SDK 설정 및 구성에서
+   그대로 복사해 넣으면 됩니다. 웹에 공개되는 설정값이라 비밀번호가 아닙니다.
+   비어 있는 동안에는 로그인 버튼이 나타나지 않고 “기기 저장”만 동작합니다. */
+const FIREBASE_CONFIG = {
+  apiKey: "PASTE_API_KEY",
+  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+  projectId: "PASTE_PROJECT_ID",
+  storageBucket: "PASTE_PROJECT_ID.firebasestorage.app",
+  messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
+  appId: "PASTE_APP_ID"
+};
+
+const CONFIGURED = !Object.keys(FIREBASE_CONFIG).some(k => String(FIREBASE_CONFIG[k]).indexOf('PASTE') === 0);
+const SDK = 'https://www.gstatic.com/firebasejs/10.12.5/';
+const listeners = [];
+
+const api = {
+  enabled: false,
+  configured: CONFIGURED,
+  lastError: '',
+  user: () => null,
+  onChange(fn) { if (typeof fn === 'function') listeners.push(fn); },
+  async signIn() { throw new Error('not_configured'); },
+  async signOut() { },
+  async list() { return []; },
+  async save() { throw new Error('not_configured'); },
+  async load() { throw new Error('not_configured'); },
+  async remove() { },
+  async rename() { }
+};
+window.PSCloud = api;
+document.dispatchEvent(new CustomEvent('pscloud'));
+
+function b64encode(bytes) {
+  let s = '';
+  const CH = 0x8000;
+  for (let i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+  return btoa(s);
+}
+function b64decode(str) {
+  const bin = atob(str);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+/* 큰 플래너도 한 문서에 들어가게 gzip + base64 (Firestore 문서 상한 1MiB) */
+const MAX_PAYLOAD = 900000;
+function tooLarge() { const e = new Error('too_large'); e.code = 'too_large'; return e; }
+async function packDoc(text) {
+  if (typeof CompressionStream === 'function') {
+    try {
+      const cs = new CompressionStream('gzip');
+      const w = cs.writable.getWriter();
+      w.write(new TextEncoder().encode(text));
+      w.close();
+      const buf = await new Response(cs.readable).arrayBuffer();
+      const b64 = b64encode(new Uint8Array(buf));
+      if (b64.length > MAX_PAYLOAD) throw tooLarge();
+      return { z: 'gz', data: b64 };
+    } catch (e) {
+      if (e && e.code === 'too_large') throw e;
+    }
+  }
+  if (text.length > MAX_PAYLOAD) throw tooLarge();
+  return { z: 'raw', data: text };
+}
+async function unpackDoc(row) {
+  if (!row) return '';
+  if (row.z !== 'gz') return row.data || '';
+  if (typeof DecompressionStream !== 'function') throw new Error('이 브라우저에서는 저장된 플래너를 열 수 없어요');
+  const bytes = b64decode(row.data || '');
+  const ds = new DecompressionStream('gzip');
+  const w = ds.writable.getWriter();
+  w.write(bytes);
+  w.close();
+  return await new Response(ds.readable).text();
+}
+
+async function bootFirebase() {
+  if (!CONFIGURED) return;
+  const [appMod, authMod, fsMod] = await Promise.all([
+    import(SDK + 'firebase-app.js'),
+    import(SDK + 'firebase-auth.js'),
+    import(SDK + 'firebase-firestore.js')
+  ]);
+  const app = appMod.initializeApp(FIREBASE_CONFIG);
+  const auth = authMod.getAuth(app);
+  const db = fsMod.getFirestore(app);
+  const provider = new authMod.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+
+  const emit = () => {
+    const u = auth.currentUser;
+    const out = u ? { uid: u.uid, name: u.displayName || '', email: u.email || '', photo: u.photoURL || '' } : null;
+    listeners.forEach(fn => { try { fn(out); } catch (e) { } });
+  };
+  function colRef() {
+    const u = auth.currentUser;
+    if (!u) throw Object.assign(new Error('로그인이 필요해요'), { code: 'auth/required' });
+    return fsMod.collection(db, 'users', u.uid, 'planners');
+  }
+  function docRef(id) {
+    const u = auth.currentUser;
+    if (!u) throw Object.assign(new Error('로그인이 필요해요'), { code: 'auth/required' });
+    return fsMod.doc(db, 'users', u.uid, 'planners', id);
+  }
+
+  Object.assign(api, {
+    enabled: true,
+    user() {
+      const u = auth.currentUser;
+      return u ? { uid: u.uid, name: u.displayName || '', email: u.email || '', photo: u.photoURL || '' } : null;
+    },
+
+    async signIn() {
+      const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const standalone = navigator.standalone === true ||
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+      if (iOS || standalone) { await authMod.signInWithRedirect(auth, provider); return; }
+      try {
+        await authMod.signInWithPopup(auth, provider);
+      } catch (e) {
+        const c = (e && e.code) || '';
+        if (c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment' || c === 'auth/web-storage-unsupported') {
+          await authMod.signInWithRedirect(auth, provider);
+          return;
+        }
+        throw e;
+      }
+    },
+
+    async signOut() { await authMod.signOut(auth); },
+
+    async list() {
+      const q = fsMod.query(colRef(), fsMod.orderBy('updatedAt', 'desc'), fsMod.limit(60));
+      const snap = await fsMod.getDocs(q);
+      return snap.docs.map(d => {
+        const v = d.data() || {};
+        return { id: d.id, name: v.name || '나의 플래너', pages: v.pages || 0, size: v.size || '', updatedAt: v.updatedAt || 0, createdAt: v.createdAt || 0 };
+      });
+    },
+
+    async save(id, json, meta) {
+      const packed = await packDoc(json);
+      await fsMod.setDoc(docRef(id), {
+        name: (meta && meta.name) || '나의 플래너',
+        pages: (meta && meta.pages) || 0,
+        size: (meta && meta.size) || 'ipad-p',
+        z: packed.z,
+        data: packed.data,
+        updatedAt: Date.now(),
+        createdAt: (meta && meta.createdAt) || Date.now(),
+        app: 'planner-studio'
+      }, { merge: false });
+      return { id: id, z: packed.z, bytes: packed.data.length };
+    },
+
+    async load(id) {
+      const snap = await fsMod.getDoc(docRef(id));
+      if (!snap.exists()) throw new Error('저장된 플래너를 찾을 수 없어요');
+      const v = snap.data() || {};
+      const json = await unpackDoc(v);
+      return { meta: { name: v.name || '', pages: v.pages || 0, size: v.size || '', updatedAt: v.updatedAt || 0 }, json: json };
+    },
+
+    async rename(id, name) {
+      await fsMod.setDoc(docRef(id), { name: name, updatedAt: Date.now() }, { merge: true });
+      return true;
+    },
+
+    async remove(id) {
+      await fsMod.deleteDoc(docRef(id));
+      return true;
+    }
+  });
+
+  authMod.onAuthStateChanged(auth, () => { api.lastError = ''; emit(); });
+  try { await authMod.getRedirectResult(auth); } catch (e) { api.lastError = (e && e.code) || String(e); }
+  emit();
+}
+
+bootFirebase().catch(err => {
+  api.lastError = (err && (err.code || err.message)) || String(err);
+  window.PSCloud = api;
+  document.dispatchEvent(new CustomEvent('pscloud'));
+  try { console.warn('[planner] firebase init failed', err); } catch (e) { }
+});
 </script>
 </body>
 </html>
