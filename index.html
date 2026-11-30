@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F5F5F6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Song+Myung&family=Nanum+Myeongjo:wght@400;700&family=Noto+Serif+KR:wght@300;400;600&family=Hahmlet:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Serif+Display:ital@0;1&family=Italiana&family=Marcellus&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Noto+Sans+KR:wght@300;400;500;700&family=Nanum+Gothic:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;700&family=Inter:wght@300;400;600&family=Caveat:wght@400;600&family=Patrick+Hand&family=Parisienne&family=Dancing+Script:wght@400;600&family=Nanum+Pen+Script&family=Gaegu:wght@300;400;700&family=Nanum+Brush+Script&family=Hi+Melody&family=Single+Day&family=Jua&family=Do+Hyeon&family=Black+Han+Sans&family=Sunflower:wght@300;500;700&family=Stylish&family=Dongle:wght@300;400;700&family=Poor+Story&family=Gugi&family=Gamja+Flower&family=Kirang+Haerang&family=Yeon+Sung&family=East+Sea+Dokdo&family=Bagel+Fat+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Song+Myung&family=Nanum+Myeongjo:wght@400;700&family=Noto+Serif+KR:wght@300;400;600&family=Hahmlet:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Serif+Display:ital@0;1&family=Italiana&family=Marcellus&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Noto+Sans+KR:wght@300;400;500;700&family=Nanum+Gothic:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;700&family=Inter:wght@300;400;600&family=Caveat:wght@400;600&family=Patrick+Hand&family=Parisienne&family=Dancing+Script:wght@400;600&family=Nanum+Pen+Script&family=Gaegu:wght@300;400;700&family=Nanum+Brush+Script&family=Hi+Melody&family=Single+Day&family=Jua&family=Do+Hyeon&family=Black+Han+Sans&family=Sunflower:wght@300;500;700&family=Stylish&family=Dongle:wght@300;400;700&family=Poor+Story&family=Gugi&family=Gamja+Flower&family=Kirang+Haerang&family=Yeon+Sung&family=East+Sea+Dokdo&family=Bagel+Fat+One&family=Cute+Font&family=Orbit&family=Gasoek+One&family=Diphylleia&family=Grandiflora+One&family=Dokdo&family=Black+And+White+Picture&family=Nanum+Gothic+Coding:wght@400;700&family=Great+Vibes&family=Sacramento&family=Quicksand:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Bebas+Neue&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <style>/* ================= tokens ================= */
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -224,6 +224,12 @@ body.insp .zoombar{bottom:8px}
 .fchip{flex:0 0 auto;font-size:16px;padding:6px 11px;border-radius:9px;background:#F4F5F6;color:#383B40;border:1px solid transparent;white-space:nowrap}
 .fchip.on{background:#1F2226;color:#FFFFFF;border-color:#1F2226}
 .swrow{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 4px;-webkit-overflow-scrolling:touch}
+.wdrows{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.wdrow{display:flex;align-items:center;gap:5px}
+.wdrow .swrow{flex:1 1 auto;gap:4px;padding:0;overflow:visible}
+.wdrow .sw{width:18px;flex:0 0 18px}
+.wdrow .wdnm{width:16px;flex:0 0 16px;text-align:center;justify-content:center;color:var(--muted)}
+.wdrow .colpick{width:26px;height:24px;flex:0 0 26px}
 .sw-s{flex:0 0 26px;width:26px;height:26px;aspect-ratio:auto}
 .pagepick{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
 .pp{display:flex;align-items:center;gap:5px;font-size:11.5px;padding:7px 8px;border-radius:8px;background:#F4F5F6;color:#3F4247;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -749,7 +755,22 @@ const FONTS = [
   { id: 'eastsea', label: '동해독도', css: '"East Sea Dokdo","Apple SD Gothic Neo",cursive', w: [400], lic: 'OFL' },
   { id: 'patrick', label: '패트릭핸드', css: '"Patrick Hand","Nanum Pen Script",cursive', w: [400], lic: 'OFL' },
   { id: 'parisienne', label: '파리지엔', css: '"Parisienne","Caveat",cursive', w: [400], lic: 'OFL' },
-  { id: 'dancing', label: '댄싱스크립트', css: '"Dancing Script","Caveat",cursive', w: [400, 600], lic: 'OFL' }
+  { id: 'dancing', label: '댄싱스크립트', css: '"Dancing Script","Caveat",cursive', w: [400, 600], lic: 'OFL' },
+  /* ---- 2026-12-01 추가: 요청받은 상업용 무료(OFL) 14종 ---- */
+  { id: 'cute-font', label: '큐트폰트', css: '"Cute Font","Apple SD Gothic Neo",cursive', w: [400], lic: 'OFL' },
+  { id: 'orbit', label: '오르빗', css: '"Orbit","Apple SD Gothic Neo",sans-serif', w: [400], lic: 'OFL' },
+  { id: 'gasoek', label: '가석', css: '"Gasoek One","Black Han Sans",sans-serif', w: [400], lic: 'OFL' },
+  { id: 'diphylleia', label: '디필레이아', css: '"Diphylleia","Gowun Batang",serif', w: [400], lic: 'OFL' },
+  { id: 'grandiflora', label: '그란디플로라', css: '"Grandiflora One","Gowun Batang",serif', w: [400], lic: 'OFL' },
+  { id: 'dokdo', label: '독도', css: '"Dokdo","Apple SD Gothic Neo",cursive', w: [400], lic: 'OFL' },
+  { id: 'bw-picture', label: '흑백사진', css: '"Black And White Picture","Apple SD Gothic Neo",sans-serif', w: [400], lic: 'OFL' },
+  { id: 'nanum-coding', label: '나눔고딕코딩', css: '"Nanum Gothic Coding","Apple SD Gothic Neo",monospace', w: [400, 700], lic: 'OFL' },
+  { id: 'great-vibes', label: '그레이트바이브', css: '"Great Vibes","Parisienne",cursive', w: [400], lic: 'OFL' },
+  { id: 'sacramento', label: '새크라멘토', css: '"Sacramento","Caveat",cursive', w: [400], lic: 'OFL' },
+  { id: 'quicksand', label: '퀵샌드', css: '"Quicksand","Gowun Dodum",sans-serif', w: [300, 400, 500, 600, 700], lic: 'OFL' },
+  { id: 'lora', label: '로라', css: '"Lora","Gowun Batang",serif', w: [400, 600], lic: 'OFL' },
+  { id: 'bebas', label: '베바스', css: '"Bebas Neue","Do Hyeon",sans-serif', w: [400], lic: 'OFL' },
+  { id: 'josefin', label: '조세핀', css: '"Josefin Sans","Noto Sans KR",sans-serif', w: [300, 400, 600], lic: 'OFL' }
 ];
 /* 글씨체 분류 — 목록이 길어지지 않게 탭으로 나눠 보여준다 */
 const FONT_CATS = [
@@ -767,7 +788,10 @@ const FONT_CAT_OF = {
   sunflower: 'sans', stylish: 'sans', dongle: 'sans', gugi: 'sans', bagel: 'sans',
   caveat: 'hand', hand: 'hand', gaegu: 'hand', brush: 'hand', 'hi-melody': 'hand', 'single-day': 'hand',
   'poor-story': 'hand', gamja: 'hand', kirang: 'hand', yeonsung: 'hand', eastsea: 'hand', patrick: 'hand',
-  parisienne: 'hand', dancing: 'hand'
+  parisienne: 'hand', dancing: 'hand',
+  'cute-font': 'hand', orbit: 'sans', gasoek: 'sans', diphylleia: 'serif', grandiflora: 'serif',
+  dokdo: 'hand', 'bw-picture': 'hand', 'nanum-coding': 'sans', 'great-vibes': 'hand', sacramento: 'hand',
+  quicksand: 'sans', lora: 'serif', bebas: 'display', josefin: 'sans'
 };
 let fontCat = 'all';
 const fontById = id => FONTS.find(f => f.id === id) || FONTS[0];
@@ -1472,21 +1496,53 @@ DRAW.month = (ctx, el, env) => {
     return t.length > 1 ? t + '…' : t.slice(0, 1);
   };
 
+  /* 꾸미기 — 요일 머리글 글씨체·요일별 색·칸 배경 (el.opts 로 지정) */
+  const wdSt = o.wdFont ? Object.assign({}, st, { font: o.wdFont }) : st;
+  const dateSt = o.dateFont ? Object.assign({}, st, { font: o.dateFont }) : st;
+  const wdOf = i => (o.wdColors && o.wdColors[i]) || '';
+  const dateOf = i => (o.dayColors && o.dayColors[i]) || '';
+  const dayColorOf = idx => {
+    if (dateOf(idx)) return dateOf(idx);
+    if (o.dayColorsFollow !== false && wdOf(idx)) return wdOf(idx);
+    return '';
+  };
+  if (o.headFill) {
+    ctx.save();
+    ctx.fillStyle = hexA(o.headFill, o.headFillA == null ? .38 : o.headFillA);
+    ctx.fillRect(0, 0, el.w, headH);
+    ctx.restore();
+  }
   /* 요일 머리글 — 머리 띠(headH) 안에만 그린다 */
   const dayFs = clamp(Math.min(cw / 9, headH * 0.4), 5, 9);
   for (let i = 0; i < 7; i++) {
     const idx = (i + start) % 7;
-    const col = idx === 0 ? '#E2798F' : idx === 6 ? '#8FA3C4' : ink;
+    const col = wdOf(idx) || (idx === 0 ? '#E2798F' : idx === 6 ? '#8FA3C4' : ink);
     if (style === 'cute') {
       const pw = Math.min(cw * 0.78, 34), ph = Math.min(headH * 0.66, 15);
       const x0 = i * cw + (cw - pw) / 2, y0 = (headH - ph) / 2;
       ctx.save();
       ctx.fillStyle = idx === 0 ? hexA('#F0A3B3', .32) : idx === 6 ? hexA('#A9BFDF', .28) : hexA(ink, .06);
       ctx.beginPath(); roundRect(ctx, x0, y0, pw, ph, ph / 2); ctx.fill(); ctx.restore();
-      drawCaps(ctx, DAY_EN[idx], i * cw, y0 + ph / 2 + dayFs * 0.34, Math.min(dayFs * .95, ph * .6), col, 0.8, 'center', cw, fontCss(st, Math.min(dayFs * .95, ph * .6), 600));
+      drawCaps(ctx, DAY_EN[idx], i * cw, y0 + ph / 2 + dayFs * 0.34, Math.min(dayFs * .95, ph * .6), col, 0.8, 'center', cw, fontCss(wdSt, Math.min(dayFs * .95, ph * .6), 600));
     } else {
-      drawCaps(ctx, DAY_EN[idx], i * cw, headH / 2 + dayFs * 0.36, dayFs, col, detail ? 0.6 : 1.1, 'center', cw, fontCss(st, dayFs, 500));
+      drawCaps(ctx, DAY_EN[idx], i * cw, headH / 2 + dayFs * 0.36, dayFs, col, detail ? 0.6 : 1.1, 'center', cw, fontCss(wdSt, dayFs, 500));
     }
+  }
+  /* 칸 배경색 · 모서리 둥글기 */
+  if (o.cellFill) {
+    const pad = o.cellPad == null ? 1.5 : o.cellPad;
+    const rad = o.cellRadius == null ? 4 : o.cellRadius;
+    ctx.save();
+    ctx.fillStyle = hexA(o.cellFill, o.cellFillA == null ? .42 : o.cellFillA);
+    for (let i = 0; i < rows * 7; i++) {
+      const dn = i - lead + 1;
+      if (dn < 1 || dn > days) continue;
+      const c = i % 7, r = Math.floor(i / 7);
+      ctx.beginPath();
+      roundRect(ctx, c * cw + pad, headH + r * rowH + pad, cw - pad * 2, rowH - pad * 2, rad);
+      ctx.fill();
+    }
+    ctx.restore();
   }
   /* 격자 */
   if (style === 'cute') {
@@ -1517,8 +1573,9 @@ DRAW.month = (ctx, el, env) => {
     const date = new Date(y, m, dn);
     const holName = hol[isoKey(date)] || '';
     const isToday = !undated && y === today.getFullYear() && m === today.getMonth() && dn === today.getDate();
-    const col = holName ? '#D9646F' : (c + start) % 7 === 0 ? '#E2798F' : (c + start) % 7 === 6 ? '#8FA3C4' : (st.color || '#1A1C1F');
-    if (style === 'cute') {
+    const wdI = (c + start) % 7;
+    const col = dayColorOf(wdI) || (holName ? '#D9646F' : wdI === 0 ? '#E2798F' : wdI === 6 ? '#8FA3C4' : (st.color || '#1A1C1F'));
+    if (style === 'cute' && !o.cellFill) {
       const pad = Math.min(cw, rowH) * .07;
       ctx.save();
       ctx.beginPath(); roundRect(ctx, x0 + pad, y0 + pad, cw - pad * 2, rowH - pad * 2, Math.min(cw, rowH) * .16);
@@ -1532,7 +1589,7 @@ DRAW.month = (ctx, el, env) => {
     }
     ctx.textBaseline = detail ? 'alphabetic' : 'middle';
     if (!undated) {
-      ctx.font = fontCss(st, numSize, detail ? 600 : 400);
+      ctx.font = fontCss(dateSt, numSize, detail ? 600 : 400);
       ctx.fillStyle = col;
       ctx.textAlign = detail ? 'left' : 'center';
       ctx.fillText(String(dn), detail ? x0 + 4 : x0 + cw / 2, numCy);
@@ -2149,11 +2206,15 @@ DRAW.minical = (ctx, el, env) => {
   }
   ctx.restore();
   /* 요일 줄 — 제목 줄 아래 별도 띠 */
+  const wdSt = o.wdFont ? Object.assign({}, st, { font: o.wdFont }) : st;
+  const dateSt = o.dateFont ? Object.assign({}, st, { font: o.dateFont }) : st;
+  const wdOf = i => (o.wdColors && o.wdColors[i]) || '';
+  const dayColorOf = idx => (o.dayColors && o.dayColors[idx]) || ((o.dayColorsFollow !== false && wdOf(idx)) ? wdOf(idx) : '');
   const wkFs = clamp(Math.min(weekH * 0.62, cw * 0.30), 4.8, 8.4);
   const wkCy = titleH + weekH * 0.5;
   for (let i = 0; i < 7; i++) {
     const idx = (i + start) % 7;
-    const col = idx === 0 ? '#E2798F' : idx === 6 ? '#8FA3C4' : hexA(ink, .62);
+    const col = wdOf(idx) || (idx === 0 ? '#E2798F' : idx === 6 ? '#8FA3C4' : hexA(ink, .62));
     if (pill) {
       const pw = Math.min(cw * 0.78, weekH * 1.55), ph = Math.min(weekH * 0.82, 12.5);
       const x0 = i * cw + (cw - pw) / 2, y0 = titleH + (weekH - ph) / 2;
@@ -2161,9 +2222,9 @@ DRAW.minical = (ctx, el, env) => {
       ctx.fillStyle = idx === 0 ? hexA('#F0A3B3', .32) : idx === 6 ? hexA('#A9BFDF', .28) : hexA(ink, .06);
       ctx.beginPath(); roundRect(ctx, x0, y0, pw, ph, ph / 2); ctx.fill();
       ctx.restore();
-      drawCaps(ctx, DAY_EN[idx].slice(0, 1), i * cw, y0 + ph / 2 + wkFs * 0.36, wkFs, col, 0, 'center', cw, fontCss(st, wkFs, 600));
+      drawCaps(ctx, DAY_EN[idx].slice(0, 1), i * cw, y0 + ph / 2 + wkFs * 0.36, wkFs, col, 0, 'center', cw, fontCss(wdSt, wkFs, 600));
     } else {
-      drawCaps(ctx, DAY_EN[idx].slice(0, 1), i * cw, wkCy + wkFs * 0.36, wkFs, col, 0, 'center', cw, fontCss(st, wkFs, 500));
+      drawCaps(ctx, DAY_EN[idx].slice(0, 1), i * cw, wkCy + wkFs * 0.36, wkFs, col, 0, 'center', cw, fontCss(wdSt, wkFs, 500));
     }
   }
   const numFs = clamp(Math.min(cw * 0.52, rowH * 0.52), 4.8, 13);
@@ -2177,7 +2238,8 @@ DRAW.minical = (ctx, el, env) => {
       const c = i % 7, r = Math.floor(i / 7);
       const date = new Date(G.y, G.m, d);
       const hn = hol[isoKey(date)] || '';
-      const col = hn ? '#D9646F' : (c + start) % 7 === 0 ? '#E2798F' : (c + start) % 7 === 6 ? '#8FA3C4' : (st.color || '#383B40');
+      const wdI = (c + start) % 7;
+      const col = dayColorOf(wdI) || (hn ? '#D9646F' : wdI === 0 ? '#E2798F' : wdI === 6 ? '#8FA3C4' : (st.color || '#383B40'));
       const cx = c * cw + cw / 2;
       const cy = headH + rowH * (r + (lunarOK ? 0.42 : 0.5));
       if (pill) {
@@ -2186,7 +2248,7 @@ DRAW.minical = (ctx, el, env) => {
         if (hn) { ctx.fillStyle = hexA('#F2A9B4', .2); ctx.fill(); }
         ctx.restore();
       }
-      ctx.font = fontCss(st, numFs, 400);
+      ctx.font = fontCss(dateSt, numFs, 400);
       ctx.fillStyle = col; ctx.textAlign = 'center';
       ctx.fillText(String(d), cx, cy);
       if (lunarOK) {
@@ -2217,16 +2279,19 @@ DRAW.ledger = (ctx, el) => {
   const rows = o.rows || 8;
   const headH = 18;
   const labels = o.labels || ['DATE', 'ITEM', 'AMOUNT'];
-  const c1 = el.w * (o.c1 || .2), c2 = el.w * (o.c2 || .72);
+  const c1 = el.w * (o.c1 || .2), c2 = el.w * (o.c2 || .72), c3 = el.w * (o.c3 || .86);
+  const ncol = Math.max(3, labels.length);
+  const colX = [0, c1, c2, c3];
   const rowH = (el.h - headH) / rows;
   const fs = clamp(el.w * .022, 6, 8.5);
-  drawCaps(ctx, labels[0], 2, headH * .72, fs, ink, .9, 'left', el.w, fontCss(st, fs, 500));
-  drawCaps(ctx, labels[1], c1 + 4, headH * .72, fs, ink, .9, 'left', el.w, fontCss(st, fs, 500));
-  drawCaps(ctx, labels[2], 0, headH * .72, fs, ink, .9, 'right', el.w, fontCss(st, fs, 500));
+  labels.forEach((lb, i) => {
+    if (i === 0) { drawCaps(ctx, lb, 2, headH * .72, fs, ink, .9, 'left', el.w, fontCss(st, fs, 500)); return; }
+    if (i === 2 && ncol <= 3) { drawCaps(ctx, lb, 0, headH * .72, fs, ink, .9, 'right', el.w, fontCss(st, fs, 500)); return; }
+    drawCaps(ctx, lb, (colX[i] || 0) + 4, headH * .72, fs, ink, .9, 'left', el.w, fontCss(st, fs, 500));
+  });
   hr(ctx, 0, headH, el.w, headH, line, .8, .8);
   for (let i = 0; i <= rows; i++) hr(ctx, 0, headH + i * rowH, el.w, headH + i * rowH, line, i === rows ? .8 : .45, .6);
-  hr(ctx, c1, 0, c1, el.h, line, .3, .5);
-  hr(ctx, c2, 0, c2, el.h, line, .3, .5);
+  for (let i = 1; i < ncol; i++) hr(ctx, colX[i], 0, colX[i], el.h, line, .3, .5);
 };
 
 /* ---------- gratitude ---------- */
@@ -3482,9 +3547,8 @@ function buildMonth(land, theme, undated) {
     const rx = m + 636 + 28, rw = W - rx - m;
     els.push(memoEl(rx, 152, rw, 196, '이번 달 목표', th));
     els.push(caps(g, rx, 364, rw, 'TO DO', th));
-    els.push(E('todo', { x: rx, y: 384, w: rw, h: 190, name: '할 일', text: '', style: { size: 11.5, color: '#383B40', ink: th.ink, line: th.line }, opts: { count: 6, mark: 'box' } }));
-    els.push(E('water', { x: rx, y: 590, w: rw, h: 74, name: '물 마시기', style: { ink: th.ink, tint: '#9FAFBC' }, opts: { count: 8, cols: 8, filled: 0, shape: 'cup' } }));
-    els.push(E('dday', { x: rx, y: 682, w: rw, h: 100, name: 'D-Day', style: { color: '#1A1C1F', tint: th.accent }, opts: { label: 'D-DAY', number: 0 } }));
+    els.push(E('todo', { x: rx, y: 384, w: rw, h: 236, name: '할 일', text: '', style: { size: 11.5, color: '#383B40', ink: th.ink, line: th.line }, opts: { count: 7, mark: 'box' } }));
+    els.push(E('dday', { x: rx, y: 638, w: rw, h: 100, name: 'D-Day', style: { color: '#1A1C1F', tint: th.accent }, opts: { label: 'D-DAY', number: 0 } }));
     els.push(navEl(g, th));
   } else {
     els.push(E('month', {
@@ -3588,13 +3652,35 @@ function buildDaily(land, theme, variant) {
       els.push(E('water', { x: rx, y: 288, w: rw, h: 80, name: '물 마시기', style: { ink: th.ink, tint: '#9FAFBC' }, opts: { count: 8, cols: 8, shape: 'drop' } }));
       els.push(E('habitsmall', { x: rx, y: 386, w: rw, h: 160, name: '오늘 습관', text: '물 마시기\n운동\n독서', style: { ink: th.ink, line: th.line, color: '#383B40' }, opts: { scope: 'week', rows: 3, dots: true } }));
       els.push(memoEl(rx, 566, rw, 190, '오늘의 메모', th));
+    } else if (variant === 'focus') {
+      /* 가로 하루 데일리 — 하루를 자세히: 시간별 칸 + 우선순위 + 물 + 집중 기록 */
+      const c1 = m, c2 = m + 350, c3 = m + 700;
+      const w1 = 330, w2 = 330, w3 = W - m - c3;
+      els.push(caps(g, c1, 158, w1, 'TIME', th));
+      els.push(E('timetable', { x: c1, y: 180, w: w1, h: 548, name: '시간표', style: { ink: th.ink, line: th.line }, opts: { days: 1, start: 6, end: 23, header: false } }));
+      els.push(caps(g, c2, 158, w2, 'TOP 3', th));
+      els.push(E('todo', { x: c2, y: 180, w: w2, h: 112, name: '우선순위', style: { size: 12, color: '#383B40', ink: th.ink, line: th.line }, opts: { count: 3, mark: 'star' } }));
+      els.push(caps(g, c2, 306, w2, 'TO DO', th));
+      els.push(E('todo', { x: c2, y: 326, w: w2, h: 150, name: '할 일', style: { size: 11.5, color: '#383B40', ink: th.ink, line: th.line }, opts: { count: 7, mark: 'box' } }));
+      els.push(caps(g, c2, 490, w2, 'WATER', th));
+      els.push(E('water', { x: c2, y: 510, w: w2, h: 78, name: '물 마시기', style: { ink: th.ink, tint: '#9FAFBC' }, opts: { count: 8, cols: 8, filled: 0, shape: 'cup' } }));
+      els.push(caps(g, c2, 602, w2, 'MOOD', th));
+      els.push(E('mood', { x: c2, y: 622, w: w2, h: 106, name: '기분 · 날씨', style: { ink: th.ink, line: th.line, tint: '#B9C6CE' }, opts: { kind: 'mood' } }));
+      els.push(caps(g, c3, 158, w3, 'FOCUS LOG', th));
+      els.push(E('ledger', { x: c3, y: 180, w: w3, h: 168, name: '집중 기록', style: { ink: th.ink, line: th.line }, opts: { rows: 5, labels: ['SUBJECT', 'TIME', 'MIN'], c1: .42, c2: .74 } }));
+      els.push(caps(g, c3, 362, w3, 'MEMO', th));
+      els.push(memoEl(c3, 382, w3, 210, '오늘의 메모', th, { step: 22, title: 'TODAY' }));
+      els.push(caps(g, c3, 606, w3, 'REVIEW', th));
+      els.push(E('gratitude', { x: c3, y: 626, w: w3, h: 102, name: '한 줄 회고', style: { size: 11, color: '#383B40', ink: th.ink, line: th.line, font: 'hand' }, opts: { lines: 3 } }));
+      els.push(navEl(g, th));
     } else {
       els.push(E('day', { x: m, y: 160, w: 500, h: 592, name: '시간표', style: { color: '#1A1C1F', ink: th.ink, line: th.line }, opts: { mode: 'timeline', start: 6, end: 24 } }));
       const rx = m + 528, rw = W - rx - m;
       els.push(caps(g, rx, 160, rw, 'TO DO', th));
       els.push(E('todo', { x: rx, y: 180, w: rw, h: 230, name: '할 일', text: '', style: { size: 11.5, color: '#383B40', ink: th.ink, line: th.line }, opts: { count: 7, mark: 'box' } }));
-      els.push(E('water', { x: rx, y: 428, w: rw, h: 76, name: '물 마시기', style: { ink: th.ink, tint: '#9FAFBC' }, opts: { count: 8, cols: 8, shape: 'cup' } }));
-      els.push(E('dday', { x: rx, y: 522, w: rw, h: 96, name: 'D-Day', style: { color: '#1A1C1F', tint: th.accent }, opts: { label: 'D-DAY', number: 0 } }));
+      els.push(caps(g, rx, 418, rw, 'WATER', th));
+      els.push(E('water', { x: rx, y: 438, w: rw, h: 76, name: '물 마시기', style: { ink: th.ink, tint: '#9FAFBC' }, opts: { count: 8, cols: 8, shape: 'cup' } }));
+      els.push(E('dday', { x: rx, y: 534, w: rw, h: 88, name: 'D-Day', style: { color: '#1A1C1F', tint: th.accent }, opts: { label: 'D-DAY', number: 0 } }));
       els.push(memoEl(rx, 636, rw, 120, '오늘 메모', th, { step: 22 }));
     }
     els.push(navEl(g, th));
@@ -3642,6 +3728,7 @@ TPL.push({ id: 'daily-todo', label: '데일리 · 투두', type: 'day', desc: '�
 TPL.push({ id: 'daily-journal', label: '데일리 · 저널', type: 'day', desc: '감사일기 + 기록', land: false, build(l, t) { return buildDaily(false, t, 'journal'); } });
 TPL.push({ id: 'daily-land', label: '가로 데일리', type: 'day', desc: '가로 2단 · 시간축 + 투두', land: true, build(l, t) { return buildDaily(true, t, 'timeline'); } });
 TPL.push({ id: 'daily-land-journal', label: '가로 저널', type: 'day', desc: '가로 2단 · 기록 + 기분', land: true, build(l, t) { return buildDaily(true, t, 'journal'); } });
+TPL.push({ id: 'daily-land-focus', label: '가로 데일리 · 집중', type: 'day', desc: '가로 3단 · 시간표 + 집중 기록 + 물', land: true, build(l, t) { return buildDaily(true, t, 'focus'); } });
 
 /* ---------------- 해빗 ---------------- */
 function buildHabit(land, theme) {
@@ -3699,6 +3786,159 @@ TPL.push({
     return { name: '스터디', type: 'day', ds: { w: W, h: g.H }, paper: pagePaper({ pattern: 'blank' }), els: zsort(els) };
   }
 });
+/* ---------------- 공부 · 학습 (2026-12-01 추가) ---------------- */
+function fieldText(x, y, w, label) {
+  return E('text', { x: x, y: y, w: w, h: 22, name: label, text: label, style: { font: 'noto', size: 10.5, color: '#B9BCC2', ls: .4 } });
+}
+
+/* 오답 노트 — 문제 / 풀이 / 틀린 이유 / 다시 풀기 */
+TPL.push({
+  id: 'wrong-note', both: true, label: '오답 노트', type: 'note', desc: '문제 · 풀이 · 틀린 이유', land: false,
+  build(land, theme) {
+    const g = geoOf(land), th = TH(theme), m = g.m, W = g.W, els = [];
+    if (land) {
+      els.push(titleEl(m, 40, 420, 'WRONG NOTE', 34));
+      els.push(subEl(m, 84, 420, '오답 노트 · 틀린 문제 다시 보기', 8.5));
+      els.push(rule(m, 112, W - m * 2, th));
+      els.push(caps(g, m, 132, 200, 'SUBJECT', th));
+      els.push(fieldText(m, 152, 180, '과목'), fieldText(m + 190, 152, 140, '날짜'), fieldText(m + 340, 152, 180, '단원'));
+      els.push(caps(g, m, 182, 300, 'PROBLEM', th));
+      els.push(memoEl(m, 202, 540, 206, '문제', th, { pattern: 'grid', step: 17, title: 'PROBLEM' }));
+      els.push(caps(g, m, 424, 300, 'SOLUTION', th));
+      els.push(memoEl(m, 444, 540, 256, '풀이', th, { pattern: 'grid', step: 17, title: 'SOLUTION' }));
+      const rx = m + 580, rw = W - rx - m;
+      els.push(caps(g, rx, 182, rw, 'WHY', th));
+      els.push(memoEl(rx, 202, rw, 180, '틀린 이유', th, { pattern: 'lines', step: 24, title: 'WHY WRONG?' }));
+      els.push(caps(g, rx, 398, rw, 'RETRY', th));
+      els.push(E('todo', { x: rx, y: 418, w: rw, h: 100, name: '다시 풀기', style: { size: 11.5, color: '#383B40', ink: th.ink, line: th.line }, opts: { count: 3, mark: 'star' } }));
+      els.push(caps(g, rx, 534, rw, 'REVIEW', th));
+      els.push(E('gratitude', { x: rx, y: 554, w: rw, h: 174, name: '오답 포인트', style: { size: 11, color: '#383B40', ink: th.ink, line: th.line, font: 'hand' }, opts: { lines: 4 } }));
+    } else {
+      els.push(titleEl(m, 46, 460, 'WRONG NOTE', 38));
+      els.push(subEl(m, 92, 460, '오답 노트 · 틀린 문제 다시 보기', 8.5));
+      els.push(rule(m, 120, W - m * 2, th));
+      els.push(caps(g, m, 142, 200, 'SUBJECT', th));
+      els.push(fieldText(m, 162, 180, '과목'), fieldText(m + 190, 162, 140, '날짜'), fieldText(m + 340, 162, 200, '단원'));
+      els.push(caps(g, m, 208, 300, 'PROBLEM', th));
+      els.push(memoEl(m, 228, W - m * 2, 250, '문제', th, { pattern: 'grid', step: 18, title: 'PROBLEM' }));
+      els.push(caps(g, m, 496, 300, 'SOLUTION', th));
+      els.push(memoEl(m, 516, W - m * 2, 270, '풀이', th, { pattern: 'grid', step: 18, title: 'SOLUTION' }));
+      els.push(caps(g, m, 804, 300, 'WHY WRONG', th));
+      els.push(memoEl(m, 824, W - m * 2, 140, '틀린 이유', th, { pattern: 'lines', step: 24, title: 'WHY WRONG?' }));
+      els.push(caps(g, m, 982, 300, 'RETRY', th));
+      els.push(E('todo', { x: m, y: 1002, w: W - m * 2, h: 96, name: '다시 풀기', style: { size: 11.5, color: '#383B40', ink: th.ink, line: th.line }, opts: { count: 4, mark: 'star' } }));
+    }
+    els.push(navEl(g, th));
+    return { name: '오답 노트', type: 'note', ds: { w: W, h: g.H }, paper: pagePaper({ pattern: 'blank', texture: 'white' }), els: zsort(els) };
+  }
+});
+
+/* 스터디 플래너 — 과목별 계획 · 집중 기록 (가로/세로) */
+function buildStudyPlan(land, theme) {
+  const g = geoOf(land), th = TH(theme), m = g.m, W = g.W, els = [];
+  if (land) {
+    els.push(titleEl(m, 40, 420, 'STUDY PLAN', 34));
+    els.push(subEl(m, 84, 520, '과목별 계획 · 집중 기록 · 오답 정리', 8.5));
+    els.push(rule(m, 112, W - m * 2, th));
+    els.push(caps(g, m, 132, 300, 'SUBJECTS', th));
+    els.push(E('ledger', { x: m, y: 152, w: 330, h: 230, name: '과목 표', style: { ink: th.ink, line: th.line }, opts: { rows: 5, labels: ['SUBJECT', 'PLAN', 'DONE'], c1: .40, c2: .76 } }));
+    els.push(caps(g, m, 398, 300, 'FOCUS', th));
+    els.push(E('ledger', { x: m, y: 418, w: 330, h: 180, name: '집중 기록', style: { ink: th.ink, line: th.line }, opts: { rows: 4, labels: ['TIME', 'STUDY', 'MIN'], c1: .30, c2: .72 } }));
+    els.push(caps(g, m, 614, 300, 'MEMO', th));
+    els.push(memoEl(m, 634, 330, 94, '메모', th, { pattern: 'lines', step: 22, title: '' }));
+    els.push(caps(g, m + 350, 132, 300, 'TIME', th));
+    els.push(E('timetable', { x: m + 350, y: 152, w: 330, h: 576, name: '시간표', style: { ink: th.ink, line: th.line }, opts: { days: 1, start: 6, end: 23, header: false } }));
+    const rx = m + 700, rw = W - rx - m;
+    els.push(caps(g, rx, 132, rw, 'TODAY GOAL', th));
+    els.push(E('todo', { x: rx, y: 152, w: rw, h: 110, name: '오늘 목표', style: { size: 11.5, color: '#383B40', ink: th.ink, line: th.line }, opts: { count: 4, mark: 'star' } }));
+    els.push(caps(g, rx, 278, rw, 'WEAKNESS', th));
+    els.push(memoEl(rx, 298, rw, 260, '약점 노트', th, { pattern: 'grid', step: 17, title: 'WEAKNESS' }));
+    els.push(E('dday', { x: rx, y: 576, w: rw, h: 110, name: '시험 D-Day', style: { color: '#1A1C1F', tint: th.accent }, opts: { label: 'EXAM D-DAY', number: -30 } }));
+  } else {
+    els.push(titleEl(m, 46, 500, 'STUDY PLAN', 38));
+    els.push(subEl(m, 92, 520, '과목별 계획 · 집중 기록 · 복습', 8.5));
+    els.push(rule(m, 120, W - m * 2, th));
+    els.push(caps(g, m, 142, 300, 'TODAY GOAL', th));
+    els.push(E('todo', { x: m, y: 162, w: 336, h: 104, name: '오늘 목표', style: { size: 11.5, color: '#383B40', ink: th.ink, line: th.line }, opts: { count: 4, mark: 'star' } }));
+    els.push(caps(g, m, 284, 300, 'SUBJECTS', th));
+    els.push(E('ledger', { x: m, y: 304, w: 336, h: 300, name: '과목 표', style: { ink: th.ink, line: th.line }, opts: { rows: 6, labels: ['SUBJECT', 'PLAN', 'DONE'], c1: .40, c2: .78 } }));
+    els.push(caps(g, m, 622, 300, 'FOCUS', th));
+    els.push(E('ledger', { x: m, y: 642, w: 336, h: 190, name: '집중 기록', style: { ink: th.ink, line: th.line }, opts: { rows: 5, labels: ['TIME', 'STUDY', 'MIN'], c1: .30, c2: .72 } }));
+    els.push(caps(g, m, 850, 300, 'MEMO', th));
+    els.push(memoEl(m, 870, 336, 222, '메모', th, { pattern: 'lines', step: 24, title: '' }));
+    els.push(caps(g, 430, 142, 300, 'TIME', th));
+    els.push(E('timetable', { x: 430, y: 162, w: 340, h: 398, name: '시간표', style: { ink: th.ink, line: th.line }, opts: { days: 1, start: 6, end: 23, header: false } }));
+    els.push(caps(g, 430, 576, 300, 'WEAKNESS', th));
+    els.push(memoEl(430, 596, 340, 320, '약점 노트', th, { pattern: 'grid', step: 17, title: 'WEAKNESS' }));
+    els.push(E('dday', { x: 430, y: 934, w: 340, h: 120, name: '시험 D-Day', style: { color: '#1A1C1F', tint: th.accent }, opts: { label: 'EXAM D-DAY', number: -30 } }));
+  }
+  els.push(navEl(g, th));
+  return { name: '스터디 플래너', type: 'note', ds: { w: W, h: g.H }, paper: pagePaper({ pattern: 'blank', texture: 'warm' }), els: zsort(els) };
+}
+TPL.push({ id: 'study-plan', label: '스터디 플래너', type: 'note', desc: '과목 계획 + 집중 시간', land: false, build(l, t) { return buildStudyPlan(false, t); } });
+TPL.push({ id: 'study-plan-land', label: '가로 스터디 플래너', type: 'note', desc: '가로 3단 · 과목 + 시간표', land: true, build(l, t) { return buildStudyPlan(true, t); } });
+
+/* 단어장 — NO · 단어 · 뜻 · 확인 */
+TPL.push({
+  id: 'vocab', both: true, label: '단어장 · 암기 노트', type: 'note', desc: '단어 · 뜻 반복 암기', land: false,
+  build(land, theme) {
+    const g = geoOf(land), th = TH(theme), m = g.m, W = g.W, els = [];
+    if (land) {
+      els.push(titleEl(m, 40, 400, 'VOCAB', 34));
+      els.push(subEl(m, 84, 500, '단어장 · 오늘 외울 단어', 8.5));
+      els.push(rule(m, 112, W - m * 2, th));
+      els.push(caps(g, m, 132, 300, 'WORDS', th));
+      els.push(E('ledger', { x: m, y: 152, w: W - m * 2, h: 560, name: '단어 표', style: { ink: th.ink, line: th.line }, opts: { rows: 15, labels: ['NO', 'WORD', 'MEANING', 'EXAMPLE / CHECK'], c1: .07, c2: .24, c3: .60 } }));
+    } else {
+      els.push(titleEl(m, 46, 400, 'VOCAB', 38));
+      els.push(subEl(m, 92, 460, '단어장 · 오늘 외울 단어', 8.5));
+      els.push(rule(m, 120, W - m * 2, th));
+      els.push(caps(g, m, 142, 300, 'WORDS', th));
+      els.push(E('ledger', { x: m, y: 162, w: W - m * 2, h: 700, name: '단어 표', style: { ink: th.ink, line: th.line }, opts: { rows: 19, labels: ['NO', 'WORD', 'MEANING', 'CHECK'], c1: .10, c2: .44, c3: .86 } }));
+      els.push(caps(g, m, 880, 300, 'MEMO', th));
+      els.push(memoEl(m, 900, W - m * 2, 190, '메모', th, { pattern: 'lines', step: 24, title: '' }));
+    }
+    els.push(navEl(g, th));
+    return { name: '단어장', type: 'note', ds: { w: W, h: g.H }, paper: pagePaper({ pattern: 'blank', texture: 'white' }), els: zsort(els) };
+  }
+});
+
+/* 시험 · 과제 체크리스트 */
+TPL.push({
+  id: 'study-check', both: true, label: '시험 · 과제 체크', type: 'note', desc: '시험 일정 · 과제 · 준비물', land: false,
+  build(land, theme) {
+    const g = geoOf(land), th = TH(theme), m = g.m, W = g.W, els = [];
+    if (land) {
+      els.push(titleEl(m, 40, 460, 'EXAM CHECK', 34));
+      els.push(subEl(m, 84, 520, '시험 · 과제 · 준비물 체크리스트', 8.5));
+      els.push(rule(m, 112, W - m * 2, th));
+      els.push(caps(g, m, 132, 300, 'EXAMS', th));
+      els.push(E('ledger', { x: m, y: 152, w: 540, h: 250, name: '시험 표', style: { ink: th.ink, line: th.line }, opts: { rows: 6, labels: ['SUBJECT', 'DATE', 'D-DAY'], c1: .46, c2: .78 } }));
+      els.push(caps(g, m, 420, 300, 'ASSIGNMENTS', th));
+      els.push(E('todo', { x: m, y: 440, w: 540, h: 288, name: '과제', style: { size: 11.5, color: '#383B40', ink: th.ink, line: th.line }, opts: { count: 10, mark: 'box' } }));
+      const rx = m + 580, rw = W - rx - m;
+      els.push(caps(g, rx, 132, rw, 'PREP · SUPPLIES', th));
+      els.push(E('todo', { x: rx, y: 152, w: rw, h: 220, name: '준비물', style: { size: 11.5, color: '#383B40', ink: th.ink, line: th.line }, opts: { count: 8, mark: 'circle' } }));
+      els.push(caps(g, rx, 390, rw, 'MEMO', th));
+      els.push(memoEl(rx, 410, rw, 318, '메모', th, { pattern: 'lines', step: 24, title: '' }));
+    } else {
+      els.push(titleEl(m, 46, 500, 'EXAM CHECK', 38));
+      els.push(subEl(m, 92, 520, '시험 · 과제 · 준비물 체크리스트', 8.5));
+      els.push(rule(m, 120, W - m * 2, th));
+      els.push(caps(g, m, 142, 300, 'EXAMS', th));
+      els.push(E('ledger', { x: m, y: 162, w: W - m * 2, h: 290, name: '시험 표', style: { ink: th.ink, line: th.line }, opts: { rows: 7, labels: ['SUBJECT', 'DATE', 'D-DAY', 'DONE'], c1: .30, c2: .60, c3: .84 } }));
+      els.push(caps(g, m, 470, 300, 'ASSIGNMENTS', th));
+      els.push(E('todo', { x: m, y: 490, w: 336, h: 300, name: '과제', style: { size: 11.5, color: '#383B40', ink: th.ink, line: th.line }, opts: { count: 10, mark: 'box' } }));
+      els.push(caps(g, 430, 470, 300, 'PREP', th));
+      els.push(E('todo', { x: 430, y: 490, w: 340, h: 300, name: '준비물', style: { size: 11.5, color: '#383B40', ink: th.ink, line: th.line }, opts: { count: 8, mark: 'circle' } }));
+      els.push(caps(g, m, 808, 300, 'MEMO', th));
+      els.push(E('lines', { x: m, y: 828, w: W - m * 2, h: 262, name: '메모', style: { line: th.line }, opts: { lines: 8 } }));
+    }
+    els.push(navEl(g, th));
+    return { name: '시험 · 과제 체크', type: 'note', ds: { w: W, h: g.H }, paper: pagePaper({ pattern: 'blank', texture: 'white' }), els: zsort(els) };
+  }
+});
+
 TPL.push({
   id: 'diet', label: '식단 · 운동', type: 'day', desc: '식단과 물, 체중 기록', land: false,
   build(l, theme) {
@@ -4025,9 +4265,11 @@ function buildPlannerFromAnswers(a) {
   if (typeMain === 'monthly') tplId = land ? 'monthly-land' : 'monthly';
   else if (typeMain === 'undated') tplId = 'monthly-undated';
   else if (typeMain === 'weekly') tplId = land ? 'weekly-land' : 'weekly-h';
-  else if (typeMain === 'daily') tplId = land ? 'daily-land' : 'daily-timeline';
+  else if (typeMain === 'daily') tplId = land ? 'daily-land-focus' : 'daily-timeline';
   else if (typeMain === 'habit') tplId = land ? 'habit-land' : 'habit';
-  else if (typeMain === 'study') tplId = 'study';
+  else if (typeMain === 'study') tplId = land ? 'study-plan-land' : 'study-plan';
+  else if (typeMain === 'wrong') tplId = 'wrong-note';
+  else if (typeMain === 'vocab') tplId = 'vocab';
   else if (typeMain === 'diet') tplId = 'diet';
   else if (typeMain === 'ledger') tplId = 'ledger';
   else if (typeMain === 'note') tplId = 'free';
@@ -4635,6 +4877,15 @@ async function loadDoc() {
     if (!S.doc.size || !SIZES[S.doc.size]) S.doc.size = 'ipad-p';
     S.pi = clamp(saved.pi || 0, 0, S.doc.pages.length - 1);
     S.doc.pages.forEach(p => { if (!p.paper) p.paper = pagePaper(); if (!p.meta) p.meta = todayMeta(); if (!p.ds) p.ds = { w: pageSize().w, h: pageSize().h }; });
+    /* 2026-12-01: 물 마시기는 먼슬리가 아니라 하루 데일리에 있다.
+       예전에 저장한 문서는 먼슬리의 물컵을 한 번만 덜어낸다 (나중에 직접 넣은 것은 건드리지 않음). */
+    if (!S.doc.waterMoved) {
+      S.doc.pages.forEach(p => {
+        if (p.type === 'month') p.els = (p.els || []).filter(e => e.kind !== 'water');
+      });
+      S.doc.waterMoved = true;
+      queueSave();
+    }
     syncNav();
     return true;
   }
@@ -5188,9 +5439,10 @@ function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').repla
 
 /* ---------------- templates ---------------- */
 let tplMode = 'add';
+let tplAllOrient = false;   /* 가로·세로 템플릿을 한 번에 보기 */
 function tplCardHtml(t) {
   return '<button class="tpl' + (t.land ? ' land' : '') + '" data-act="useTpl" data-id="' + t.id + '">' +
-    '<canvas data-tpl="' + t.id + '"></canvas><span>' + t.label + (t.both ? ' <em>공용</em>' : '') + '</span></button>';
+    '<canvas data-tpl="' + t.id + '"></canvas><span>' + t.label + (t.both ? ' <em>공용</em>' : (t.land ? ' <em>가로</em>' : '')) + '</span></button>';
 }
 function renderTemplates() {
   const land = sizeLand(S.doc.size);
@@ -5198,29 +5450,33 @@ function renderTemplates() {
   html += '<div class="seg" style="margin-bottom:7px">' +
     '<button data-act="orient" data-v="p" class="' + (!land ? 'on' : '') + '">세로</button>' +
     '<button data-act="orient" data-v="l" class="' + (land ? 'on' : '') + '">가로</button></div>';
-  html += '<p class="hintline" style="margin:0 0 10px">' + (land
-    ? '지금은 <b>가로</b> 플래너예요. 가로 템플릿만 보여요.'
-    : '지금은 <b>세로</b> 플래너예요. 세로 템플릿만 보여요.') + ' 방향을 누르면 문서 전체가 그 방향으로 바뀌어요.</p>';
+  html += '<p class="hintline" style="margin:0 0 8px">' + (land
+    ? '지금은 <b>가로</b> 플래너예요.'
+    : '지금은 <b>세로</b> 플래너예요.') + ' 방향을 누르면 문서 전체가 그 방향으로 바뀌어요.</p>';
+  html += '<div class="chips" style="margin-bottom:8px"><button class="chip' + (!tplAllOrient ? ' on' : '') + '" data-act="tplOrient" data-v="one">지금 방향만</button>' +
+    '<button class="chip' + (tplAllOrient ? ' on' : '') + '" data-act="tplOrient" data-v="all">가로·세로 모두</button></div>';
   html += '<div class="seg" style="margin-bottom:6px">' +
     '<button data-act="tplMode" data-v="add" class="' + (tplMode === 'add' ? 'on' : '') + '">새 페이지로</button>' +
     '<button data-act="tplMode" data-v="replace" class="' + (tplMode === 'replace' ? 'on' : '') + '">현재 페이지에</button></div>';
+  if (tplAllOrient) html += '<p class="hintline" style="margin:0 0 8px">다른 방향 템플릿을 누르면 문서가 그 방향으로 바뀌면서 들어가요.</p>';
   const groups = [
     ['표지', ['cover', 'cover-photo']],
     ['먼슬리', ['monthly', 'monthly-undated', 'monthly-land']],
     ['위클리', ['weekly-h', 'weekly-v', 'weekly-block', 'weekly-study', 'weekly-land']],
-    ['데일리', ['daily-timeline', 'daily-todo', 'daily-journal', 'daily-land', 'daily-land-journal']],
+    ['데일리', ['daily-timeline', 'daily-todo', 'daily-journal', 'daily-land', 'daily-land-focus', 'daily-land-journal']],
+    ['공부 · 학습', ['study-plan', 'study-plan-land', 'wrong-note', 'vocab', 'study-check', 'exam', 'study']],
     ['목표 · 회고', ['goals', 'review', 'mandal']],
-    ['기록 · 트래커', ['habit', 'habit-land', 'diet', 'study', 'exam', 'ledger', 'reading']],
+    ['기록 · 트래커', ['habit', 'habit-land', 'diet', 'ledger', 'reading']],
     ['노트', ['cornell', 'grid-note', 'lined-note', 'free', 'blank']]
   ];
   groups.forEach(([gname, ids]) => {
-    const list = ids.map(id => TPL_BY_ID[id]).filter(t => t && (t.land === land || t.both));
+    const list = ids.map(id => TPL_BY_ID[id]).filter(t => t && (tplAllOrient || t.land === land || t.both));
     if (!list.length) return;
     html += '<div class="sec-h" style="margin:14px 0 7px"><b>' + gname + '</b><span class="sec-note">' + list.length + '종</span></div><div class="tpl-grid">';
     list.forEach(t => { html += tplCardHtml(t); });
     html += '</div>';
   });
-  html += '<p class="hintline">처음 열 때 방향을 헷갈리지 않게, 지금 방향의 템플릿만 모았어.</p></div>';
+  html += '<p class="hintline">' + (tplAllOrient ? '같은 속지를 가로·세로 두 가지로 갖춘 것도 있어요.' : '지금 방향의 템플릿만 모았어. 가로·세로 모두에서 고르려면 위 버튼을 눌러.') + '</p></div>';
   sideBody.innerHTML = html;
   TPL.forEach(t => {
     const c = sideBody.querySelector('[data-tpl="' + t.id + '"]');
@@ -5794,6 +6050,33 @@ function swatchRow(scope, key, cur, colors) {
   return '<div class="swrow">' + colors.map(c => '<button class="sw sw-s' + (sameHex(cur, c) ? ' on' : '') + '" data-act="set" data-scope="' + scope + '" data-k="' + key + '" data-v="' + c + '" style="background:' + c + '"></button>').join('') + '</div>';
 }
 
+/* 글씨체 고르기 — 달력 요일·날짜를 본문과 따로 고를 때 */
+function fontSelect(scope, key, cur, label, noneLabel) {
+  return '<div class="irow"><span class="ilabel">' + label + '</span>' +
+    '<select class="field field-sm row-grow" data-fontsel="' + scope + '.' + key + '">' +
+    '<option value=""' + (!cur ? ' selected' : '') + '>' + (noneLabel || '본문과 같음') + '</option>' +
+    FONTS.map(f => '<option value="' + f.id + '"' + (cur === f.id ? ' selected' : '') + '>' + f.label + '</option>').join('') +
+    '</select></div>';
+}
+/* 요일별 색 — 일~토 각각 */
+const WD_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
+const WD_DEFAULT = ['#E2798F', '#383B40', '#383B40', '#383B40', '#383B40', '#383B40', '#8FA3C4'];
+const WD_PRESETS = {
+  rainbow: ['#E2607A', '#E8944A', '#D3AE3C', '#5FA46A', '#4E9AB8', '#5C6FBF', '#8A6BB0'],
+  pastel: ['#EE8FA0', '#EFA96B', '#DFC169', '#93C08D', '#84B8D2', '#9C9DD8', '#B79AC9'],
+  mono: ['#1A1C1F', '#3A3D42', '#3A3D42', '#3A3D42', '#3A3D42', '#3A3D42', '#5A5E66'],
+  warm: ['#C9778B', '#D98E62', '#C9A54E', '#8FA072', '#7B99B8', '#A18CBB', '#6E6F76']
+};
+function wdColorRows(o) {
+  const quick = ['#E2798F', '#E8944A', '#5FA46A', '#4E9AB8', '#8A6BB0', '#969AA1'];
+  return '<div class="wdrows">' + WD_NAMES.map((nm, i) => {
+    const cur = (o.wdColors && o.wdColors[i]) || WD_DEFAULT[i];
+    return '<div class="irow wdrow"><span class="ilabel wdnm">' + nm + '</span>' +
+      swatchRow('opts', 'wdColors.' + i, cur, quick) +
+      '<label class="colpick" title="' + nm + '요일 색"><input type="color" data-color="opts.wdColors.' + i + '" value="' + cur + '" aria-label="' + nm + '요일 색"></label></div>';
+  }).join('') + '</div>';
+}
+
 /* ---- 내용 탭 ---- */
 function inspContent(el) {
   const o = el.opts || {};
@@ -5830,6 +6113,8 @@ function inspContent(el) {
       '<div class="chips">' + (el.kind === 'memo' ? '<button class="chip' + (o.tape ? ' on' : '') + '" data-act="toggleOpt" data-k="tape">마스킹테이프</button>' : '<button class="chip' + (o.solid ? ' on' : '') + '" data-act="toggleOpt" data-k="solid">은은한 채움</button>') + '</div></div>';
   }
   if (el.kind === 'month' || el.kind === 'minical') {
+    const wdPre = !o.wdColors ? 'basic' : '';
+    const curFill = o.cellFill || '';
     h += '<div class="isec"><div class="scaps">달력 모양</div>' +
       chips('opts', 'calStyle', [{ v: 'simple', l: '심플' }, { v: 'cute', l: '귀여운' }, { v: 'detail', l: '음력·공휴일' }], o.calStyle || 'simple') +
       '<p class="hintline">음력·공휴일 달력은 칸마다 음력 날짜와 공휴일 이름이 적혀요.</p></div>' +
@@ -5838,6 +6123,28 @@ function inspContent(el) {
       '<button data-act="set" data-scope="opts" data-k="firstDay" data-v="0" class="' + ((o.firstDay || 0) === 0 ? 'on' : '') + '">일요일</button>' +
       '<button data-act="set" data-scope="opts" data-k="firstDay" data-v="1" class="' + (o.firstDay === 1 ? 'on' : '') + '">월요일</button></div></div>' +
       '<div class="chips"><button class="chip' + (o.undated || (curPage().meta || {}).undated ? ' on' : '') + '" data-act="toggleOpt" data-k="undated">만년형 (날짜 없이)</button></div></div>';
+    /* --- 2026-12-01: 달력 꾸미기 — 요일 글씨체·요일별 색·칸 꾸미기 --- */
+    h += '<div class="isec"><div class="scaps">요일별 색 <em>일~토</em></div>' +
+      '<div class="chips">' + [['basic', '기본'], ['rainbow', '무지개'], ['pastel', '파스텔'], ['warm', '웜톤'], ['mono', '한 색']].map(([v, l]) =>
+        '<button class="chip' + ((wdPre === v) ? ' on' : '') + '" data-act="wdPreset" data-v="' + v + '">' + l + '</button>').join('') + '</div>' +
+      wdColorRows(o) +
+      '<div class="chips" style="margin-top:6px"><button class="chip' + (o.dayColorsFollow !== false ? ' on' : '') + '" data-act="set" data-scope="opts" data-k="dayColorsFollow" data-v="' + (o.dayColorsFollow !== false ? 'false' : 'true') + '">날짜 숫자도 이 색</button></div>' +
+      '<p class="hintline">요일 머리글과 날짜 숫자 색을 따로 정할 수 있어요. 일·토는 기본으로 빨강·파랑이에요.</p></div>' +
+      '<div class="isec"><div class="scaps">글씨체</div>' +
+      fontSelect('opts', 'wdFont', o.wdFont, '요일', '요일 · 본문과 같음') +
+      fontSelect('opts', 'dateFont', o.dateFont, '날짜', '날짜 · 본문과 같음') + '</div>' +
+      '<div class="isec"><div class="scaps">칸 꾸미기</div>' +
+      '<div class="irow"><span class="ilabel">배경</span>' + swatchRow('opts', 'cellFill', curFill, ['#FFF2F5', '#FDE7EC', '#EAF2E6', '#E7EFF6', '#F4EEF8', '#FDF4E0']) +
+      '<label class="colpick" title="칸 배경색"><input type="color" data-color="opts.cellFill" value="' + (curFill || '#FFF2F5') + '" aria-label="칸 배경색"></label>' +
+      '<button class="chip' + (!curFill ? ' on' : '') + '" data-act="clearOpt" data-k="cellFill">없음</button></div>' +
+      '<div class="irow" style="margin-top:6px"><span class="ilabel">농도</span><div class="seg row-grow">' +
+      [['0.25', '연하게'], ['0.42', '보통'], ['0.65', '진하게']].map(([v, l]) =>
+        '<button data-act="set" data-scope="opts" data-k="cellFillA" data-v="' + v + '" class="' + (Math.abs((o.cellFillA == null ? .42 : o.cellFillA) - +v) < .01 ? 'on' : '') + '">' + l + '</button>').join('') + '</div></div>' +
+      '<div class="irow" style="margin-top:6px"><span class="ilabel">모서리</span>' + stepper('cellRadius', 'opts', o.cellRadius == null ? 4 : o.cellRadius, 0, 20, 1, '') +
+      '<span class="ilabel" style="margin-left:8px">요일 띠</span>' +
+      '<label class="colpick" title="요일 띠 배경"><input type="color" data-color="opts.headFill" value="' + (o.headFill || '#FFF2F5') + '" aria-label="요일 띠 배경"></label>' +
+      '<button class="chip' + (!o.headFill ? ' on' : '') + '" data-act="clearOpt" data-k="headFill">없음</button></div>' + '</div>';
+    h += colorBlock('격자선 색', 'style', 'line', el.style.line, INKS);
   }
   if (el.kind === 'week') {
     h += '<div class="isec"><div class="scaps">배치</div>' + chips('opts', 'layout', [{ v: 'h', l: '가로 7칸' }, { v: 'v', l: '요일 줄' }, { v: 'block', l: '블록' }], o.layout || 'h') +
@@ -6054,10 +6361,18 @@ function setDeep(obj, path, val) {
   let t = obj;
   for (let i = 0; i < parts.length - 1; i++) {
     const k = parts[i];
-    if (t[k] == null) t[k] = {};
+    const nextIsIdx = /^\d+$/.test(parts[i + 1] || '');
+    if (t[k] == null) t[k] = nextIsIdx ? [] : {};
     t = t[k];
   }
   t[parts[parts.length - 1]] = val;
+  return t;
+}
+function getDeep(obj, path) {
+  const parts = path.split('.');
+  let t = obj;
+  for (let i = 0; i < parts.length; i++) { if (t == null) return ''; t = t[parts[i]]; }
+  return t;
 }
 
 function handleAction(act, d, btn) {
@@ -6074,6 +6389,7 @@ function handleAction(act, d, btn) {
     case 'linkSetDays': addLinkSet(true); break;
     case 'useTpl': useTemplate(d.id); break;
     case 'tplMode': tplMode = d.v; renderTemplates(); break;
+    case 'tplOrient': tplAllOrient = d.v === 'all'; renderTemplates(); break;
     case 'addEl': addElement(d.kind, d.preset); break;
     case 'addTape': addTape(d.pat); break;
     case 'addSticker': addStickerShape(d.shape); break;
@@ -6092,6 +6408,27 @@ function handleAction(act, d, btn) {
       S.doc.pages[S.pi] = fresh;
       S.sel = null; syncNav(); snapshot(); afterDocChange();
       toast('연간 달력을 다시 만들었어요');
+      break;
+    }
+    case 'wdPreset': {
+      if (!el) break;
+      const want = d.v;
+      if (want === 'basic') {
+        delete el.opts.wdColors;
+        delete el.opts.dayColors;
+      } else {
+        const src = WD_PRESETS[want] || WD_PRESETS.rainbow;
+        el.opts.wdColors = src.slice();
+      }
+      el.opts.dayColorsFollow = true;
+      snapshot(); afterDocChange(); if (S.panel) renderPanel(); renderInspector(true);
+      toast('요일 색을 바꿨어요');
+      break;
+    }
+    case 'clearOpt': {
+      if (!el) break;
+      delete el.opts[d.k];
+      snapshot(); afterDocChange(); if (S.panel) renderPanel(); renderInspector(true);
       break;
     }
     case 'fontCat': fontCat = d.v; if (S.sel) renderInspector(true); break;
@@ -6117,7 +6454,7 @@ function handleAction(act, d, btn) {
     case 'set': {
       const sc = d.scope, key = d.k, val = coerce(d.v);
       const target = applyScope(sc);
-      if (target) target[key] = val;
+      if (target) { if (key.indexOf('.') > -1) setDeep(target, key, val); else target[key] = val; }
       if (sc === 'opts' && key === 'shape' && el && el.kind === 'sticker') fitStickerShape(el, val);
       if (sc === 'opts' && key === 'undated' && el) curPage().meta.undated = val;
       if (sc === 'style' && key === 'font') loadFont(val);
@@ -6669,6 +7006,8 @@ const WIZ_TYPES = [
   { id: 'daily', label: '데일리', desc: '하루 시간표' },
   { id: 'habit', label: '해빗 트래커', desc: '습관 체크' },
   { id: 'study', label: '스터디', desc: '시험·공부' },
+  { id: 'wrong', label: '오답 노트', desc: '틀린 문제 정리' },
+  { id: 'vocab', label: '단어장', desc: '단어 암기' },
   { id: 'diet', label: '다이어트', desc: '식단·운동' },
   { id: 'ledger', label: '가계부', desc: '수입·지출' },
   { id: 'note', label: '자유 노트', desc: '빈 캔버스' }
@@ -6796,7 +7135,7 @@ function buildDatedSet(o) {
   if (o.daily) {
     let df = parseISO(o.dailyFrom, o.from), dt2 = parseISO(o.dailyTo, o.to);
     if (dt2 < df) { const t = df; df = dt2; dt2 = t; }
-    dayRange(df, dt2).slice(0, DAILY_CAP).forEach(d => pages.push(mk(land ? 'daily-land' : 'daily-timeline', { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() }, dayLabel(d))));
+    dayRange(df, dt2).slice(0, DAILY_CAP).forEach(d => pages.push(mk(land ? 'daily-land-focus' : 'daily-timeline', { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() }, dayLabel(d))));
   }
   ['lined-note', 'grid-note', 'cornell', 'free'].forEach((tpl, i) => pages.push(mk(tpl, { y: from.getFullYear(), m: 1, d: 1 }, '프리노트 ' + (i + 1))));
   if (o.font) pages.forEach(p => (p.els || []).forEach(el => { if (el.style) el.style.font = o.font; }));
@@ -6820,7 +7159,7 @@ function buildUndatedSet(o) {
   pages.push(cover);
   for (let i = 0; i < plan[0]; i++) pages.push(mk('monthly-undated', { y: y, m: i + 1, d: 1, undated: true }, '만년 먼슬리' + (i ? ' ' + (i + 1) : '')));
   for (let i = 0; i < plan[1]; i++) pages.push(mk(land ? 'weekly-land' : 'weekly-v', { y: y, m: 1, d: 1, undated: true }, '만년 위클리' + (i ? ' ' + (i + 1) : '')));
-  for (let i = 0; i < plan[2]; i++) pages.push(mk(land ? 'daily-land' : 'daily-journal', { y: y, m: 1, d: 1, undated: true }, '만년 데일리' + (i ? ' ' + (i + 1) : '')));
+  for (let i = 0; i < plan[2]; i++) pages.push(mk(land ? 'daily-land-focus' : 'daily-journal', { y: y, m: 1, d: 1, undated: true }, '만년 데일리' + (i ? ' ' + (i + 1) : '')));
   ['lined-note', 'grid-note', 'cornell', 'free'].slice(0, plan[3]).forEach((tpl, i) => pages.push(mk(tpl, { y: y, m: 1, d: 1 }, '프리노트 ' + (i + 1))));
   if (o.font) pages.forEach(p => (p.els || []).forEach(el => { if (el.style) el.style.font = o.font; }));
   return pages;
@@ -6855,7 +7194,7 @@ function buildLinkSetForDoc(withDays) {
     out.push(p);
   });
   if (withDays) dayRange(from, to).forEach(d => {
-    const p = newPageFromTpl(land ? 'daily-land' : 'daily-timeline', { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() }, tw, doc.size);
+    const p = newPageFromTpl(land ? 'daily-land-focus' : 'daily-timeline', { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate() }, tw, doc.size);
     p.name = dayLabel(d);
     out.push(p);
   });
@@ -7149,14 +7488,24 @@ document.addEventListener('input', e => {
     const key = parts.slice(1).join('.');
     const target = applyScope(parts[0]);
     if (!target) return;
-    target[key] = String(n.value || '').toUpperCase();
+    setDeep(target, key, String(n.value || '').toUpperCase());
     const box = n.closest('.colbox');
     if (box) {
-      const lab = box.querySelector('.swid span'); if (lab) lab.textContent = target[key];
-      const sw = box.querySelector('.swid i'); if (sw) sw.style.background = target[key];
+      const lab = box.querySelector('.swid span'); if (lab) lab.textContent = getDeep(target, key);
+      const sw = box.querySelector('.swid i'); if (sw) sw.style.background = getDeep(target, key);
     }
     requestDraw(); queueSave();
     clearTimeout(window.__snapT); window.__snapT = setTimeout(snapshot, 700);
+    return;
+  }
+  if (n.dataset.fontsel) {
+    const parts = n.dataset.fontsel.split('.');
+    const target = applyScope(parts[0]);
+    if (!target) return;
+    const v = n.value || '';
+    if (v) setDeep(target, parts.slice(1).join('.'), v); else setDeep(target, parts.slice(1).join('.'), null);
+    if (v) loadFont(v);
+    snapshot(); afterDocChange(); requestDraw();
     return;
   }
   if (n.dataset.navlabel != null) {
