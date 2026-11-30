@@ -606,6 +606,15 @@ body.kbd .side{bottom:calc(var(--kb,0px) + 6px);max-height:40dvh}
 .cloud-google{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border-radius:10px;border:1px solid var(--line2);background:#FFFFFF;font-size:13px;font-weight:500;color:#1F2226}
 .cloud-google:active{background:#F7F8F9}
 .cloud-gicon{width:17px;height:17px;flex:0 0 17px}
+.cloud-auth{margin-top:2px}
+.cloud-tabs{display:flex;gap:2px;padding:2px;border-radius:9px;background:#F2F3F4;margin-bottom:7px}
+.cloud-tabs button{flex:1 1 0;padding:6px 0;border-radius:7px;font-size:12px;font-weight:500;color:#7A7F87;background:transparent}
+.cloud-tabs button.on{background:#FFFFFF;color:#1F2226;box-shadow:0 1px 2px rgba(20,22,26,.08)}
+.cloud-field{display:block;box-sizing:border-box;width:100%;margin-bottom:6px;padding:10px 11px;border:1px solid var(--line2);border-radius:9px;font-size:13px;background:#FFFFFF;color:#1F2226;-webkit-appearance:none}
+.cloud-field:focus{outline:none;border-color:#9AA0A8}
+.cloud-submit{display:block;width:100%;margin-top:2px;padding:11px;border-radius:10px;background:var(--accent);color:#FFFFFF;font-size:13px;font-weight:600}
+.cloud-submit:disabled{opacity:.55}
+.cloud-hint{font-size:11px;color:var(--muted2);line-height:1.65;margin:9px 0 0}
 .cloud-note{font-size:11px;color:var(--muted2);line-height:1.65;margin:11px 0 0}
 .cloud-me{display:flex;align-items:center;gap:9px;padding:6px 0 12px;border-bottom:1px solid var(--line)}
 .cloud-me .nm{font-size:12.5px;font-weight:500;line-height:1.3}
@@ -8119,7 +8128,7 @@ window.__ps = {
    내 플래너 · 기기 저장 + 구글 로그인 클라우드 동기화
    ========================================================= */
 const CLOUD = {
-  api: null, user: null, signing: false, err: '', status: '',
+  api: null, user: null, signing: false, err: '', status: '', authMode: 'signin', emailDraft: '',
   libIndex: null, libBusy: false
 };
 
@@ -8233,12 +8242,18 @@ async function plannerAutoSave() {
 
 function cloudErrText(e) {
   const c = String((e && (e.code || e.message)) || e || '');
-  if (/permission-denied/i.test(c)) return '저장 권한이 없어요. (Firestore 보안 규칙 확인 필요)';
-  if (/unavailable|network-request-failed|offline/i.test(c)) return '인터넷 연결을 확인해 주세요.';
-  if (/popup|blocked/i.test(c)) return '로그인 창이 막혔어요. 다시 한 번 눌러 주세요.';
-  if (/unauthorized-domain/i.test(c)) return '이 주소가 구글 로그인 승인 도메인에 없어요.';
-  if (/too_large|exceeds the maximum|maximum allowed size/i.test(c)) return '플래너에 넣은 사진이 커서 저장할 수 없어요. 사진을 빼고 다시 시도해 주세요.';
-  if (/auth\//i.test(c)) return '로그인에 문제가 생겼어요. (' + c + ')';
+  if (/lib_load_failed/i.test(c)) return '계정 서버를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 새로고침해 주세요.';
+  if (/invalid_credentials|invalid login credentials/i.test(c)) return '이메일이나 비밀번호가 맞지 않아요.';
+  if (/user_already_exists|already registered/i.test(c)) return '이미 가입된 이메일이에요. 「로그인」으로 들어가 주세요.';
+  if (/weak_password|password should be|at least 6 characters/i.test(c)) return '비밀번호는 6자 이상으로 정해 주세요.';
+  if (/email_address_invalid|unable to validate email|invalid email/i.test(c)) return '이메일 주소를 다시 확인해 주세요.';
+  if (/confirm_email|email not confirmed/i.test(c)) return '메일함에서 확인 링크를 먼저 눌러 주세요.';
+  if (/rate_limit|too many|over_email/i.test(c)) return '요청이 잠시 몰렸어요. 1분 뒤 다시 시도해 주세요.';
+  if (/row-level security|42501|permission denied/i.test(c)) return '저장 권한이 없어요. 로그아웃 후 다시 로그인해 주세요.';
+  if (/failed to fetch|networkerror|network request failed|load failed/i.test(c)) return '인터넷 연결을 확인해 주세요.';
+  if (/too_large|exceeds the maximum|maximum allowed size|payload/i.test(c)) return '플래너에 넣은 사진이 커서 저장할 수 없어요. 사진을 빼고 다시 시도해 주세요.';
+  if (/auth_required|로그인이 필요/i.test(c)) return '로그인이 필요해요.';
+  if (/JWT|token/i.test(c) && /expired|invalid/i.test(c)) return '로그인이 만료됐어요. 다시 로그인해 주세요.';
   return c.slice(0, 120) || '알 수 없는 오류';
 }
 
@@ -8327,11 +8342,29 @@ async function cloudRender() {
   } else {
     const canLogin = !!(api && api.enabled);
     h += '<p class="cloud-lead">플래너를 이 기기에 여러 개 저장해 두고 언제든 다시 열 수 있어요.' +
-      (canLogin ? ' 구글 계정으로 로그인하면 핸드폰·노트북 어디서든 같은 목록을 열 수 있습니다.' : '') + '</p>';
+      (canLogin ? ' 이메일로 로그인하면 핸드폰·노트북 어디서든 같은 목록을 열 수 있습니다.' : '') + '</p>';
     if (canLogin) {
-      h += '<button class="cloud-google" data-cact="signin">' + (CLOUD.signing ? '<span class="cloud-spin"></span> 로그인 중…' : GOOGLE_ICON + 'Google 계정으로 로그인') + '</button>';
+      const mode = CLOUD.authMode === 'signup' ? 'signup' : 'signin';
+      h += '<div class="cloud-auth"><div class="cloud-tabs">' +
+        '<button type="button" data-cact="authmode" data-mode="signin" class="' + (mode === 'signin' ? 'on' : '') + '">로그인</button>' +
+        '<button type="button" data-cact="authmode" data-mode="signup" class="' + (mode === 'signup' ? 'on' : '') + '">회원가입</button>' +
+        '</div>' +
+        '<input id="cloudEmail" class="cloud-field" type="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="email" placeholder="이메일" aria-label="이메일" value="' + escAttr(CLOUD.emailDraft || '') + '">' +
+        '<input id="cloudPw" class="cloud-field" type="password" autocomplete="' + (mode === 'signup' ? 'new-password' : 'current-password') + '" placeholder="비밀번호' + (mode === 'signup' ? ' (6자 이상)' : '') + '" aria-label="비밀번호">' +
+        '<button type="button" class="cloud-submit" data-cact="emailauth">' +
+        (CLOUD.signing ? '<span class="cloud-spin"></span> ' + (mode === 'signup' ? '가입 중…' : '로그인 중…') : (mode === 'signup' ? '회원가입' : '로그인')) +
+        '</button>' +
+        '<p class="cloud-hint">' + (mode === 'signup'
+          ? '이메일과 비밀번호만 있으면 돼요. 카드 정보는 묻지 않습니다.'
+          : '처음이라면 「회원가입」을 눌러 주세요.') + '</p>';
+      (api.providers || []).forEach(p => {
+        h += '<button type="button" class="cloud-google" style="margin-top:7px" data-cact="oauth" data-provider="' + escAttr(p.id) + '">' + (p.icon || '') + esc(p.label || p.id) + '</button>';
+      });
+      h += '</div>';
     } else if (!api) {
       h += '<p class="cloud-err">계정 연결을 불러오지 못했어요. 기기 저장은 그대로 됩니다.</p>';
+    } else {
+      h += '<p class="cloud-err">지금은 로그인을 쓸 수 없어요. (계정 서버를 불러오지 못함) 기기 저장은 그대로 됩니다.</p>';
     }
   }
 
@@ -8448,14 +8481,37 @@ async function cloudDeletePlanner(id) {
   cloudRender();
 }
 
-async function cloudSignIn() {
+async function cloudEmailAuth() {
   const api = await cloudApi();
+  const emEl = $('#cloudEmail'), pwEl = $('#cloudPw');
+  const em = String((emEl && emEl.value) || '').trim();
+  const pw = String((pwEl && pwEl.value) || '');
+  CLOUD.emailDraft = em;
   if (!api || !api.enabled) { CLOUD.err = '지금은 로그인을 쓸 수 없어요. 기기 저장은 그대로 됩니다.'; cloudRender(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { CLOUD.err = '이메일 주소를 다시 확인해 주세요.'; cloudRender(); return; }
+  if (pw.length < 6) { CLOUD.err = '비밀번호는 6자 이상으로 정해 주세요.'; cloudRender(); return; }
+  const signup = CLOUD.authMode === 'signup';
   CLOUD.signing = true; CLOUD.err = '';
   cloudRender();
-  try { await api.signIn(); }
-  catch (e) { CLOUD.err = cloudErrText(e); }
-  finally { CLOUD.signing = false; cloudRender(); }
+  try {
+    if (signup) await api.signUp(em, pw);
+    else await api.signInWithPassword(em, pw);
+    CLOUD.authMode = 'signin';
+    CLOUD.emailDraft = '';
+  } catch (e) {
+    CLOUD.err = cloudErrText(e);
+  } finally {
+    CLOUD.signing = false; cloudRender();
+  }
+}
+
+async function cloudOauth(id) {
+  const api = await cloudApi();
+  if (!api || !api.enabled || !api.signInWithProvider) { CLOUD.err = '지금은 로그인을 쓸 수 없어요.'; cloudRender(); return; }
+  CLOUD.signing = true; CLOUD.err = '';
+  cloudRender();
+  try { await api.signInWithProvider(id); }
+  catch (e) { CLOUD.err = cloudErrText(e); CLOUD.signing = false; cloudRender(); }
 }
 
 async function cloudSignOut() {
@@ -8477,7 +8533,9 @@ $('#cloudLayer').addEventListener('click', async (ev) => {
   const act = t.getAttribute('data-cact');
   const id = t.getAttribute('data-id');
   if (act === 'close') { cloudCloseSheet(); return; }
-  if (act === 'signin') { cloudSignIn(); return; }
+  if (act === 'authmode') { CLOUD.authMode = t.getAttribute('data-mode') === 'signup' ? 'signup' : 'signin'; CLOUD.err = ''; cloudRender(); return; }
+  if (act === 'emailauth') { cloudEmailAuth(); return; }
+  if (act === 'oauth') { cloudOauth(t.getAttribute('data-provider')); return; }
   if (act === 'signout') { cloudSignOut(); return; }
   if (act === 'save') {
     const nmEl = $('#cloudName');
@@ -8494,6 +8552,15 @@ $('#cloudLayer').addEventListener('click', async (ev) => {
   if (act === 'rename') { cloudRename(id); return; }
   if (act === 'del') { cloudDeletePlanner(id); return; }
 });
+$('#cloudLayer').addEventListener('input', (ev) => {
+  const t = ev.target;
+  if (t && t.id === 'cloudEmail') CLOUD.emailDraft = t.value;
+});
+$('#cloudLayer').addEventListener('keydown', (ev) => {
+  if (ev.key === 'Enter' && ev.target && (ev.target.id === 'cloudEmail' || ev.target.id === 'cloudPw')) {
+    ev.preventDefault(); cloudEmailAuth();
+  }
+});
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && $('#cloudLayer').classList.contains('on')) cloudCloseSheet();
 });
@@ -8502,35 +8569,43 @@ cloudInit();
 
 <script type="module">
 /* =========================================================
-   Firebase — 구글 로그인 · 내 플래너 클라우드 저장
+   계정 · 내 플래너 클라우드 저장 (Supabase)
    =========================================================
-   아래 값은 Firebase 콘솔 > 프로젝트 설정(⚙) > 일반 > 내 앱 > SDK 설정 및 구성에서
-   그대로 복사해 넣으면 됩니다. 웹에 공개되는 설정값이라 비밀번호가 아닙니다.
-   비어 있는 동안에는 로그인 버튼이 나타나지 않고 “기기 저장”만 동작합니다. */
-const FIREBASE_CONFIG = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
-  appId: "PASTE_APP_ID"
-};
+   이메일로 가입·로그인하면 만든 플래너가 계정에 저장되고,
+   핸드폰·노트북 어디서든 같은 목록을 열 수 있습니다.
+   아래 두 값은 웹에 공개되는 값(URL·publishable 키)이라 비밀번호가 아닙니다.
+   보안은 DB의 행 단위 보안(RLS)이 맡아서, 로그인한 본인 행만 읽고 씁니다. */
+const SUPABASE_URL = "https://lpgihtfjncwxhqcbnqox.supabase.co";
+const SUPABASE_KEY = "sb_publishable_slqp5iPNIGfBAJJo8EzHsw_O0vvueEQ";
+const TABLE = 'planners';
+const SDK_CDNS = [
+  'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm',
+  'https://esm.sh/@supabase/supabase-js@2'
+];
 
-const CONFIGURED = !Object.keys(FIREBASE_CONFIG).some(k => String(FIREBASE_CONFIG[k]).indexOf('PASTE') === 0);
-const SDK = 'https://www.gstatic.com/firebasejs/10.12.5/';
 const listeners = [];
+function emit(user) { listeners.forEach(fn => { try { fn(user); } catch (e) { } }); }
+function mkErr(code, message) { const e = new Error(message || code); e.code = code; return e; }
+
+/* 나중에 카카오·구글 로그인을 켜면 여기에 { id, label, icon }을 넣으면 버튼이 생깁니다.
+   Supabase Authentication > Providers 에서 해당 제공업체를 켜고
+   api.signInWithProvider('kakao' | 'google')가 부르는 함수는 이미 들어 있습니다. */
+const OAUTH_PROVIDERS = [];
 
 const api = {
   enabled: false,
-  configured: CONFIGURED,
+  configured: true,
+  providers: [],
   lastError: '',
   user: () => null,
   onChange(fn) { if (typeof fn === 'function') listeners.push(fn); },
-  async signIn() { throw new Error('not_configured'); },
+  async signUp() { throw mkErr('not_ready'); },
+  async signInWithPassword() { throw mkErr('not_ready'); },
+  async signInWithProvider() { throw mkErr('not_ready'); },
   async signOut() { },
   async list() { return []; },
-  async save() { throw new Error('not_configured'); },
-  async load() { throw new Error('not_configured'); },
+  async save() { throw mkErr('not_ready'); },
+  async load() { throw mkErr('not_ready'); },
   async remove() { },
   async rename() { },
   /* 검증용 */
@@ -8553,8 +8628,8 @@ function b64decode(str) {
   return out;
 }
 
-/* 큰 플래너도 한 문서에 들어가게 gzip + base64 (Firestore 문서 상한 1MiB) */
-const MAX_PAYLOAD = 900000;
+/* 큰 플래너도 한 행에 들어가게 gzip + base64 */
+const MAX_PAYLOAD = 3000000;
 function tooLarge() { const e = new Error('too_large'); e.code = 'too_large'; return e; }
 async function packDoc(text) {
   if (typeof CompressionStream === 'function') {
@@ -8586,115 +8661,165 @@ async function unpackDoc(row) {
   return await new Response(ds.readable).text();
 }
 
-async function bootFirebase() {
-  if (!CONFIGURED) return;
-  const [appMod, authMod, fsMod] = await Promise.all([
-    import(SDK + 'firebase-app.js'),
-    import(SDK + 'firebase-auth.js'),
-    import(SDK + 'firebase-firestore.js')
-  ]);
-  const app = appMod.initializeApp(FIREBASE_CONFIG);
-  const auth = authMod.getAuth(app);
-  const db = fsMod.getFirestore(app);
-  const provider = new authMod.GoogleAuthProvider();
-  provider.setCustomParameters({ prompt: 'select_account' });
+async function loadSdk() {
+  for (let i = 0; i < SDK_CDNS.length; i++) {
+    try {
+      const m = await import(SDK_CDNS[i]);
+      if (m && m.createClient) return m;
+    } catch (e) { }
+  }
+  throw mkErr('lib_load_failed');
+}
 
-  const emit = () => {
-    const u = auth.currentUser;
-    const out = u ? { uid: u.uid, name: u.displayName || '', email: u.email || '', photo: u.photoURL || '' } : null;
-    listeners.forEach(fn => { try { fn(out); } catch (e) { } });
+async function boot() {
+  const mod = await loadSdk();
+  const sb = mod.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: false,
+      storageKey: 'planner-studio-auth'
+    }
+  });
+
+  let session = null;
+  const toUser = (s) => {
+    const u = s && s.user;
+    if (!u) return null;
+    const md = u.user_metadata || {};
+    return {
+      uid: u.id,
+      email: u.email || '',
+      name: md.name || md.full_name || '',
+      photo: md.avatar_url || ''
+    };
   };
-  function colRef() {
-    const u = auth.currentUser;
-    if (!u) throw Object.assign(new Error('로그인이 필요해요'), { code: 'auth/required' });
-    return fsMod.collection(db, 'users', u.uid, 'planners');
+  const set = (s) => { session = s || null; api.lastError = ''; emit(toUser(session)); };
+  const later = (s) => { setTimeout(() => { set(s); }, 0); };
+
+  function needUser() {
+    const u = session && session.user;
+    if (!u) throw mkErr('auth_required', '로그인이 필요해요');
+    return u;
   }
-  function docRef(id) {
-    const u = auth.currentUser;
-    if (!u) throw Object.assign(new Error('로그인이 필요해요'), { code: 'auth/required' });
-    return fsMod.doc(db, 'users', u.uid, 'planners', id);
+  function wrap(error) {
+    if (!error) return null;
+    return mkErr(error.code || error.status || 'request_failed', error.message || String(error));
   }
+
+  const { data: got } = await sb.auth.getSession();
+  set(got && got.session ? got.session : null);
+  sb.auth.onAuthStateChange((_evt, s) => { later(s); });
 
   Object.assign(api, {
     enabled: true,
-    user() {
-      const u = auth.currentUser;
-      return u ? { uid: u.uid, name: u.displayName || '', email: u.email || '', photo: u.photoURL || '' } : null;
+    providers: OAUTH_PROVIDERS,
+    user() { return toUser(session); },
+
+    async signUp(email, password) {
+      const { data, error } = await sb.auth.signUp({ email: email, password: password });
+      if (error) throw wrap(error);
+      if (data && data.session) { set(data.session); return true; }
+      if (data && data.user) throw mkErr('confirm_email', '확인 메일을 보냈어요. 메일함에서 링크를 눌러 주세요.');
+      return false;
     },
 
-    async signIn() {
-      const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-      const standalone = navigator.standalone === true ||
-        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-      if (iOS || standalone) { await authMod.signInWithRedirect(auth, provider); return; }
-      try {
-        await authMod.signInWithPopup(auth, provider);
-      } catch (e) {
-        const c = (e && e.code) || '';
-        if (c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment' || c === 'auth/web-storage-unsupported') {
-          await authMod.signInWithRedirect(auth, provider);
-          return;
-        }
-        throw e;
-      }
+    async signInWithPassword(email, password) {
+      const { data, error } = await sb.auth.signInWithPassword({ email: email, password: password });
+      if (error) throw wrap(error);
+      set(data && data.session);
+      return true;
     },
 
-    async signOut() { await authMod.signOut(auth); },
+    async signInWithProvider(provider) {
+      const redirectTo = location.origin + location.pathname;
+      const { error } = await sb.auth.signInWithOAuth({ provider: provider, options: { redirectTo: redirectTo } });
+      if (error) throw wrap(error);
+      return true;
+    },
+
+    async signOut() { try { await sb.auth.signOut(); } finally { set(null); } },
 
     async list() {
-      const q = fsMod.query(colRef(), fsMod.orderBy('updatedAt', 'desc'), fsMod.limit(60));
-      const snap = await fsMod.getDocs(q);
-      return snap.docs.map(d => {
-        const v = d.data() || {};
-        return { id: d.id, name: v.name || '나의 플래너', pages: v.pages || 0, size: v.size || '', updatedAt: v.updatedAt || 0, createdAt: v.createdAt || 0 };
-      });
+      needUser();
+      const { data, error } = await sb.from(TABLE)
+        .select('id,title,pages,size,updated_at,created_at')
+        .order('updated_at', { ascending: false })
+        .limit(60);
+      if (error) throw wrap(error);
+      return (data || []).map(r => ({
+        id: r.id,
+        name: r.title || '나의 플래너',
+        pages: r.pages || 0,
+        updatedAt: r.updated_at ? Date.parse(r.updated_at) : 0,
+        createdAt: r.created_at ? Date.parse(r.created_at) : 0
+      }));
     },
 
     async save(id, json, meta) {
+      const u = needUser();
       const packed = await packDoc(json);
-      await fsMod.setDoc(docRef(id), {
-        name: (meta && meta.name) || '나의 플래너',
+      const row = {
+        id: id,
+        user_id: u.id,
+        title: (meta && meta.name) || '나의 플래너',
         pages: (meta && meta.pages) || 0,
         size: (meta && meta.size) || 'ipad-p',
         z: packed.z,
         data: packed.data,
-        updatedAt: Date.now(),
-        createdAt: (meta && meta.createdAt) || Date.now(),
-        app: 'planner-studio'
-      }, { merge: false });
+        updated_at: new Date().toISOString()
+      };
+      const { error } = await sb.from(TABLE).upsert(row, { onConflict: 'user_id,id' });
+      if (error) throw wrap(error);
       return { id: id, z: packed.z, bytes: packed.data.length };
     },
 
     async load(id) {
-      const snap = await fsMod.getDoc(docRef(id));
-      if (!snap.exists()) throw new Error('저장된 플래너를 찾을 수 없어요');
-      const v = snap.data() || {};
-      const json = await unpackDoc(v);
-      return { meta: { name: v.name || '', pages: v.pages || 0, size: v.size || '', updatedAt: v.updatedAt || 0 }, json: json };
+      needUser();
+      const { data, error } = await sb.from(TABLE)
+        .select('title,pages,size,updated_at,z,data')
+        .eq('id', id)
+        .maybeSingle();
+      if (error) throw wrap(error);
+      if (!data) throw mkErr('not_found', '저장된 플래너를 찾을 수 없어요');
+      const json = await unpackDoc(data);
+      return {
+        meta: {
+          name: data.title || '',
+          pages: data.pages || 0,
+          size: data.size || '',
+          updatedAt: data.updated_at ? Date.parse(data.updated_at) : 0
+        },
+        json: json
+      };
     },
 
     async rename(id, name) {
-      await fsMod.setDoc(docRef(id), { name: name, updatedAt: Date.now() }, { merge: true });
+      needUser();
+      const { error } = await sb.from(TABLE)
+        .update({ title: name, updated_at: new Date().toISOString() })
+        .eq('id', id);
+      if (error) throw wrap(error);
       return true;
     },
 
     async remove(id) {
-      await fsMod.deleteDoc(docRef(id));
+      needUser();
+      const { error } = await sb.from(TABLE).delete().eq('id', id);
+      if (error) throw wrap(error);
       return true;
     }
   });
 
-  authMod.onAuthStateChanged(auth, () => { api.lastError = ''; emit(); });
-  try { await authMod.getRedirectResult(auth); } catch (e) { api.lastError = (e && e.code) || String(e); }
-  emit();
+  emit(toUser(session));
 }
 
-bootFirebase().catch(err => {
+boot().catch(err => {
   api.lastError = (err && (err.code || err.message)) || String(err);
+  api.enabled = false;
   window.PSCloud = api;
   document.dispatchEvent(new CustomEvent('pscloud'));
-  try { console.warn('[planner] firebase init failed', err); } catch (e) { }
+  try { console.warn('[planner] supabase init failed', err); } catch (e) { }
 });
 </script>
 </body>
