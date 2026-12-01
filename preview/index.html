@@ -432,8 +432,8 @@ select.field{background-image:linear-gradient(45deg,transparent 50%,#787C83 50%)
 .wtheme{flex:0 0 92px;border:1px solid var(--line);border-radius:12px;background:#FFFFFF;padding:6px;text-align:left}
 .wtheme i{display:block;position:relative;height:38px;border-radius:8px;border:1px solid rgba(0,0,0,.06);overflow:hidden}
 .wtheme i b{position:absolute;right:6px;bottom:6px;width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
-.wtheme span{display:block;font-size:10.5px;color:#383B40;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wtheme small{display:block;font-size:9px;color:#A8ACB3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wtheme span{display:block;font-size:10.5px;color:#383B40;margin-top:6px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wtheme small{display:block;font-size:9px;color:#A8ACB3;line-height:1.4;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wtheme.on{border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent) inset}
 .wthemes2 .wtheme{flex:0 0 108px}
 .wthemes2 .wtheme canvas{display:block;width:100%;height:auto;aspect-ratio:3/4;border-radius:8px;border:1px solid rgba(0,0,0,.06);background:#fff}
@@ -4167,31 +4167,31 @@ TPL.push({
     if (land) {
       const W = g.W, H = g.H;
       els.push(E('frame', { x: 44, y: 44, w: W - 88, h: H - 88, name: '테두리', style: { line: shade(th.accent, .55) }, opts: { style: 'single', weight: .9 } }));
-      els.push(caps(g, 120, 150, 420, 'STUDY PLANNER', th, 9));
+      els.push(E('text', { x: 120, y: 148, w: 420, h: 18, name: '라벨', text: 'STUDY PLANNER', style: { font: 'noto', size: 9, ls: 5, color: '#969AA1' } }));
       els.push(titleEl(116, 186, 560, '공부 플래너', 62, { font: 'serif', shrink: true }));
       els.push(rule(120, 336, 220, th));
       els.push(E('text', { x: 116, y: 372, w: 540, h: 150, name: '연도', text: String(new Date().getFullYear()), style: { font: 'display', size: 128, weight: 300, ls: 6, color: '#1A1C1F', lh: 1.05 } }));
       [['이름', 'NAME'], ['과목', 'SUBJECT'], ['목표', 'GOAL']].forEach(([k], i) => {
         const y = 200 + i * 92;
-        els.push(E('text', { x: 700, y: y, w: 100, h: 22, name: k, text: k, style: { font: 'noto', size: 10, ls: 1.4, color: '#969AA1' } }));
+        els.push(E('text', { x: 690, y: y, w: 100, h: 22, name: k, text: k, style: { font: 'noto', size: 11, ls: 1, color: '#969AA1', align: 'right' } }));
         els.push(E('text', { x: 800, y: y - 3, w: 300, h: 30, name: k + ' 입력', text: '', style: { font: 'gaegu', size: 19, color: '#383B40' } }));
         els.push(E('divider', { x: 800, y: y + 30, w: 300, h: 8, name: k + ' 선', style: { line: th.line }, opts: { style: 'thin', weight: .7 } }));
       });
-      els.push(E('dday', { x: 700, y: 500, w: 400, h: 96, name: '시험 D-Day', style: { color: '#1A1C1F', tint: th.accent }, opts: { label: 'EXAM D-DAY', number: -30 } }));
+      els.push(E('dday', { x: 700, y: 500, w: 400, h: 96, name: '시험 D-Day', style: { color: '#1A1C1F', tint: th.accent }, opts: { label: '시험 D-DAY', number: -30 } }));
       return { name: '공부 표지', type: 'cover', ds: { w: W, h: H }, paper: pagePaper({ pattern: 'blank', texture: 'white' }), els: zsort(els) };
     }
     els.push(E('frame', { x: 44, y: 44, w: 746, h: 1106, name: '테두리', style: { line: shade(th.accent, .55) }, opts: { style: 'single', weight: .9 } }));
-    els.push(caps(g, 90, 156, 654, 'STUDY PLANNER', th, 9));
+    els.push(E('text', { x: 90, y: 152, w: 654, h: 18, name: '라벨', text: 'STUDY PLANNER', style: { font: 'noto', size: 9, ls: 6, color: '#969AA1', align: 'center' } }));
     els.push(titleEl(90, 190, 654, '공부 플래너', 54, { font: 'serif', align: 'center', shrink: true }));
     els.push(rule(300, 320, 234, th));
     els.push(E('text', { x: 90, y: 372, w: 654, h: 150, name: '연도', text: String(new Date().getFullYear()), style: { font: 'display', size: 112, weight: 300, ls: 5, color: '#1A1C1F', align: 'center', lh: 1.05 } }));
     [['이름', 'NAME'], ['과목', 'SUBJECT'], ['목표', 'GOAL']].forEach(([k], i) => {
       const y = 660 + i * 78;
-      els.push(E('text', { x: 210, y: y, w: 110, h: 22, name: k, text: k, style: { font: 'noto', size: 10, ls: 1.2, color: '#969AA1' } }));
+      els.push(E('text', { x: 214, y: y, w: 96, h: 22, name: k, text: k, style: { font: 'noto', size: 11, ls: 1, color: '#969AA1', align: 'right' } }));
       els.push(E('text', { x: 326, y: y - 3, w: 296, h: 30, name: k + ' 입력', text: '', style: { font: 'gaegu', size: 18, color: '#383B40' } }));
       els.push(E('divider', { x: 326, y: y + 30, w: 296, h: 8, name: k + ' 선', style: { line: th.line }, opts: { style: 'thin', weight: .7 } }));
     });
-    els.push(E('dday', { x: 300, y: 930, w: 234, h: 86, name: '시험 D-Day', style: { color: '#1A1C1F', tint: th.accent }, opts: { label: 'EXAM D-DAY', number: -30 } }));
+    els.push(E('dday', { x: 287, y: 934, w: 260, h: 104, name: '시험 D-Day', style: { color: '#1A1C1F', tint: th.accent }, opts: { label: '시험 D-DAY', number: -30 } }));
     return { name: '공부 표지', type: 'cover', ds: { w: g.W, h: g.H }, paper: pagePaper({ pattern: 'blank', texture: 'white' }), els: zsort(els) };
   }
 });
@@ -7994,9 +7994,9 @@ function renderWizard() {
     body += '<h2>어떻게 시작할까?</h2>';
     body += '<p class="wlead">완성된 테마를 골라 바로 고쳐 쓸 수도 있고, 원하는 속지만 한 장씩 골라 만들 수도 있어요.</p>';
     body += '<div class="wgrid-2 wmethod">' +
-      '<button class="wcard big' + (WIZ.mode === 'theme' ? ' on' : '') + '" data-act="wizMode" data-v="theme"><b>완성 테마로 바로 시작</b><small>심플 · 러블리 · 그린 · 공부 테마를 골라<br>필요한 부분만 고쳐 써요</small></button>' +
-      '<button class="wcard big' + (WIZ.mode === 'study' ? ' on' : '') + '" data-act="wizMode" data-v="study"><b>공부용 플래너</b><small>공부 표지 · 시험 로드맵 · 스터디 위클리<br>수학 · 영어 · 오답 노트까지 한 번에</small></button>' +
-      '<button class="wcard big' + (WIZ.mode === 'build' ? ' on' : '') + '" data-act="wizMode" data-v="build"><b>한 장씩 직접 만들기</b><small>속지와 위젯을 하나씩 골라<br>내 플래너를 조립해요</small></button></div>';
+      '<button class="wcard big' + (WIZ.mode === 'theme' ? ' on' : '') + '" data-act="wizMode" data-v="theme"><b>완성 테마로 바로 시작</b><small>심플·러블리·그린·공부<br>테마를 골라 고쳐 써요</small></button>' +
+      '<button class="wcard big' + (WIZ.mode === 'study' ? ' on' : '') + '" data-act="wizMode" data-v="study"><b>공부용 플래너</b><small>공부 표지 · 로드맵 · 위클리<br>수학 · 영어 · 오답 노트</small></button>' +
+      '<button class="wcard big' + (WIZ.mode === 'build' ? ' on' : '') + '" data-act="wizMode" data-v="build"><b>한 장씩 직접 만들기</b><small>속지·위젯을 하나씩 골라<br>내 플래너를 조립해요</small></button></div>';
   } else if (key === 'theme' || key === 'mood') {
     body += '<h2>' + (key === 'theme' ? '테마 고르기' : '분위기 고르기') + '</h2>';
     body += wizThemeGrid();
@@ -8052,15 +8052,17 @@ function renderWizard() {
         '<div class="chips wchips" style="margin-top:8px">' +
         [['y' + new Date().getFullYear(), new Date().getFullYear() + '년'], ['y' + (new Date().getFullYear() + 1), (new Date().getFullYear() + 1) + '년'], ['h1', '상반기'], ['h2', '하반기']].map(([v, l]) =>
           '<button class="chip" data-act="wizRange" data-v="' + v + '">' + l + '</button>').join('') + '</div></div>';
-      body += '<div class="wsec"><div class="wlabel">데일리 (하루 한 장)</div><div class="chips wchips">' +
-        '<button class="chip' + (!WIZ.daily ? ' on' : '') + '" data-act="wizDaily" data-v="0">넣지 않기</button>' +
-        '<button class="chip' + (WIZ.daily ? ' on' : '') + '" data-act="wizDaily" data-v="1">넣기</button></div>';
-      if (WIZ.daily) {
-        body += '<div class="wdate" style="margin-top:8px"><label>시작<input type="date" data-wiz="dailyFrom" value="' + WIZ.dailyFrom + '"></label><span>~</span>' +
-          '<label>끝<input type="date" data-wiz="dailyTo" value="' + WIZ.dailyTo + '"></label></div>' +
-          '<p class="hintline">데일리는 한 번에 최대 ' + DAILY_CAP + '일까지 넣어요.</p>';
+      if (WIZ.mode !== 'study') {
+        body += '<div class="wsec"><div class="wlabel">데일리 (하루 한 장)</div><div class="chips wchips">' +
+          '<button class="chip' + (!WIZ.daily ? ' on' : '') + '" data-act="wizDaily" data-v="0">넣지 않기</button>' +
+          '<button class="chip' + (WIZ.daily ? ' on' : '') + '" data-act="wizDaily" data-v="1">넣기</button></div>';
+        if (WIZ.daily) {
+          body += '<div class="wdate" style="margin-top:8px"><label>시작<input type="date" data-wiz="dailyFrom" value="' + WIZ.dailyFrom + '"></label><span>~</span>' +
+            '<label>끝<input type="date" data-wiz="dailyTo" value="' + WIZ.dailyTo + '"></label></div>' +
+            '<p class="hintline">데일리는 한 번에 최대 ' + DAILY_CAP + '일까지 넣어요.</p>';
+        }
+        body += '</div>';
       }
-      body += '</div>';
       const est = setPlan(parseISO(WIZ.from, null), parseISO(WIZ.to, null), WIZ.daily, WIZ.dailyFrom, WIZ.dailyTo);
       if (WIZ.mode === 'study') {
         body += '<div class="wsum">공부 표지 · 시험 로드맵 · 먼슬리 <b>' + est.months + '</b> · 스터디 위클리 <b>' + est.weeks + '</b> · 공부 노트 ' + STUDY_NOTES.length + '장 → 합계 <b>' + studyPageCount({ kind: 'year', from: WIZ.from, to: WIZ.to }) + '장</b></div>';

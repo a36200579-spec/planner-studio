@@ -432,8 +432,8 @@ select.field{background-image:linear-gradient(45deg,transparent 50%,#787C83 50%)
 .wtheme{flex:0 0 92px;border:1px solid var(--line);border-radius:12px;background:#FFFFFF;padding:6px;text-align:left}
 .wtheme i{display:block;position:relative;height:38px;border-radius:8px;border:1px solid rgba(0,0,0,.06);overflow:hidden}
 .wtheme i b{position:absolute;right:6px;bottom:6px;width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
-.wtheme span{display:block;font-size:10.5px;color:#383B40;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wtheme small{display:block;font-size:9px;color:#A8ACB3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wtheme span{display:block;font-size:10.5px;color:#383B40;margin-top:6px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wtheme small{display:block;font-size:9px;color:#A8ACB3;line-height:1.4;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wtheme.on{border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent) inset}
 .wthemes2 .wtheme{flex:0 0 108px}
 .wthemes2 .wtheme canvas{display:block;width:100%;height:auto;aspect-ratio:3/4;border-radius:8px;border:1px solid rgba(0,0,0,.06);background:#fff}
@@ -934,12 +934,13 @@ const TEXTURES = {
   ivory: { label: '크림 아이보리', base: '#FBF2E2' },
   kraft: { label: '크라프트', base: '#E4CDAE' }
 };
-/* ---------- 테마: 3가지 분위기 탭 × 프리셋 ----------
-   여기 THEMES 배열에 {cat:'simple'|'lovely'|'green', ...} 한 줄을 넣으면 탭에 바로 생긴다. */
+/* ---------- 테마: 4가지 분위기 탭 × 프리셋 ----------
+   여기 THEMES 배열에 {cat:'simple'|'lovely'|'green'|'study', ...} 한 줄을 넣으면 탭에 바로 생긴다. */
 const THEME_CATS = [
   { id: 'simple', label: '심플', sub: '화이트', note: '장식 없이 꼭 필요한 선과 칸만' },
   { id: 'lovely', label: '러블리', sub: '핑크', note: '귀엽고 아기자기한 손그림 느낌' },
-  { id: 'green', label: '그린', sub: '세이지', note: '차분한 초록, 눈이 편한 색' }
+  { id: 'green', label: '그린', sub: '세이지', note: '차분한 초록, 눈이 편한 색' },
+  { id: 'study', label: '공부', sub: '노트', note: '눈이 편하고 필기가 잘 보이는 학습용 색' }
 ];
 const THEMES = [
   { id: 'clean', cat: 'simple', label: '클린 화이트', desc: '깔끔·심플', texture: 'white', paper: '#FFFFFF',
@@ -953,7 +954,14 @@ const THEMES = [
   { id: 'sage', cat: 'green', label: '세이지 그린', desc: '차분·올리브', texture: 'warm', paper: '#FBFBF3',
     accent: '#8FA37E', line: '#DFE6D4', fill: '#F1F4E9', ink: '#6E7862', lineStyle: 'clean' },
   { id: 'forest', cat: 'green', label: '포레스트', desc: '깊은 초록', texture: 'warm', paper: '#F9FBF6',
-    accent: '#5F7A62', line: '#D6E2D5', fill: '#EAF1E8', ink: '#5C6B5C', lineStyle: 'clean' }
+    accent: '#5F7A62', line: '#D6E2D5', fill: '#EAF1E8', ink: '#5C6B5C', lineStyle: 'clean' },
+  /* 공부하는 사람 전용 — 장식 없이 선과 칸만, 오래 봐도 눈이 편한 색 */
+  { id: 'study-navy', cat: 'study', label: '스터디 네이비', desc: '차분·슬레이트', texture: 'white', paper: '#FBFCFE',
+    accent: '#3D5A80', line: '#DCE4EE', fill: '#EEF3F9', ink: '#5A6675', lineStyle: 'clean', calStyle: 'simple' },
+  { id: 'study-green', cat: 'study', label: '딥 그린', desc: '눈 편한 초록', texture: 'warm', paper: '#FAFBF7',
+    accent: '#3F6B58', line: '#D7E3DC', fill: '#EDF4EF', ink: '#57675E', lineStyle: 'clean', calStyle: 'simple' },
+  { id: 'study-cream', cat: 'study', label: '크림 노트', desc: '아이보리·먹색', texture: 'ivory', paper: '#FCFAF4',
+    accent: '#6B6257', line: '#E4DCCD', fill: '#F5F0E6', ink: '#6B6358', lineStyle: 'clean', calStyle: 'simple' }
 ];
 /* 예전 버전에서 저장한 문서 호환용 (탭에는 안 보임) */
 const LEGACY_THEMES = [
@@ -2013,6 +2021,13 @@ function insidePattern(ctx, kind, x, y, w, h, color, step) {
     for (let gx = x + step; gx < x + w; gx += step) for (let gy = y + step; gy < y + h; gy += step) {
       ctx.beginPath(); ctx.arc(gx, gy, .8, 0, Math.PI * 2); ctx.fill();
     }
+  } else if (kind === 'cornell') {
+    /* 코넬식: 위 요약 띠 + 왼쪽 키워드 칸 + 오른쪽 본문 줄 */
+    const vy = y + h * .16, lx = x + w * .26, rx = x + w * .80;
+    hr(ctx, x, vy, x + w, vy, color, 1, .7);
+    hr(ctx, lx, vy, lx, y + h, color, 1, .7);
+    hr(ctx, rx, vy, rx, y + h, color, 1, .7);
+    for (let gy = vy + step; gy < y + h; gy += step) hr(ctx, lx, gy, rx, gy, color, .7, .55);
   }
   ctx.restore();
 }
@@ -2408,6 +2423,118 @@ DRAW.ledger = (ctx, el) => {
   hr(ctx, 0, headH, el.w, headH, line, .8, .8);
   for (let i = 0; i <= rows; i++) hr(ctx, 0, headH + i * rowH, el.w, headH + i * rowH, line, i === rows ? .8 : .45, .6);
   for (let i = 1; i < ncol; i++) hr(ctx, colX[i], 0, colX[i], el.h, line, .3, .5);
+};
+
+/* ---------- rounds (회독 체크 — 과목 · 단원 × 1·2·3회독) ---------- */
+DRAW.rounds = (ctx, el) => {
+  const st = el.style, o = el.opts || {};
+  const ink = st.ink || '#5F6369', line = st.line || '#E2E3E6';
+  const cols = clamp(o.cols || 3, 1, 6);
+  const items = String(el.text || '').split('\n');
+  const n = Math.max(o.rows || 4, items.length);
+  const headH = 18;
+  const labW = clamp(el.w * .42, 46, el.w - cols * 14);
+  const cw = (el.w - labW) / cols;
+  const rowH = (el.h - headH) / n;
+  const fs = clamp(Math.min(rowH * .40, el.w * .026), 5.5, 9);
+  ctx.save();
+  drawCaps(ctx, o.label || 'SUBJECT · 단원', 2, headH * .72, fs, ink, .8, 'left', el.w, fontCss(st, fs, 500));
+  for (let c = 0; c < cols; c++) {
+    drawCaps(ctx, (c + 1) + (o.unit || '회독'), labW + c * cw, headH * .72, fs, ink, 0, 'center', cw, fontCss(st, fs, 500));
+  }
+  hr(ctx, 0, headH, el.w, headH, line, .8, .8);
+  for (let r = 0; r <= n; r++) hr(ctx, 0, headH + r * rowH, el.w, headH + r * rowH, line, r === n ? .8 : .45, .6);
+  hr(ctx, labW, 0, labW, el.h, line, .8, .7);
+  for (let c = 1; c < cols; c++) hr(ctx, labW + c * cw, headH, labW + c * cw, el.h, line, .35, .6);
+  ctx.save();
+  ctx.font = fontCss(st, Math.min(rowH * .40, fs * 1.15), 400);
+  ctx.fillStyle = st.color || '#383B40';
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  for (let r = 0; r < n; r++) {
+    const y = headH + r * rowH + rowH / 2;
+    if (items[r]) ctx.fillText(items[r], 5, y, labW - 12);
+    for (let c = 0; c < cols; c++) {
+      ctx.save();
+      ctx.strokeStyle = hexA(ink, .5); ctx.lineWidth = .9;
+      ctx.beginPath(); ctx.arc(labW + c * cw + cw / 2, y, Math.min(rowH, cw) * .2, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+  ctx.restore();
+  ctx.restore();
+};
+
+/* ---------- focus (순공시간 블록 — 시간대를 칠해서 집중 시간을 보는 칸) ---------- */
+DRAW.focus = (ctx, el) => {
+  const st = el.style, o = el.opts || {};
+  const ink = st.ink || '#5F6369', line = st.line || '#E2E3E6';
+  const s0 = clamp(o.start || 6, 0, 23);
+  const s1 = clamp(o.end || 24, s0 + 1, 24);
+  const hours = s1 - s0;
+  const rows = Math.max(1, o.rows || 3);
+  const items = String(el.text || '').split('\n');
+  const labW = clamp(el.w * .13, 24, 62);
+  const headH = 16;
+  const cw = (el.w - labW) / hours;
+  const rowH = (el.h - headH) / rows;
+  const fs = clamp(Math.min(cw * .40, 8), 4.5, 8);
+  ctx.save();
+  for (let i = 0; i < hours; i++) {
+    drawCaps(ctx, String(s0 + i).padStart(2, '0'), labW + i * cw, headH - 4, fs, hexA(ink, .85), 0, 'center', cw, fontCss(st, fs, 500));
+  }
+  for (let i = 0; i <= hours; i++) hr(ctx, labW + i * cw, headH, labW + i * cw, el.h, line, .55, .6);
+  for (let i = 0; i < hours; i++) hr(ctx, labW + (i + .5) * cw, headH + 5, labW + (i + .5) * cw, el.h, line, .28, .45);
+  for (let r = 0; r <= rows; r++) hr(ctx, 0, headH + r * rowH, el.w, headH + r * rowH, line, r === 0 ? .7 : .45, .6);
+  hr(ctx, labW, 0, labW, el.h, line, .7, .7);
+  ctx.save();
+  ctx.font = fontCss(st, clamp(rowH * .38, 6, 9), 500);
+  ctx.fillStyle = hexA(ink, .9);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  for (let r = 0; r < rows; r++) if (items[r]) ctx.fillText(items[r], 3, headH + r * rowH + rowH / 2, labW - 8);
+  ctx.restore();
+  ctx.restore();
+};
+
+/* ---------- tag (과목 라벨 — 알약 모양 태그) ---------- */
+DRAW.tag = (ctx, el) => {
+  const st = el.style, o = el.opts || {};
+  const ink = st.ink || '#3D5A80';
+  const fill = st.fill || '#EEF3F9';
+  const line = st.line || '#DCE4EE';
+  let items = String(el.text || '').split(/[\n|·,]+/).map(s => s.trim()).filter(Boolean);
+  if (!items.length) items = ['국어', '수학', '영어'];
+  const fs = clamp(Math.min(el.h * .46, 12), 6, 14);
+  ctx.save();
+  ctx.font = fontCss(st, fs, 500);
+  const padX = fs * .58, hgt = fs * 1.8, gap = fs * .4, rowGap = fs * .36;
+  const lines = [];
+  let cur = [], cw = 0;
+  items.forEach(it => {
+    const w = ctx.measureText(it).width + padX * 2;
+    if (cur.length && cw + w > el.w) { lines.push({ items: cur, w: cw - gap }); cur = []; cw = 0; }
+    cur.push({ t: it, w: w }); cw += w + gap;
+  });
+  if (cur.length) lines.push({ items: cur, w: cw - gap });
+  const totalH = lines.length * hgt + (lines.length - 1) * rowGap;
+  let y = Math.max(0, (el.h - totalH) / 2);
+  lines.forEach(ln => {
+    let x = o.align === 'left' ? 0 : Math.max(0, (el.w - ln.w) / 2);
+    ln.items.forEach(it => {
+      ctx.save();
+      ctx.beginPath();
+      roundRect(ctx, x + .5, y + .5, it.w - 1, hgt - 1, (hgt - 1) / 2);
+      if (o.solid) { ctx.fillStyle = hexA(ink, .9); ctx.fill(); }
+      else { ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = hexA(line, .95); ctx.lineWidth = .8; ctx.stroke(); }
+      ctx.fillStyle = o.solid ? '#FFFFFF' : ink;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(it.t, x + it.w / 2, y + hgt / 2 + fs * .04);
+      ctx.restore();
+      x += it.w + gap;
+    });
+    y += hgt + rowGap;
+  });
+  ctx.restore();
 };
 
 /* ---------- gratitude ---------- */
@@ -4025,6 +4152,305 @@ TPL.push({
   }
 });
 
+/* ---------------- 공부 전용 속지 (2026-12-01 추가) ---------------- */
+/* 값 칸 — 작은 라벨 + 밑줄 */
+function fieldLine(x, y, w, label, th) {
+  return [fieldText(x, y, w, label),
+    E('divider', { x: x, y: y + 26, w: w, h: 8, name: label + ' 선', style: { line: th.line }, opts: { style: 'thin', weight: .7 } })];
+}
+
+/* 공부 표지 — 장식 없이 제목 · 연도 · 이름 · 과목 · 목표만 */
+TPL.push({
+  id: 'cover-study', both: true, label: '공부 표지', type: 'cover', desc: '학습용 깔끔한 표지', land: false,
+  build(land, theme) {
+    const g = geoOf(land), th = TH(theme), els = [];
+    if (land) {
+      const W = g.W, H = g.H;
+      els.push(E('frame', { x: 44, y: 44, w: W - 88, h: H - 88, name: '테두리', style: { line: shade(th.accent, .55) }, opts: { style: 'single', weight: .9 } }));
+      els.push(E('text', { x: 120, y: 148, w: 420, h: 18, name: '라벨', text: 'STUDY PLANNER', style: { font: 'noto', size: 9, ls: 5, color: '#969AA1' } }));
+      els.push(titleEl(116, 186, 560, '공부 플래너', 62, { font: 'serif', shrink: true }));
+      els.push(rule(120, 336, 220, th));
+      els.push(E('text', { x: 116, y: 372, w: 540, h: 150, name: '연도', text: String(new Date().getFullYear()), style: { font: 'display', size: 128, weight: 300, ls: 6, color: '#1A1C1F', lh: 1.05 } }));
+      [['이름', 'NAME'], ['과목', 'SUBJECT'], ['목표', 'GOAL']].forEach(([k], i) => {
+        const y = 200 + i * 92;
+        els.push(E('text', { x: 690, y: y, w: 100, h: 22, name: k, text: k, style: { font: 'noto', size: 11, ls: 1, color: '#969AA1', align: 'right' } }));
+        els.push(E('text', { x: 800, y: y - 3, w: 300, h: 30, name: k + ' 입력', text: '', style: { font: 'gaegu', size: 19, color: '#383B40' } }));
+        els.push(E('divider', { x: 800, y: y + 30, w: 300, h: 8, name: k + ' 선', style: { line: th.line }, opts: { style: 'thin', weight: .7 } }));
+      });
+      els.push(E('dday', { x: 700, y: 500, w: 400, h: 96, name: '시험 D-Day', style: { color: '#1A1C1F', tint: th.accent }, opts: { label: '시험 D-DAY', number: -30 } }));
+      return { name: '공부 표지', type: 'cover', ds: { w: W, h: H }, paper: pagePaper({ pattern: 'blank', texture: 'white' }), els: zsort(els) };
+    }
+    els.push(E('frame', { x: 44, y: 44, w: 746, h: 1106, name: '테두리', style: { line: shade(th.accent, .55) }, opts: { style: 'single', weight: .9 } }));
+    els.push(E('text', { x: 90, y: 152, w: 654, h: 18, name: '라벨', text: 'STUDY PLANNER', style: { font: 'noto', size: 9, ls: 6, color: '#969AA1', align: 'center' } }));
+    els.push(titleEl(90, 190, 654, '공부 플래너', 54, { font: 'serif', align: 'center', shrink: true }));
+    els.push(rule(300, 320, 234, th));
+    els.push(E('text', { x: 90, y: 372, w: 654, h: 150, name: '연도', text: String(new Date().getFullYear()), style: { font: 'display', size: 112, weight: 300, ls: 5, color: '#1A1C1F', align: 'center', lh: 1.05 } }));
+    [['이름', 'NAME'], ['과목', 'SUBJECT'], ['목표', 'GOAL']].forEach(([k], i) => {
+      const y = 660 + i * 78;
+      els.push(E('text', { x: 214, y: y, w: 96, h: 22, name: k, text: k, style: { font: 'noto', size: 11, ls: 1, color: '#969AA1', align: 'right' } }));
+      els.push(E('text', { x: 326, y: y - 3, w: 296, h: 30, name: k + ' 입력', text: '', style: { font: 'gaegu', size: 18, color: '#383B40' } }));
+      els.push(E('divider', { x: 326, y: y + 30, w: 296, h: 8, name: k + ' 선', style: { line: th.line }, opts: { style: 'thin', weight: .7 } }));
+    });
+    els.push(E('dday', { x: 287, y: 934, w: 260, h: 104, name: '시험 D-Day', style: { color: '#1A1C1F', tint: th.accent }, opts: { label: '시험 D-DAY', number: -30 } }));
+    return { name: '공부 표지', type: 'cover', ds: { w: g.W, h: g.H }, paper: pagePaper({ pattern: 'blank', texture: 'white' }), els: zsort(els) };
+  }
+});
+
+/* 시험 로드맵 — 목표 · D-Day · 시험 일정 · 주차 계획 */
+TPL.push({
+  id: 'study-roadmap', both: true, label: '시험 로드맵', type: 'note', desc: '목표 · 시험 일정 · 주차 계획', land: false,
+  build(land, theme) {
+    const g = geoOf(land), th = TH(theme), m = g.m, W = g.W, els = [];
+    if (land) {
+      els.push(titleEl(m, 40, 560, 'STUDY ROADMAP', 34));
+      els.push(subEl(m, 84, 600, '목표 · 시험 일정 · 주차별 계획', 8.5));
+      els.push(rule(m, 112, W - m * 2, th));
+      els.push(caps(g, m, 132, 300, 'GOAL', th));
+      els.push(memoEl(m, 152, 320, 130, '목표', th, { pattern: 'lines', step: 26, title: '' }));
+      els.push(caps(g, m, 306, 300, 'EXAM D-DAY', th));
+      els.push(E('dday', { x: m, y: 326, w: 320, h: 100, name: '시험 D-Day', style: { color: '#1A1C1F', tint: th.accent }, opts: { label: '시험까지', number: -30 } }));
+      els.push(caps(g, m, 452, 300, 'MEMO', th));
+      els.push(memoEl(m, 472, 320, 258, '메모', th, { pattern: 'lines', step: 26, title: '' }));
+      els.push(caps(g, m + 350, 132, 320, 'EXAMS', th));
+      els.push(E('ledger', { x: m + 350, y: 152, w: 320, h: 300, name: '시험 일정', style: { ink: th.ink, line: th.line }, opts: { rows: 6, labels: ['시험', '날짜', '범위'], c1: .36, c2: .66 } }));
+      els.push(caps(g, m + 350, 468, 320, 'WEEKLY PLAN', th));
+      els.push(E('ledger', { x: m + 350, y: 488, w: 320, h: 242, name: '주차 계획', style: { ink: th.ink, line: th.line }, opts: { rows: 7, labels: ['주차', '범위', '확인'], c1: .30, c2: .70 } }));
+      els.push(caps(g, m + 700, 132, W - m - (m + 700), 'SUBJECT PLAN', th));
+      els.push(E('rounds', { x: m + 700, y: 152, w: W - m - (m + 700), h: 578, name: '과목 회독', text: '국어\n수학\n영어\n탐구\n한국사\n제2외국어', style: { ink: th.ink, line: th.line, color: '#383B40' }, opts: { cols: 3, rows: 8, label: '과목 · 단원' } }));
+    } else {
+      els.push(titleEl(m, 46, 560, 'STUDY ROADMAP', 38));
+      els.push(subEl(m, 96, 600, '목표 · 시험 일정 · 주차별 계획', 8.5));
+      els.push(rule(m, 124, W - m * 2, th));
+      els.push(caps(g, m, 146, 300, 'GOAL', th));
+      els.push(memoEl(m, 166, 460, 112, '목표', th, { pattern: 'lines', step: 26, title: '' }));
+      els.push(E('dday', { x: m + 486, y: 166, w: 220, h: 112, name: '시험 D-Day', style: { color: '#1A1C1F', tint: th.accent }, opts: { label: '시험까지', number: -30 } }));
+      els.push(caps(g, m, 298, 300, 'EXAMS', th));
+      els.push(E('ledger', { x: m, y: 318, w: W - m * 2, h: 240, name: '시험 일정', style: { ink: th.ink, line: th.line }, opts: { rows: 6, labels: ['시험', '날짜', '범위', '확인'], c1: .34, c2: .56, c3: .84 } }));
+      els.push(caps(g, m, 578, 340, 'WEEKLY PLAN', th));
+      els.push(E('ledger', { x: m, y: 598, w: 336, h: 220, name: '주차 계획', style: { ink: th.ink, line: th.line }, opts: { rows: 7, labels: ['주차', '범위', '확인'], c1: .28, c2: .70 } }));
+      els.push(caps(g, 430, 578, 340, 'MEMO', th));
+      els.push(memoEl(430, 598, 340, 220, '메모', th, { pattern: 'lines', step: 26, title: '' }));
+      els.push(caps(g, m, 838, 340, 'SUBJECT · 회독', th));
+      els.push(E('rounds', { x: m, y: 858, w: W - m * 2, h: 200, name: '과목 회독', text: '국어\n수학\n영어\n탐구', style: { ink: th.ink, line: th.line, color: '#383B40' }, opts: { cols: 3, rows: 5, label: '과목 · 단원' } }));
+    }
+    els.push(navEl(g, th));
+    return { name: '시험 로드맵', type: 'note', ds: { w: W, h: g.H }, paper: pagePaper({ pattern: 'blank', texture: 'white' }), els: zsort(els) };
+  }
+});
+
+/* 수학 노트 — 번호·출처 / 모눈 풀이 / 공식·개념 */
+TPL.push({
+  id: 'math-note', both: true, label: '수학 노트', type: 'note', desc: '모눈 풀이 + 공식 정리', land: false,
+  build(land, theme) {
+    const g = geoOf(land), th = TH(theme), m = g.m, W = g.W, els = [];
+    if (land) {
+      els.push(titleEl(m, 40, 460, 'MATH NOTE', 34));
+      els.push(subEl(m, 84, 560, '문제 풀이 · 공식 정리', 8.5));
+      els.push(rule(m, 112, W - m * 2, th));
+      fieldLine(m, 126, 110, '번호', th).forEach(e => els.push(e));
+      fieldLine(m + 130, 126, 180, '출처', th).forEach(e => els.push(e));
+      fieldLine(m + 330, 126, 200, '단원', th).forEach(e => els.push(e));
+      fieldLine(m + 550, 126, 200, '날짜', th).forEach(e => els.push(e));
+      els.push(caps(g, m, 168, 300, 'SOLVE', th));
+      els.push(memoEl(m, 188, 700, 538, '풀이', th, { pattern: 'grid', step: 18, title: '' }));
+      const rx = m + 720, rw = W - rx - m;
+      els.push(caps(g, rx, 168, rw, 'FORMULA · 개념', th));
+      els.push(memoEl(rx, 188, rw, 244, '공식', th, { pattern: 'grid', step: 18, title: '' }));
+      els.push(caps(g, rx, 448, rw, 'MEMO', th));
+      els.push(memoEl(rx, 468, rw, 258, '메모', th, { pattern: 'lines', step: 26, title: '' }));
+    } else {
+      els.push(titleEl(m, 46, 460, 'MATH NOTE', 38));
+      els.push(subEl(m, 92, 560, '문제 풀이 · 공식 정리', 8.5));
+      els.push(rule(m, 120, W - m * 2, th));
+      fieldLine(m, 138, 110, '번호', th).forEach(e => els.push(e));
+      fieldLine(m + 130, 138, 170, '출처', th).forEach(e => els.push(e));
+      fieldLine(m + 320, 138, 190, '단원', th).forEach(e => els.push(e));
+      fieldLine(m + 530, 138, 176, '날짜', th).forEach(e => els.push(e));
+      els.push(caps(g, m, 190, 300, 'SOLVE', th));
+      els.push(memoEl(m, 210, W - m * 2, 500, '풀이', th, { pattern: 'grid', step: 18, title: '' }));
+      els.push(caps(g, m, 728, 336, 'FORMULA · 개념', th));
+      els.push(memoEl(m, 748, 336, 312, '공식', th, { pattern: 'grid', step: 18, title: '' }));
+      els.push(caps(g, 430, 728, 340, 'MEMO', th));
+      els.push(memoEl(430, 748, 340, 312, '메모', th, { pattern: 'lines', step: 26, title: '' }));
+    }
+    els.push(navEl(g, th));
+    return { name: '수학 노트', type: 'note', ds: { w: W, h: g.H }, paper: pagePaper({ pattern: 'blank', texture: 'white' }), els: zsort(els) };
+  }
+});
+
+/* 수학 오답노트 — 문제 / 풀이 / 틀린 이유 / 다시 풀기 */
+TPL.push({
+  id: 'math-wrong', both: true, label: '수학 오답노트', type: 'note', desc: '모눈 풀이 + 오답 원인', land: false,
+  build(land, theme) {
+    const g = geoOf(land), th = TH(theme), m = g.m, W = g.W, els = [];
+    if (land) {
+      els.push(titleEl(m, 40, 460, 'MATH WRONG', 34));
+      els.push(subEl(m, 84, 560, '수학 오답노트 · 틀린 이유와 다시 풀기', 8.5));
+      els.push(rule(m, 112, W - m * 2, th));
+      fieldLine(m, 126, 110, '번호', th).forEach(e => els.push(e));
+      fieldLine(m + 130, 126, 180, '출처', th).forEach(e => els.push(e));
+      fieldLine(m + 330, 126, 200, '단원', th).forEach(e => els.push(e));
+      els.push(caps(g, m, 168, 300, 'PROBLEM', th));
+      els.push(memoEl(m, 188, 520, 168, '문제', th, { pattern: 'lines', step: 24, title: '' }));
+      els.push(caps(g, m, 372, 300, 'SOLVE', th));
+      els.push(memoEl(m, 392, 520, 334, '풀이', th, { pattern: 'grid', step: 18, title: '' }));
+      const rx = m + 548, rw = W - rx - m;
+      els.push(caps(g, rx, 168, rw, 'WHY WRONG', th));
+      els.push(E('todo', { x: rx, y: 188, w: rw, h: 150, name: '오답 원인', text: '계산 실수\n개념 부족\n시간 부족\n조건 오독', style: { size: 11, color: '#383B40', ink: th.ink, line: th.line }, opts: { count: 5, mark: 'circle' } }));
+      els.push(caps(g, rx, 354, rw, 'KEY · 공식', th));
+      els.push(memoEl(rx, 374, rw, 352, '핵심', th, { pattern: 'grid', step: 18, title: '' }));
+    } else {
+      els.push(titleEl(m, 46, 460, 'MATH WRONG', 36));
+      els.push(subEl(m, 92, 600, '수학 오답노트 · 틀린 이유와 다시 풀기', 8.5));
+      els.push(rule(m, 120, W - m * 2, th));
+      fieldLine(m, 138, 120, '번호', th).forEach(e => els.push(e));
+      fieldLine(m + 140, 138, 180, '출처', th).forEach(e => els.push(e));
+      fieldLine(m + 340, 138, 200, '단원', th).forEach(e => els.push(e));
+      els.push(caps(g, m, 190, 300, 'PROBLEM', th));
+      els.push(memoEl(m, 210, W - m * 2, 140, '문제', th, { pattern: 'lines', step: 24, title: '' }));
+      els.push(caps(g, m, 366, 300, 'SOLVE', th));
+      els.push(memoEl(m, 386, W - m * 2, 290, '풀이', th, { pattern: 'grid', step: 18, title: '' }));
+      els.push(caps(g, m, 692, 300, 'WHY WRONG', th));
+      els.push(E('todo', { x: m, y: 712, w: 336, h: 128, name: '오답 원인', text: '계산 실수\n개념 부족\n시간 부족\n조건 오독', style: { size: 11, color: '#383B40', ink: th.ink, line: th.line }, opts: { count: 5, mark: 'circle' } }));
+      els.push(caps(g, 430, 692, 340, 'KEY · 공식', th));
+      els.push(memoEl(430, 712, 340, 128, '핵심', th, { pattern: 'grid', step: 18, title: '' }));
+      els.push(caps(g, m, 856, 340, 'RETRY · 다시 풀기', th));
+      els.push(memoEl(m, 876, W - m * 2, 184, '다시 풀기', th, { pattern: 'grid', step: 18, title: '' }));
+    }
+    els.push(navEl(g, th));
+    return { name: '수학 오답노트', type: 'note', ds: { w: W, h: g.H }, paper: pagePaper({ pattern: 'blank', texture: 'white' }), els: zsort(els) };
+  }
+});
+
+/* 영어 지문 · 구문 분석 */
+TPL.push({
+  id: 'english-passage', both: true, label: '영어 지문 · 구문', type: 'note', desc: '지문 · 해석 · 단어 · 문법', land: false,
+  build(land, theme) {
+    const g = geoOf(land), th = TH(theme), m = g.m, W = g.W, els = [];
+    if (land) {
+      els.push(titleEl(m, 40, 460, 'ENGLISH', 34));
+      els.push(subEl(m, 84, 560, '지문 · 해석 · 단어 · 문법', 8.5));
+      els.push(rule(m, 112, W - m * 2, th));
+      fieldLine(m, 126, 240, '지문 출처', th).forEach(e => els.push(e));
+      fieldLine(m + 260, 126, 160, '날짜', th).forEach(e => els.push(e));
+      fieldLine(m + 440, 126, 160, '문항', th).forEach(e => els.push(e));
+      els.push(caps(g, m, 168, 300, 'PASSAGE', th));
+      els.push(memoEl(m, 188, 520, 300, '지문', th, { pattern: 'lines', step: 24, title: '' }));
+      els.push(caps(g, m, 504, 300, '해석', th));
+      els.push(memoEl(m, 524, 520, 202, '해석', th, { pattern: 'lines', step: 24, title: '' }));
+      const rx = m + 548, rw = W - rx - m;
+      els.push(caps(g, rx, 168, rw, 'VOCAB', th));
+      els.push(E('ledger', { x: rx, y: 188, w: rw, h: 290, name: '단어', style: { ink: th.ink, line: th.line }, opts: { rows: 8, labels: ['WORD', 'MEANING', 'V'], c1: .38, c2: .84 } }));
+      els.push(caps(g, rx, 494, rw, 'GRAMMAR', th));
+      els.push(memoEl(rx, 514, rw, 212, '문법', th, { pattern: 'lines', step: 24, title: '' }));
+    } else {
+      els.push(titleEl(m, 46, 460, 'ENGLISH', 38));
+      els.push(subEl(m, 92, 560, '지문 · 해석 · 단어 · 문법', 8.5));
+      els.push(rule(m, 120, W - m * 2, th));
+      fieldLine(m, 138, 240, '지문 출처', th).forEach(e => els.push(e));
+      fieldLine(m + 260, 138, 160, '날짜', th).forEach(e => els.push(e));
+      fieldLine(m + 440, 138, 266, '문항 번호', th).forEach(e => els.push(e));
+      els.push(caps(g, m, 190, 300, 'PASSAGE', th));
+      els.push(memoEl(m, 210, W - m * 2, 260, '지문', th, { pattern: 'lines', step: 24, title: '' }));
+      els.push(caps(g, m, 486, 300, '해석', th));
+      els.push(memoEl(m, 506, 336, 224, '해석', th, { pattern: 'lines', step: 24, title: '' }));
+      els.push(caps(g, 430, 486, 340, 'VOCAB', th));
+      els.push(E('ledger', { x: 430, y: 506, w: 340, h: 224, name: '단어', style: { ink: th.ink, line: th.line }, opts: { rows: 6, labels: ['WORD', 'MEANING', 'V'], c1: .40, c2: .84 } }));
+      els.push(caps(g, m, 746, 300, 'GRAMMAR', th));
+      els.push(memoEl(m, 766, W - m * 2, 294, '문법', th, { pattern: 'lines', step: 26, title: '' }));
+    }
+    els.push(navEl(g, th));
+    return { name: '영어 지문 · 구문', type: 'note', ds: { w: W, h: g.H }, paper: pagePaper({ pattern: 'blank', texture: 'white' }), els: zsort(els) };
+  }
+});
+
+/* 회독 체크 — 과목·단원별 1·2·3회독 + 틀린 이유 */
+TPL.push({
+  id: 'review-check', both: true, label: '회독 체크', type: 'note', desc: '과목 · 단원 회독 관리', land: false,
+  build(land, theme) {
+    const g = geoOf(land), th = TH(theme), m = g.m, W = g.W, els = [];
+    if (land) {
+      els.push(titleEl(m, 40, 460, 'REVIEW', 34));
+      els.push(subEl(m, 84, 560, '회독 체크 · 틀린 문제 정리', 8.5));
+      els.push(rule(m, 112, W - m * 2, th));
+      els.push(caps(g, m, 132, 300, '회독', th));
+      els.push(E('rounds', { x: m, y: 152, w: 540, h: 300, name: '회독 체크', text: '국어 1단원\n국어 2단원\n수학 1단원\n수학 2단원\n영어 1단원\n영어 2단원', style: { ink: th.ink, line: th.line, color: '#383B40' }, opts: { cols: 3, rows: 9, label: '과목 · 단원' } }));
+      els.push(caps(g, m, 468, 300, '틀린 이유 · 핵심', th));
+      els.push(memoEl(m, 488, 540, 242, '틀린 이유', th, { pattern: 'grid', step: 20, title: '' }));
+      const rx = m + 568, rw = W - rx - m;
+      els.push(caps(g, rx, 132, rw, 'KEY', th));
+      els.push(memoEl(rx, 152, rw, 264, '핵심 정리', th, { pattern: 'lines', step: 24, title: '' }));
+      els.push(caps(g, rx, 432, rw, '한 줄 요약', th));
+      els.push(memoEl(rx, 452, rw, 130, '요약', th, { pattern: 'lines', step: 24, title: '' }));
+      els.push(caps(g, rx, 598, rw, '다시 볼 문제', th));
+      els.push(memoEl(rx, 618, rw, 110, '다시 볼 문제', th, { pattern: 'lines', step: 24, title: '' }));
+    } else {
+      els.push(titleEl(m, 46, 460, 'REVIEW', 38));
+      els.push(subEl(m, 92, 560, '회독 체크 · 틀린 문제 정리', 8.5));
+      els.push(rule(m, 120, W - m * 2, th));
+      els.push(caps(g, m, 142, 300, '회독', th));
+      els.push(E('rounds', { x: m, y: 162, w: W - m * 2, h: 340, name: '회독 체크', text: '국어\n수학\n영어\n탐구1\n탐구2\n한국사', style: { ink: th.ink, line: th.line, color: '#383B40' }, opts: { cols: 3, rows: 8, label: '과목 · 단원' } }));
+      els.push(caps(g, m, 518, 336, '틀린 이유 · 핵심', th));
+      els.push(memoEl(m, 538, 336, 268, '틀린 이유', th, { pattern: 'grid', step: 20, title: '' }));
+      els.push(caps(g, 430, 518, 340, '핵심 정리', th));
+      els.push(memoEl(430, 538, 340, 268, '핵심 정리', th, { pattern: 'lines', step: 24, title: '' }));
+      els.push(caps(g, m, 822, 336, '한 줄 요약', th));
+      els.push(memoEl(m, 842, 336, 218, '요약', th, { pattern: 'lines', step: 24, title: '' }));
+      els.push(caps(g, 430, 822, 340, '다시 볼 문제', th));
+      els.push(memoEl(430, 842, 340, 218, '다시 볼 문제', th, { pattern: 'lines', step: 24, title: '' }));
+    }
+    els.push(navEl(g, th));
+    return { name: '회독 체크', type: 'note', ds: { w: W, h: g.H }, paper: pagePaper({ pattern: 'blank', texture: 'white' }), els: zsort(els) };
+  }
+});
+
+/* 공부 데일리 — 순공시간 · 과목별 할 일 · 순공 기록 */
+TPL.push({
+  id: 'study-focus', both: true, label: '공부 데일리 (순공)', type: 'day', desc: '순공시간 + 과목별 기록', land: false,
+  build(land, theme) {
+    const g = geoOf(land), th = TH(theme), m = g.m, W = g.W, els = [];
+    if (land) {
+      els.push(E('text', { x: m, y: 26, w: 180, h: 96, name: '날짜', text: '1', dyn: 'dateNum', style: { font: 'display', size: 86, weight: 400, color: '#1A1C1F', lh: 1 } }));
+      els.push(E('text', { x: m + 140, y: 42, w: 320, h: 20, name: '요일', text: 'MONDAY', dyn: 'dayName', style: { font: 'noto', size: 9, ls: 4.5, color: '#969AA1', weight: 500 } }));
+      els.push(E('text', { x: m + 140, y: 66, w: 340, h: 20, name: '월 표기', text: 'STUDY DAY', style: { font: 'noto', size: 9, ls: 2.4, color: '#969AA1' } }));
+      els.push(rule(m, 132, W - m * 2, th));
+      els.push(caps(g, m, 150, 400, '순공시간 · 30분 칸', th));
+      els.push(E('focus', { x: m, y: 170, w: 700, h: 400, name: '순공시간', text: '국어\n수학\n영어\n탐구', style: { ink: th.ink, line: th.line }, opts: { start: 6, end: 24, rows: 4 } }));
+      els.push(caps(g, m, 586, 300, '총 순공', th));
+      els.push(E('text', { x: m, y: 604, w: 340, h: 40, name: '총 순공', text: '_______ h  ______ m', style: { font: 'display', size: 20, weight: 400, color: '#1A1C1F' } }));
+      els.push(caps(g, m + 364, 586, 336, '복습할 것', th));
+      els.push(memoEl(m + 364, 606, 336, 134, '복습', th, { pattern: 'lines', step: 24, title: '' }));
+      const rx = m + 720, rw = W - rx - m;
+      els.push(caps(g, rx, 150, rw, '과목별 할 일', th));
+      els.push(E('todo', { x: rx, y: 170, w: rw, h: 176, name: '할 일', style: { size: 11, color: '#383B40', ink: th.ink, line: th.line }, opts: { count: 6, mark: 'box' } }));
+      els.push(caps(g, rx, 360, rw, '순공 기록', th));
+      els.push(E('ledger', { x: rx, y: 380, w: rw, h: 180, name: '순공 기록', style: { ink: th.ink, line: th.line }, opts: { rows: 4, labels: ['과목', '시작', '끝', '분'], c1: .30, c2: .55, c3: .78 } }));
+      els.push(E('dday', { x: rx, y: 574, w: rw, h: 166, name: '시험 D-Day', style: { color: '#1A1C1F', tint: th.accent }, opts: { label: 'EXAM D-DAY', number: -30 } }));
+    } else {
+      els.push(titleEl(m, 46, 420, 'STUDY DAY', 38));
+      els.push(subEl(m, 92, 420, 'DAILY STUDY LOG', 8.5));
+      els.push(E('text', { x: 430, y: 96, w: 340, h: 24, name: '날짜', text: '', dyn: 'dayTitle', style: { font: 'noto', size: 10, ls: 2, color: '#969AA1', align: 'right' } }));
+      els.push(rule(m, 126, W - m * 2, th));
+      els.push(caps(g, m, 146, 400, '순공시간 · 30분 칸', th));
+      els.push(E('focus', { x: m, y: 166, w: W - m * 2, h: 224, name: '순공시간', text: '국어\n수학\n영어', style: { ink: th.ink, line: th.line }, opts: { start: 6, end: 24, rows: 3 } }));
+      els.push(caps(g, m, 406, 336, '과목별 할 일', th));
+      els.push(E('todo', { x: m, y: 426, w: 336, h: 236, name: '할 일', style: { size: 11, color: '#383B40', ink: th.ink, line: th.line }, opts: { count: 8, mark: 'box' } }));
+      els.push(caps(g, 430, 406, 340, '순공 기록', th));
+      els.push(E('ledger', { x: 430, y: 426, w: 340, h: 236, name: '순공 기록', style: { ink: th.ink, line: th.line }, opts: { rows: 5, labels: ['과목', '시작', '끝', '분'], c1: .30, c2: .55, c3: .78 } }));
+      els.push(caps(g, m, 678, 336, '총 순공', th));
+      els.push(E('text', { x: m, y: 698, w: 336, h: 40, name: '총 순공', text: '_______ h  ______ m', style: { font: 'display', size: 22, weight: 400, color: '#1A1C1F' } }));
+      els.push(E('dday', { x: 430, y: 694, w: 340, h: 86, name: '시험 D-Day', style: { color: '#1A1C1F', tint: th.accent }, opts: { label: 'EXAM D-DAY', number: -30 } }));
+      els.push(caps(g, m, 802, 340, '복습할 것', th));
+      els.push(memoEl(m, 822, W - m * 2, 232, '복습', th, { pattern: 'grid', step: 18, title: '' }));
+    }
+    els.push(navEl(g, th));
+    return { name: '공부 데일리', type: 'day', ds: { w: W, h: g.H }, paper: pagePaper({ pattern: 'blank', texture: 'white' }), els: zsort(els) };
+  }
+});
+
+/* 가로 스터디 위클리 */
+TPL.push({ id: 'weekly-study-land', label: '가로 스터디 위클리', type: 'week', desc: '가로 · 시간표 + 오답 노트', land: true, build(l, t) { return buildWeekly(true, t, 'study'); } });
+
 TPL.push({
   id: 'diet', label: '식단 · 운동', type: 'day', desc: '식단과 물, 체중 기록', land: false,
   build(l, theme) {
@@ -4427,7 +4853,8 @@ const KIND_LABEL = {
   meal: '식단', memo: '메모지', timetable: '타임테이블', clock: '시계', habit: '해빗 트래커', mood: '기분 · 날씨',
   dday: 'D-Day', minical: '미니 달력', ledger: '가계부', gratitude: '감사일기', divider: '구분선', tape: '마스킹테이프',
   frame: '프레임', sticker: '스티커', photo: '사진', navtabs: '탭 바', arrow: '화살표', lines: '줄', gridblock: '모눈',
-  shape: '도형', rating: '별점', phrase: '문구 스티커', box: '구획 상자'
+  shape: '도형', rating: '별점', phrase: '문구 스티커', box: '구획 상자',
+  rounds: '회독 체크', focus: '순공시간 블록', tag: '과목 태그'
 };
 
 /* ---------------- default document ---------------- */
@@ -5603,11 +6030,11 @@ function renderTemplates() {
     '<button data-act="tplMode" data-v="replace" class="' + (tplMode === 'replace' ? 'on' : '') + '">현재 페이지에</button></div>';
   if (tplAllOrient) html += '<p class="hintline" style="margin:0 0 8px">다른 방향 템플릿을 누르면 문서가 그 방향으로 바뀌면서 들어가요.</p>';
   const groups = [
-    ['표지', ['cover', 'cover-photo']],
+    ['표지', ['cover', 'cover-study', 'cover-photo']],
     ['먼슬리', ['monthly', 'monthly-undated', 'monthly-land']],
-    ['위클리', ['weekly-h', 'weekly-v', 'weekly-block', 'weekly-study', 'weekly-land']],
+    ['위클리', ['weekly-h', 'weekly-v', 'weekly-block', 'weekly-study', 'weekly-study-land', 'weekly-land']],
     ['데일리', ['daily-timeline', 'daily-todo', 'daily-journal', 'daily-land', 'daily-land-focus', 'daily-land-journal']],
-    ['공부 · 학습', ['study-plan', 'study-plan-land', 'wrong-note', 'vocab', 'study-check', 'exam', 'study']],
+    ['공부 · 학습', ['study-roadmap', 'study-focus', 'math-note', 'math-wrong', 'english-passage', 'wrong-note', 'review-check', 'vocab', 'study-check', 'study-plan', 'study-plan-land', 'study', 'exam']],
     ['목표 · 회고', ['goals', 'review', 'mandal']],
     ['기록 · 트래커', ['habit', 'habit-land', 'diet', 'ledger', 'reading']],
     ['노트', ['cornell', 'grid-note', 'lined-note', 'free', 'blank']]
@@ -5636,6 +6063,12 @@ const ADD_CATS = [
     { kind: 'month', label: '먼슬리 달력' }, { kind: 'week', label: '위클리 칸' }, { kind: 'timetable', label: '타임테이블' },
     { kind: 'day', label: '데일리 시간축' }, { kind: 'minical', label: '미니 달력' },
     { kind: 'dday', label: 'D-Day' }, { kind: 'clock', label: '시계' }
+  ] },
+  { id: 'study', title: '공부 · 학습', note: '순공시간 · 회독 · 과목 태그', items: [
+    { kind: 'focus', label: '순공시간 블록' }, { kind: 'rounds', label: '회독 체크' },
+    { kind: 'tag', label: '과목 태그' }, { kind: 'dday', label: 'D-Day 배지', preset: 'badge' },
+    { kind: 'ledger', label: '순공 기록 표', preset: 'study' }, { kind: 'todo', label: '오답 원인 체크', preset: 'wrongcause' },
+    { kind: 'box', label: '모눈 구획 박스', preset: 'gridbox' }, { kind: 'box', label: '코넬 구획 박스', preset: 'cornell' }
   ] },
   { id: 'track', title: '할 일 · 기록', note: '체크리스트 · 트래커', items: [
     { kind: 'todo', label: '체크리스트' }, { kind: 'habit', label: '해빗 트래커' }, { kind: 'mood', label: '기분 · 날씨' },
@@ -6230,8 +6663,30 @@ function inspContent(el) {
       h += '<div class="chips" style="margin-top:8px"><button class="chip' + (el.dynOn !== false ? ' on' : '') + '" data-act="toggleDyn">날짜에 맞춰 자동 갱신</button></div>';
     }
     h += '</div>';
-  } else if (['todo', 'habit', 'gratitude'].includes(el.kind)) {
-    h += '<div class="isec">' + textArea(el.text, 'el.text', 'el', el.kind === 'habit' ? '물 마시기\n운동\n독서' : '한 줄에 하나씩', 3) + '</div>';
+  } else if (['todo', 'habit', 'gratitude', 'rounds', 'focus', 'tag'].includes(el.kind)) {
+    const ph = el.kind === 'habit' ? '물 마시기\n운동\n독서' :
+      el.kind === 'rounds' ? '국어\n수학\n영어' :
+      el.kind === 'focus' ? '국어\n수학\n영어' :
+      el.kind === 'tag' ? '국어 · 수학 · 영어' : '한 줄에 하나씩';
+    h += '<div class="isec">' + textArea(el.text, 'el.text', 'el', ph, 3) + '</div>';
+  }
+  if (el.kind === 'rounds') {
+    h += '<div class="isec"><div class="scaps">회독 수</div>' +
+      chips('opts', 'cols', [{ v: '2', l: '2회독' }, { v: '3', l: '3회독' }, { v: '4', l: '4회독' }], String(o.cols || 3)) +
+      '<div class="irow" style="margin-top:8px"><span class="ilabel">줄 수</span>' + stepper('rows', 'opts', o.rows || 4, 1, 20, 1, '줄') + '</div>' +
+      fieldRow('머리글', '<input class="field field-sm row-grow" data-input="opts.label" data-scope="el" value="' + esc(o.label || 'SUBJECT · 단원') + '">') + '</div>';
+  }
+  if (el.kind === 'focus') {
+    h += '<div class="isec"><div class="irow"><span class="ilabel">시작</span>' + stepper('start', 'opts', o.start || 6, 0, 23, 1, '시') +
+      '<span class="ilabel" style="margin-left:8px">끝</span>' + stepper('end', 'opts', o.end || 24, 1, 24, 1, '시') + '</div>' +
+      '<div class="irow" style="margin-top:6px"><span class="ilabel">과목 줄</span>' + stepper('rows', 'opts', o.rows || 3, 1, 8, 1, '줄') + '</div>' +
+      '<p class="hintline">한 줄이 한 과목이에요. 공부한 시간을 칠해서 순공시간을 눈으로 봐요. 30분마다 연한 선이 있어요.</p></div>';
+  }
+  if (el.kind === 'tag') {
+    h += '<div class="isec"><div class="chips">' +
+      '<button class="chip' + (o.solid ? ' on' : '') + '" data-act="toggleOpt" data-k="solid">진한 알약</button>' +
+      '<button class="chip' + (o.align === 'left' ? ' on' : '') + '" data-act="set" data-scope="opts" data-k="align" data-v="' + (o.align === 'left' ? 'center' : 'left') + '">왼쪽 정렬</button></div>' +
+      '<p class="hintline">수학 · 영어처럼 ·이나 줄로 나누면 태그가 하나씩 생겨요.</p></div>';
   }
   if (el.kind === 'todo') {
     h += '<div class="isec"><div class="scaps">체크 모양</div>' +
@@ -6251,7 +6706,7 @@ function inspContent(el) {
     h += '<div class="isec">' +
       fieldRow('제목', '<input class="field field-sm row-grow" data-input="opts.title" data-scope="el" value="' + esc(o.title || '') + '" placeholder="작은 제목 (선택)">') +
       '<div class="irow"><span class="ilabel">속지</span><div class="seg row-grow">' +
-      ['lines', 'grid', 'dot', 'blank'].map(k => '<button data-act="set" data-scope="opts" data-k="pattern" data-v="' + k + '" class="' + ((o.pattern || 'lines') === k ? 'on' : '') + '">' + ({ lines: '줄', grid: '모눈', dot: '도트', blank: '무지' })[k] + '</button>').join('') +
+      ['lines', 'grid', 'dot', 'cornell', 'blank'].map(k => '<button data-act="set" data-scope="opts" data-k="pattern" data-v="' + k + '" class="' + ((o.pattern || 'lines') === k ? 'on' : '') + '">' + ({ lines: '줄', grid: '모눈', dot: '도트', cornell: '코넬', blank: '무지' })[k] + '</button>').join('') +
       '</div></div>' +
       '<div class="chips">' + (el.kind === 'memo' ? '<button class="chip' + (o.tape ? ' on' : '') + '" data-act="toggleOpt" data-k="tape">마스킹테이프</button>' : '<button class="chip' + (o.solid ? ' on' : '') + '" data-act="toggleOpt" data-k="solid">은은한 채움</button>') + '</div></div>';
   }
@@ -6732,7 +7187,17 @@ function handleAction(act, d, btn) {
     /* wizard */
     case 'themeCat': themeTab = d.v; renderStyle(); break;
     case 'lineFeel': setLineFeel(d.v); break;
-    case 'wizMode': WIZ.mode = d.v; WIZ.step = 1; renderWizard(); break;
+    case 'wizMode':
+      WIZ.mode = d.v;
+      if (d.v === 'study') {
+        /* 공부용은 학습 테마로 시작 — 눈이 편한 색이 기본 */
+        if (themeCatOf(WIZ.theme) !== 'study') { Object.assign(WIZ, themeWiz('study-navy')); WIZ.themeCat = 'study'; }
+        if (!WIZ.title || WIZ.title === '나의 플래너') WIZ.title = '공부 플래너';
+        const t0 = new Date();
+        WIZ.from = isoKey(t0);
+        WIZ.to = isoKey(new Date(t0.getFullYear(), t0.getMonth() + 3, t0.getDate()));
+      }
+      WIZ.step = 1; renderWizard(); break;
     case 'wizThemeCat': WIZ.themeCat = d.v; renderWizard(); break;
     case 'wizKind': WIZ.kind = d.v; renderWizard(); break;
     case 'wizPreset': WIZ.preset = d.v; renderWizard(); break;
@@ -6794,18 +7259,52 @@ function defaultElement(kind, preset) {
     case 'month': out.w = 500 * k; out.h = 320 * k; break;
     case 'week': out.w = 500 * k; out.h = 360 * k; out.opts = { layout: 'h' }; break;
     case 'day': out.w = 260 * k; out.h = 560 * k; out.opts = { mode: 'timeline', start: 7, end: 23 }; break;
-    case 'todo': out.w = 240 * k; out.h = 190 * k; out.opts = { count: 6, mark: 'box' }; break;
+    case 'todo':
+      out.w = 240 * k; out.h = 190 * k; out.opts = { count: 6, mark: 'box' };
+      if (preset === 'wrongcause') {
+        out.text = '계산 실수\n개념 부족\n시간 부족\n조건 오독\n공식 착각';
+        out.opts = { count: 5, mark: 'circle' }; out.w = 230 * k; out.h = 150 * k;
+      }
+      break;
     case 'water': out.w = 240 * k; out.h = 70 * k; out.opts = { count: 8, cols: 8, shape: 'cup', filled: 0 }; break;
     case 'meal': out.w = 250 * k; out.h = 160 * k; break;
     case 'memo': out.w = 230 * k; out.h = 180 * k; out.opts = { pattern: 'lines', step: 22, pad: 12 }; out.style.fill = '#F4F5F6'; break;
-    case 'box': out.w = 280 * k; out.h = 160 * k; out.opts = { pattern: 'lines', step: 24, pad: 14, title: 'SECTION' }; break;
+    case 'box':
+      out.w = 280 * k; out.h = 160 * k; out.opts = { pattern: 'lines', step: 24, pad: 14, title: 'SECTION' };
+      if (preset === 'gridbox') { out.opts = { pattern: 'grid', step: 16, pad: 14, title: '모눈 칸' }; out.h = 220 * k; }
+      else if (preset === 'cornell') { out.opts = { pattern: 'cornell', step: 22, pad: 14, title: '', titleH: 0 }; out.w = 320 * k; out.h = 240 * k; }
+      else if (preset === 'plain') { out.opts = { pattern: 'blank', pad: 14, title: '' }; }
+      break;
     case 'timetable': out.w = 340 * k; out.h = 300 * k; out.opts = { days: 5, start: 8, end: 22, header: true }; break;
     case 'clock': out.w = 120 * k; out.h = 120 * k; out.opts = { hour: 9, minute: 0 }; break;
     case 'habit': out.w = 400 * k; out.h = 200 * k; out.opts = { scope: 'month', rows: 4, dots: true }; out.text = '물 마시기\n운동\n독서'; break;
     case 'mood': out.w = 280 * k; out.h = 110 * k; out.opts = { kind: 'mood' }; break;
-    case 'dday': out.w = 190 * k; out.h = 90 * k; out.opts = { label: 'D-DAY', number: 0 }; break;
+    case 'dday':
+      out.w = 190 * k; out.h = 90 * k; out.opts = { label: 'D-DAY', number: 0 };
+      if (preset === 'badge') { out.w = 132 * k; out.h = 34 * k; out.opts = { label: 'D-DAY', number: -30 }; }
+      break;
     case 'minical': out.w = 200 * k; out.h = 170 * k; break;
-    case 'ledger': out.w = 260 * k; out.h = 240 * k; out.opts = { rows: 8 }; break;
+    case 'ledger':
+      out.w = 260 * k; out.h = 240 * k; out.opts = { rows: 8 };
+      if (preset === 'study') {
+        out.w = 300 * k; out.h = 210 * k;
+        out.opts = { rows: 6, labels: ['과목', '시작', '끝', '순공 분'], c1: .30, c2: .55, c3: .78 };
+      }
+      break;
+    case 'rounds':
+      out.w = 300 * k; out.h = 180 * k;
+      out.opts = { cols: 3, rows: 4, label: 'SUBJECT · 단원' };
+      out.text = '국어\n수학\n영어\n과학';
+      break;
+    case 'focus':
+      out.w = 440 * k; out.h = 180 * k;
+      out.opts = { start: 6, end: 24, rows: 3 };
+      out.text = '국어\n수학\n영어';
+      break;
+    case 'tag':
+      out.w = 240 * k; out.h = 30 * k;
+      out.text = '국어 · 수학 · 영어';
+      break;
     case 'rating': out.w = 170 * k; out.h = 30 * k; out.opts = { count: 5, filled: 0 }; break;
     case 'gratitude': out.w = 280 * k; out.h = 110 * k; out.opts = { lines: 3 }; break;
     case 'divider': out.w = 300 * k; out.h = 10 * k; out.opts = { style: preset || 'thin', weight: .9 }; break;
@@ -7309,6 +7808,45 @@ function buildUndatedSet(o) {
   return pages;
 }
 
+/* 공부용 플래너 한 벌 — 표지 · 시험 로드맵 · 달력/위클리 · 공부 노트 */
+const STUDY_NOTES = ['study-focus', 'math-note', 'math-wrong', 'english-passage', 'vocab', 'wrong-note', 'review-check'];
+function studyPageCount(o) {
+  if ((o.kind || 'year') === 'year') {
+    const from = parseISO(o.from, '2026-01-01'), to = parseISO(o.to, '2026-12-31');
+    const f = to < from ? to : from, t2 = to < from ? from : to;
+    return 2 + monthRange(f, t2).length + weekRange(f, t2).length + STUDY_NOTES.length;
+  }
+  const plan = ({ light: 1, basic: 2, plenty: 3 })[o.preset || 'basic'] || 2;
+  return 2 + plan + plan * 2 + STUDY_NOTES.length;
+}
+function buildStudySet(o) {
+  const theme = themeById(o.theme || 'study-navy');
+  const tw = themeWiz(theme.id);
+  const land = !!o.land, sizeKey = land ? 'ipad-l' : 'ipad-p';
+  const pages = [];
+  const y = new Date().getFullYear();
+  const mk = (tplId, meta, name) => {
+    const page = newPageFromTpl(tplId, meta, tw, sizeKey);
+    if (name) page.name = name;
+    return page;
+  };
+  pages.push(mk('cover-study', { y: y, m: 1, d: 1 }));
+  pages.push(mk('study-roadmap', { y: y, m: 1, d: 1 }, '시험 로드맵'));
+  if ((o.kind || 'year') === 'year') {
+    let from = parseISO(o.from, y + '-01-01'), to = parseISO(o.to, y + '-12-31');
+    if (to < from) { const t = from; from = to; to = t; }
+    monthRange(from, to).forEach(mm => pages.push(mk(land ? 'monthly-land' : 'monthly', { y: mm.y, m: mm.m, d: 1 }, monthLabel(mm.y, mm.m))));
+    weekRange(from, to).forEach(ws => pages.push(mk(land ? 'weekly-study-land' : 'weekly-study', { y: ws.getFullYear(), m: ws.getMonth() + 1, d: ws.getDate() }, '스터디 위클리 ' + weekLabel(ws))));
+  } else {
+    const plan = ({ light: 1, basic: 2, plenty: 3 })[o.preset || 'basic'] || 2;
+    for (let i = 0; i < plan; i++) pages.push(mk('monthly-undated', { y: y, m: i + 1, d: 1, undated: true }, '만년 먼슬리' + (i ? ' ' + (i + 1) : '')));
+    for (let i = 0; i < plan * 2; i++) pages.push(mk(land ? 'weekly-study-land' : 'weekly-study', { y: y, m: 1, d: 1, undated: true }, '스터디 위클리' + (i ? ' ' + (i + 1) : '')));
+  }
+  STUDY_NOTES.forEach(id => pages.push(mk(id, { y: y, m: 1, d: 1 }, TPL_BY_ID[id].label)));
+  if (o.font) pages.forEach(p => (p.els || []).forEach(el => { if (el.style) el.style.font = o.font; }));
+  return pages;
+}
+
 function assignPages(pages) {
   S.doc.pages = pages;
   syncNav();
@@ -7321,6 +7859,10 @@ function buildPlanDoc(o) {
 function buildUndatedDoc(o) {
   S.doc = { v: 3, title: o.title || '나의 플래너', size: o.land ? 'ipad-l' : 'ipad-p', pages: [], cur: 0, createdAt: Date.now(), theme: o.theme || 'clean', lineFeel: 'auto' };
   return assignPages(buildUndatedSet(o));
+}
+function buildStudyDoc(o) {
+  S.doc = { v: 3, title: o.title || '공부 플래너', size: o.land ? 'ipad-l' : 'ipad-p', pages: [], cur: 0, createdAt: Date.now(), theme: o.theme || 'study-navy', lineFeel: 'auto' };
+  return assignPages(buildStudySet(o));
 }
 /* 지금 문서의 먼슬리(또는 이번 달) 기준으로 주간/데일리 페이지를 덧붙임 */
 function buildLinkSetForDoc(withDays) {
@@ -7420,7 +7962,8 @@ async function restorePrevPlanner() {
 }
 function wizFlow() {
   if (!WIZ.mode) return ['method'];
-  return WIZ.mode === 'theme' ? ['method', 'theme', 'span', 'name'] : ['method', 'type', 'paper', 'mood', 'widgets'];
+  if (WIZ.mode === 'build') return ['method', 'type', 'paper', 'mood', 'widgets'];
+  return ['method', 'theme', 'span', 'name'];
 }
 
 function wizThemeGrid() {
@@ -7451,8 +7994,9 @@ function renderWizard() {
     body += '<h2>어떻게 시작할까?</h2>';
     body += '<p class="wlead">완성된 테마를 골라 바로 고쳐 쓸 수도 있고, 원하는 속지만 한 장씩 골라 만들 수도 있어요.</p>';
     body += '<div class="wgrid-2 wmethod">' +
-      '<button class="wcard big' + (WIZ.mode === 'theme' ? ' on' : '') + '" data-act="wizMode" data-v="theme"><b>완성 테마로 바로 시작</b><small>심플 · 러블리 · 그린 테마를 골라<br>필요한 부분만 고쳐 써요</small></button>' +
-      '<button class="wcard big' + (WIZ.mode === 'build' ? ' on' : '') + '" data-act="wizMode" data-v="build"><b>한 장씩 직접 만들기</b><small>속지와 위젯을 하나씩 골라<br>내 플래너를 조립해요</small></button></div>';
+      '<button class="wcard big' + (WIZ.mode === 'theme' ? ' on' : '') + '" data-act="wizMode" data-v="theme"><b>완성 테마로 바로 시작</b><small>심플·러블리·그린·공부<br>테마를 골라 고쳐 써요</small></button>' +
+      '<button class="wcard big' + (WIZ.mode === 'study' ? ' on' : '') + '" data-act="wizMode" data-v="study"><b>공부용 플래너</b><small>공부 표지 · 로드맵 · 위클리<br>수학 · 영어 · 오답 노트</small></button>' +
+      '<button class="wcard big' + (WIZ.mode === 'build' ? ' on' : '') + '" data-act="wizMode" data-v="build"><b>한 장씩 직접 만들기</b><small>속지·위젯을 하나씩 골라<br>내 플래너를 조립해요</small></button></div>';
   } else if (key === 'theme' || key === 'mood') {
     body += '<h2>' + (key === 'theme' ? '테마 고르기' : '분위기 고르기') + '</h2>';
     body += wizThemeGrid();
@@ -7508,18 +8052,24 @@ function renderWizard() {
         '<div class="chips wchips" style="margin-top:8px">' +
         [['y' + new Date().getFullYear(), new Date().getFullYear() + '년'], ['y' + (new Date().getFullYear() + 1), (new Date().getFullYear() + 1) + '년'], ['h1', '상반기'], ['h2', '하반기']].map(([v, l]) =>
           '<button class="chip" data-act="wizRange" data-v="' + v + '">' + l + '</button>').join('') + '</div></div>';
-      body += '<div class="wsec"><div class="wlabel">데일리 (하루 한 장)</div><div class="chips wchips">' +
-        '<button class="chip' + (!WIZ.daily ? ' on' : '') + '" data-act="wizDaily" data-v="0">넣지 않기</button>' +
-        '<button class="chip' + (WIZ.daily ? ' on' : '') + '" data-act="wizDaily" data-v="1">넣기</button></div>';
-      if (WIZ.daily) {
-        body += '<div class="wdate" style="margin-top:8px"><label>시작<input type="date" data-wiz="dailyFrom" value="' + WIZ.dailyFrom + '"></label><span>~</span>' +
-          '<label>끝<input type="date" data-wiz="dailyTo" value="' + WIZ.dailyTo + '"></label></div>' +
-          '<p class="hintline">데일리는 한 번에 최대 ' + DAILY_CAP + '일까지 넣어요.</p>';
+      if (WIZ.mode !== 'study') {
+        body += '<div class="wsec"><div class="wlabel">데일리 (하루 한 장)</div><div class="chips wchips">' +
+          '<button class="chip' + (!WIZ.daily ? ' on' : '') + '" data-act="wizDaily" data-v="0">넣지 않기</button>' +
+          '<button class="chip' + (WIZ.daily ? ' on' : '') + '" data-act="wizDaily" data-v="1">넣기</button></div>';
+        if (WIZ.daily) {
+          body += '<div class="wdate" style="margin-top:8px"><label>시작<input type="date" data-wiz="dailyFrom" value="' + WIZ.dailyFrom + '"></label><span>~</span>' +
+            '<label>끝<input type="date" data-wiz="dailyTo" value="' + WIZ.dailyTo + '"></label></div>' +
+            '<p class="hintline">데일리는 한 번에 최대 ' + DAILY_CAP + '일까지 넣어요.</p>';
+        }
+        body += '</div>';
       }
-      body += '</div>';
       const est = setPlan(parseISO(WIZ.from, null), parseISO(WIZ.to, null), WIZ.daily, WIZ.dailyFrom, WIZ.dailyTo);
-      body += '<div class="wsum">표지 2 · 먼슬리 <b>' + est.months + '</b> · 위클리 <b>' + est.weeks + '</b>' +
-        (est.days ? ' · 데일리 <b>' + est.days + '</b>' : '') + ' · 프리노트 ' + est.notes + ' → 합계 <b>' + est.total + '장</b></div>';
+      if (WIZ.mode === 'study') {
+        body += '<div class="wsum">공부 표지 · 시험 로드맵 · 먼슬리 <b>' + est.months + '</b> · 스터디 위클리 <b>' + est.weeks + '</b> · 공부 노트 ' + STUDY_NOTES.length + '장 → 합계 <b>' + studyPageCount({ kind: 'year', from: WIZ.from, to: WIZ.to }) + '장</b></div>';
+      } else {
+        body += '<div class="wsum">표지 2 · 먼슬리 <b>' + est.months + '</b> · 위클리 <b>' + est.weeks + '</b>' +
+          (est.days ? ' · 데일리 <b>' + est.days + '</b>' : '') + ' · 프리노트 ' + est.notes + ' → 합계 <b>' + est.total + '장</b></div>';
+      }
     } else {
       body += '<div class="wsec"><div class="wlabel">분량</div><div class="wgrid-2">' + WIZ_PRESETS.map(p =>
         '<button class="wthin col' + (WIZ.preset === p.id ? ' on' : '') + '" data-act="wizPreset" data-v="' + p.id + '"><b>' + p.label + '</b><small>' + p.desc + '</small></button>').join('') + '</div></div>';
@@ -7533,7 +8083,12 @@ function renderWizard() {
     const est = WIZ.kind === 'year'
       ? setPlan(parseISO(WIZ.from, null), parseISO(WIZ.to, null), WIZ.daily, WIZ.dailyFrom, WIZ.dailyTo)
       : { total: ({ light: 6, basic: 12, plenty: 21 })[WIZ.preset] || 12 };
-    body += '<div class="wsum">' + themeById(WIZ.theme).label + ' · ' + (WIZ.orient === 'l' ? '가로' : '세로') + ' · 약 <b>' + est.total + '장</b></div>';
+    const totalTxt = WIZ.mode === 'study'
+      ? (WIZ.kind === 'year'
+        ? '공부 표지 · 로드맵 · 먼슬리 · 스터디 위클리 · 노트 ' + STUDY_NOTES.length + ' → 약 <b>' + studyPageCount({ kind: 'year', from: WIZ.from, to: WIZ.to }) + '장</b>'
+        : '공부 표지 · 로드맵 · 만년 먼슬리 · 스터디 위클리 · 노트 ' + STUDY_NOTES.length + ' → 약 <b>' + studyPageCount({ kind: 'undated', preset: WIZ.preset }) + '장</b>')
+      : '약 <b>' + est.total + '장</b>';
+    body += '<div class="wsum">' + themeById(WIZ.theme).label + ' · ' + (WIZ.orient === 'l' ? '가로' : '세로') + ' · ' + totalTxt + '</div>';
   }
 
   const last = WIZ.step > 0 && WIZ.step === flow.length - 1;
@@ -7580,6 +8135,11 @@ function wizFinish(skip) {
     page.paper = pagePaper({ pattern: 'grid-sm', texture: 'white' });
     page.els = [];
     S.doc.pages.push(page);
+  } else if (WIZ.mode === 'study') {
+    buildStudyDoc({
+      title: title, theme: WIZ.theme, land: WIZ.orient === 'l', kind: WIZ.kind,
+      from: WIZ.from, to: WIZ.to, preset: WIZ.preset, font: WIZ.font
+    });
   } else if (WIZ.mode === 'theme') {
     const land = WIZ.orient === 'l';
     if (WIZ.kind === 'year') {
@@ -8062,6 +8622,11 @@ window.__ps = {
   },
   makeUndated: (opts) => {
     buildUndatedDoc(Object.assign({ title: '만년 플래너', theme: 'pink', land: false, preset: 'basic' }, opts || {}));
+    S.pi = 1; S.sel = null; afterDocChange();
+    return window.__ps.info();
+  },
+  makeStudy: (opts) => {
+    buildStudyDoc(Object.assign({ title: '공부 플래너', theme: 'study-navy', land: false, kind: 'year', from: '2026-12-01', to: '2027-02-28', preset: 'basic' }, opts || {}));
     S.pi = 1; S.sel = null; afterDocChange();
     return window.__ps.info();
   },
